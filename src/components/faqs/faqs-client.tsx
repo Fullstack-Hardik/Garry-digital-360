@@ -1,8 +1,16 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
+import { ChevronDown } from "lucide-react";
 
 interface FaqItem {
   question: string;
@@ -61,22 +69,25 @@ function ScrollWord({
   progress: MotionValue<number>;
   range: [number, number];
 }) {
-  const boldOpacity = useTransform(progress, range, [0, 1]);
+  const opacity = useTransform(progress, range, [0, 1]);
 
   return (
-    <span className="relative inline-block mr-[0.26em]">
-      {/* Invisible bold spacer prevents layout reflow when bolding */}
-      <span className="font-bold invisible select-none" aria-hidden="true">
+    <span className="relative inline-block mr-[0.25em]">
+      {/* Invisible semi-bold spacer keeps line wrapping completely stable */}
+      <span className="font-semibold invisible select-none" aria-hidden="true">
         {word}
       </span>
-      {/* Muted thin base word */}
-      <span className="absolute inset-0 font-light text-slate-400/75" aria-hidden="true">
+      {/* Thin, delicate muted editorial base */}
+      <span
+        className="absolute inset-0 font-light text-slate-400/55 transition-colors"
+        aria-hidden="true"
+      >
         {word}
       </span>
-      {/* Scroll-activated bold high-contrast word */}
+      {/* Smoothly inked bold layer revealed on scroll */}
       <motion.span
-        style={{ opacity: boldOpacity }}
-        className="absolute inset-0 font-bold text-slate-900"
+        style={{ opacity }}
+        className="absolute inset-0 font-semibold text-slate-900 will-change-[opacity]"
       >
         {word}
       </motion.span>
@@ -86,32 +97,40 @@ function ScrollWord({
 
 function ScrollWordHighlight() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start 0.82", "end 0.42"],
+    offset: ["start 0.85", "end 0.35"],
   });
 
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 75,
+    damping: 24,
+    mass: 0.45,
+  });
+
+  const activeProgress = reduced ? scrollYProgress : smoothProgress;
   const words = SCROLL_STATEMENT.split(" ");
 
   return (
     <section
       ref={containerRef}
       aria-label="Our Philosophy"
-      className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20"
+      className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 sm:py-20"
     >
-      <div className="rounded-3xl bg-white/45 backdrop-blur-2xl border border-white/85 p-7 sm:p-12 shadow-[0_20px_60px_-15px_rgba(15,23,42,0.08),inset_0_1px_0_0_rgba(255,255,255,0.95)]">
-        <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-blue-700/80 mb-5">
-          Scroll to Read · Our Promise
+      <div className="rounded-[2rem] bg-white/40 backdrop-blur-2xl border border-white/80 px-7 py-10 sm:px-14 sm:py-16 shadow-[0_20px_60px_-18px_rgba(15,23,42,0.07),inset_0_1px_0_0_rgba(255,255,255,0.95)]">
+        <p className="text-[10.5px] font-mono uppercase tracking-[0.24em] text-slate-500 mb-6">
+          Scroll to Read — Our Promise
         </p>
-        <p className="text-2xl sm:text-4xl md:text-[2.6rem] leading-[1.32] tracking-tight">
+        <p className="font-editorial text-[1.85rem] sm:text-[2.65rem] md:text-[3.05rem] leading-[1.24] tracking-[-0.015em] font-light">
           {words.map((word, i) => {
-            const start = i / words.length;
-            const end = Math.min(1, start + 1 / words.length);
+            const start = (i / words.length) * 0.82;
+            const end = Math.min(1, start + 0.18);
             return (
               <ScrollWord
                 key={`${word}-${i}`}
                 word={word}
-                progress={scrollYProgress}
+                progress={activeProgress}
                 range={[start, end]}
               />
             );
@@ -124,35 +143,51 @@ function ScrollWordHighlight() {
 
 export function FaqsClient() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const reduced = useReducedMotion();
 
   return (
-    <div className="pt-4 pb-16">
+    <div className="pt-6 pb-20">
       {/* HERO HEADER */}
-      <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center pt-8 pb-4">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 backdrop-blur-md px-3.5 py-1 text-xs font-semibold tracking-wide text-blue-700 ring-1 ring-slate-900/10 mb-3 shadow-sm">
-          <HelpCircle className="h-3.5 w-3.5 text-blue-600" />
+      <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center pt-6 pb-2">
+        <p className="text-[11px] font-mono uppercase tracking-[0.24em] text-slate-500 mb-3">
           Clear Answers &amp; Process
-        </span>
-        <h1 className="font-changa text-4xl sm:text-5xl md:text-6xl font-normal tracking-wide text-slate-900 drop-shadow-sm">
+        </p>
+        <h1 className="font-changa text-4xl sm:text-5xl md:text-6xl font-normal tracking-wide text-slate-900">
           Frequently Asked Questions
         </h1>
-        <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
-          Everything you need to know about our working process, live demos, 360° virtual tours, SEO timelines, and ongoing maintenance.
+        <p className="mt-4 font-editorial text-xl sm:text-2xl font-light text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          Everything you need to know about our working process, live demos, 360° virtual tours, SEO timelines, and ongoing care.
         </p>
       </section>
 
-      {/* WORD-BY-WORD SCROLL BOLDING SECTION */}
+      {/* ELEGANT THIN EDITORIAL SCROLL-TO-BOLD SECTION */}
       <ScrollWordHighlight />
 
-      {/* GLASSMORPHIC FAQ ACCORDION */}
-      <section aria-label="FAQ List" className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pb-10">
+      {/* SCROLL-REVEALED FAQ CARDS */}
+      <section aria-label="FAQ List" className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pb-12">
         <div className="space-y-4">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div
+              <motion.div
                 key={item.question}
-                className="rounded-2xl bg-white/55 hover:bg-white/75 backdrop-blur-2xl border border-white/85 shadow-[0_8px_30px_-10px_rgba(15,23,42,0.07),inset_0_1px_0_0_rgba(255,255,255,0.95)] transition-colors overflow-hidden"
+                initial={
+                  reduced
+                    ? { opacity: 1 }
+                    : { opacity: 0, y: 26, scale: 0.985, filter: "blur(5px)" }
+                }
+                whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                viewport={{ once: true, amount: 0.22 }}
+                transition={{
+                  duration: 0.65,
+                  delay: Math.min(idx * 0.06, 0.28),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={`rounded-2xl backdrop-blur-2xl border transition-all duration-300 overflow-hidden ${
+                  isOpen
+                    ? "bg-white/75 border-white shadow-[0_16px_44px_-14px_rgba(15,23,42,0.1),inset_0_1px_0_0_rgba(255,255,255,0.95)]"
+                    : "bg-white/48 hover:bg-white/68 border-white/80 shadow-[0_8px_28px_-10px_rgba(15,23,42,0.06),inset_0_1px_0_0_rgba(255,255,255,0.9)]"
+                }`}
               >
                 <button
                   type="button"
@@ -161,26 +196,40 @@ export function FaqsClient() {
                   className="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left cursor-pointer"
                 >
                   <div>
-                    <span className="inline-block text-[10px] font-mono uppercase tracking-widest text-blue-700/80 mb-1">
+                    <span className="inline-block text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 mb-1.5">
                       {item.tag}
                     </span>
-                    <h2 className="text-base sm:text-lg font-semibold text-slate-900">
+                    <h2 className="text-[15.5px] sm:text-[17px] font-medium tracking-[-0.01em] text-slate-900 leading-snug">
                       {item.question}
                     </h2>
                   </div>
-                  <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-slate-500 transition-transform duration-300 ${
-                      isOpen ? "rotate-180 text-blue-600" : ""
+                  <div
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                      isOpen
+                        ? "border-slate-900/15 bg-slate-900 text-white rotate-180"
+                        : "border-slate-900/10 bg-white/60 text-slate-500"
                     }`}
-                  />
+                  >
+                    <ChevronDown className="h-4 w-4" />
+                  </div>
                 </button>
 
-                {isOpen ? (
-                  <div className="px-5 sm:px-6 pb-6 pt-0 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-900/5">
-                    <p className="pt-4">{item.answer}</p>
-                  </div>
-                ) : null}
-              </div>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-5 sm:px-6 pb-6 pt-0 text-sm sm:text-[15px] text-slate-600 leading-relaxed border-t border-slate-900/[0.05]">
+                        <p className="pt-4">{item.answer}</p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
             );
           })}
         </div>
