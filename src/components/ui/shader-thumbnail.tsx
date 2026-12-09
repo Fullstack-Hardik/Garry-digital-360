@@ -83,7 +83,7 @@ const FRAGMENT_SHADER = `
     float v = 0.0;
     float a = 0.5;
     mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 3; i++) {
       v += a * noise(p);
       p = rot * p * 2.02;
       a *= 0.5;
@@ -234,9 +234,8 @@ export function ShaderThumbnail({
     const c3 = hexToVec3(palette[2]);
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
-      const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+      const w = Math.max(1, Math.floor(canvas.clientWidth));
+      const h = Math.max(1, Math.floor(canvas.clientHeight));
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
@@ -249,6 +248,7 @@ export function ShaderThumbnail({
 
     let rafId = 0;
     let visible = true;
+    let lastDraw = 0;
     const start = performance.now();
 
     const io = new IntersectionObserver(
@@ -261,7 +261,8 @@ export function ShaderThumbnail({
 
     const render = (now: number) => {
       rafId = requestAnimationFrame(render);
-      if (!visible) return;
+      if (!visible || now - lastDraw < 33) return;
+      lastDraw = now;
       resize();
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.useProgram(program);

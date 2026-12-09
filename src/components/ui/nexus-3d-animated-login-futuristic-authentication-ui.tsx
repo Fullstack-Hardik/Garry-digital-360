@@ -592,8 +592,8 @@ interface TechItem {
 }
 
 const ORBITS = [
-  { radius: 150, duration: 70, direction: 1 },
-  { radius: 235, duration: 100, direction: -1 },
+  { radius: 158, duration: 54, direction: 1 },
+  { radius: 242, duration: 82, direction: -1 },
 ] as const;
 
 const TECH: TechItem[] = [
@@ -652,11 +652,12 @@ const TechScene = memo(function TechScene({
               style={{
                 border: "2px solid transparent",
                 borderTopColor: i === 0 ? accent : CYAN,
-                borderRightColor: withAlpha(i === 0 ? accent : CYAN, 0.25),
-                filter: `drop-shadow(0 0 6px ${i === 0 ? accent : CYAN})`,
+                borderRightColor: withAlpha(i === 0 ? accent : CYAN, 0.38),
+                borderBottomColor: withAlpha(i === 0 ? BLUE : accent, 0.14),
+                filter: `drop-shadow(0 0 10px ${withAlpha(i === 0 ? accent : CYAN, 0.7)})`,
               }}
               animate={animate ? { rotate: orbit.direction * 360 } : undefined}
-              transition={{ duration: 18 + i * 8, repeat: Infinity, ease: "linear" }}
+              transition={{ duration: 16 + i * 7, repeat: Infinity, ease: "linear" }}
             />
           </div>
         ))}

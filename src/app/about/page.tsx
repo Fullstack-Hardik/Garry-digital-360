@@ -3,6 +3,7 @@ import Navbar from "@/components/navbar";
 import Aurora from "@/components/ui/Aurora";
 import MeadowRiseFooter from "@/components/ui/meadow-rise-footer";
 import CairnAgentsLanding from "@/components/ui/cairn-agents-landing";
+import { AboutLanyardIntro } from "@/components/about/about-lanyard-intro";
 
 export const metadata = {
   title: "About | Garry Digital 360",
@@ -39,6 +40,7 @@ export default function AboutPage() {
       {/* FOREGROUND CONTENT */}
       <div className="relative z-10">
         <Navbar />
+        <AboutLanyardIntro />
         <main>
           <CairnAgentsLanding
             brand="Garry Digital 360"

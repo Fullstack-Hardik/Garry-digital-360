@@ -234,10 +234,10 @@ export default function ContactPage() {
             </div>
           </section>
 
-          {/* 2. BACKGROUNDLESS DIRECT CONTACT & SOCIAL LINKS (AFTER FORM) */}
-          <section aria-label="Social Media and Direct Contact" className="w-full py-8 sm:py-10">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-              <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-5 sm:gap-x-10">
+          {/* 2. LARGE ICON-ONLY BRAND SOCIAL LINKS (AFTER FORM, NO BACKGROUND) */}
+          <section aria-label="Social Media and Direct Contact" className="w-full py-10 sm:py-12">
+            <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12">
                 {SOCIAL_LINKS.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -246,24 +246,14 @@ export default function ContactPage() {
                       href={item.href}
                       target={item.external ? "_blank" : undefined}
                       rel={item.external ? "noopener noreferrer" : undefined}
+                      title={`${item.label} — ${item.detail}`}
                       aria-label={`${item.label}: ${item.detail}`}
-                      className="group relative flex flex-col items-center px-2 py-1.5 text-slate-700 hover:text-slate-950 transition-colors"
+                      className="group relative flex flex-col items-center p-2 transition-transform duration-300 hover:-translate-y-1.5 hover:scale-110"
                     >
-                      <div className="flex items-center gap-2.5">
-                        <Icon className={`h-5 w-5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 ${item.iconColor}`} />
-                        <div className="text-left">
-                          <div className="text-sm font-semibold tracking-tight text-slate-900 leading-tight">
-                            {item.label}
-                          </div>
-                          <div className="text-[11.5px] text-slate-500 group-hover:text-slate-700 transition-colors">
-                            {item.detail}
-                          </div>
-                        </div>
-                      </div>
-
+                      <Icon className={`h-9 w-9 sm:h-10 sm:w-10 shrink-0 drop-shadow-sm ${item.iconColor}`} />
                       <span
                         aria-hidden="true"
-                        className="google-hover-line mt-2 h-[2px] w-full rounded-full origin-center scale-x-0 opacity-0 transition-all duration-300 ease-out group-hover:scale-x-100 group-hover:opacity-100"
+                        className="google-hover-line mt-2.5 h-[2.5px] w-full rounded-full origin-center scale-x-0 opacity-0 transition-all duration-300 ease-out group-hover:scale-x-100 group-hover:opacity-100"
                       />
                     </a>
                   );

@@ -11,7 +11,7 @@ const TECH_ITEMS: TechItem[] = [
   {
     name: "Next.js",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-11 w-11 sm:h-12 sm:w-12" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="h-12 w-12 sm:h-14 sm:w-14" fill="none" aria-hidden="true">
         <circle cx="12" cy="12" r="10.5" fill="#0F172A" />
         <path
           d="M16.95 17.75L9.7 8.4H8.25v7.2h1.22V9.98l6.47 8.48c.35-.21.69-.45 1.01-.71z"
@@ -30,7 +30,7 @@ const TECH_ITEMS: TechItem[] = [
   {
     name: "React",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-11 w-11 sm:h-12 sm:w-12" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="h-12 w-12 sm:h-14 sm:w-14" fill="none" aria-hidden="true">
         <circle cx="12" cy="12" r="2.15" fill="#0EA5E9" />
         <g stroke="#0EA5E9" strokeWidth="1.35">
           <ellipse cx="12" cy="12" rx="10" ry="3.8" />
@@ -43,7 +43,7 @@ const TECH_ITEMS: TechItem[] = [
   {
     name: "Vite",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-11 w-11 sm:h-12 sm:w-12" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="h-12 w-12 sm:h-14 sm:w-14" fill="none" aria-hidden="true">
         <path
           d="M21.4 4.2L12.5 20.1c-.22.39-.78.39-1 0L2.6 4.2c-.24-.43.11-.95.59-.86l8.8 1.57c.08.01.16.01.24 0l8.58-1.57c.48-.09.83.43.59.86z"
           fill="url(#tm-vite-a)"
@@ -69,7 +69,7 @@ const TECH_ITEMS: TechItem[] = [
   {
     name: "TypeScript",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-11 w-11 sm:h-12 sm:w-12" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="h-12 w-12 sm:h-14 sm:w-14" fill="none" aria-hidden="true">
         <rect x="2" y="2" width="20" height="20" rx="5" fill="#3178C6" />
         <path
           d="M13.2 12.1H10.9V18H9.25v-5.9H7v-1.4h6.2v1.4zm1.1 4.1c.48.29 1.13.48 1.8.48.72 0 1.15-.29 1.15-.74 0-.42-.33-.65-1.2-.96-1.2-.42-1.92-1.05-1.92-2.12 0-1.22 1.01-2.1 2.55-2.1.76 0 1.37.16 1.79.36l-.39 1.32c-.31-.15-.79-.32-1.42-.32-.66 0-1.02.31-1.02.67 0 .42.38.62 1.29.96 1.24.46 1.83 1.1 1.83 2.13 0 1.23-.96 2.18-2.72 2.18-.82 0-1.63-.21-2.06-.46l.32-1.42z"
@@ -81,7 +81,7 @@ const TECH_ITEMS: TechItem[] = [
   {
     name: "JavaScript",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-11 w-11 sm:h-12 sm:w-12" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="h-12 w-12 sm:h-14 sm:w-14" fill="none" aria-hidden="true">
         <rect x="2" y="2" width="20" height="20" rx="5" fill="#F7DF1E" />
         <path
           d="M12.95 16.5c.26.47.62.82 1.25.82.55 0 .9-.27.9-.65 0-.45-.36-.61-.96-.87l-.33-.14c-.95-.4-1.58-.91-1.58-1.98 0-.99.75-1.74 1.93-1.74.84 0 1.44.29 1.87 1.05l-1.02.66c-.23-.4-.47-.56-.85-.56-.39 0-.63.24-.63.56 0 .39.25.55.81.79l.33.14c1.12.48 1.75.97 1.75 2.07 0 1.19-.93 1.84-2.18 1.84-1.22 0-2.01-.58-2.4-1.35l1.11-.64zm-4.53.12c.19.34.37.63.79.63.4 0 .66-.16.66-.77v-4.16h1.23v4.18c0 1.27-.74 1.85-1.83 1.85-.98 0-1.55-.51-1.84-1.12l.99-.61z"
@@ -93,7 +93,7 @@ const TECH_ITEMS: TechItem[] = [
   {
     name: "Tailwind CSS",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-11 w-11 sm:h-12 sm:w-12" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="h-12 w-12 sm:h-14 sm:w-14" fill="none" aria-hidden="true">
         <path
           d="M12 5.5c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.9 1.35.98.99 2.12 2.15 4.6 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.9-1.35C15.62 6.66 14.48 5.5 12 5.5zM7 11.5c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.9 1.35.98.99 2.12 2.15 4.6 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.9-1.35-.98-.99-2.12-2.15-4.6-2.15z"
           fill="#06B6D4"
@@ -104,7 +104,7 @@ const TECH_ITEMS: TechItem[] = [
   {
     name: "HTML5",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-11 w-11 sm:h-12 sm:w-12" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="h-12 w-12 sm:h-14 sm:w-14" fill="none" aria-hidden="true">
         <path d="M4 3h16l-1.45 16.2L12 21l-6.55-1.8L4 3z" fill="#E34F26" />
         <path d="M12 4.3v15.3l5.3-1.46L18.5 4.3H12z" fill="#EF652A" />
         <path
@@ -121,7 +121,7 @@ const TECH_ITEMS: TechItem[] = [
   {
     name: "CSS3",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-11 w-11 sm:h-12 sm:w-12" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="h-12 w-12 sm:h-14 sm:w-14" fill="none" aria-hidden="true">
         <path d="M4 3h16l-1.45 16.2L12 21l-6.55-1.8L4 3z" fill="#1572B6" />
         <path d="M12 4.3v15.3l5.3-1.46L18.5 4.3H12z" fill="#33A9DC" />
         <path
@@ -138,7 +138,7 @@ const TECH_ITEMS: TechItem[] = [
   {
     name: "MongoDB",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-11 w-11 sm:h-12 sm:w-12" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="h-12 w-12 sm:h-14 sm:w-14" fill="none" aria-hidden="true">
         <path
           d="M12.3 2.2s4.7 4.4 4.7 10.1c0 4.2-2.7 7-4.2 8.1l-.4 1.6h-.8l-.3-1.6C9.7 19.3 7 16.5 7 12.3 7 6.6 11.7 2.2 12 2l.3.2z"
           fill="#47A248"
@@ -154,7 +154,7 @@ const TECH_ITEMS: TechItem[] = [
   {
     name: "Node.js",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-11 w-11 sm:h-12 sm:w-12" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="h-12 w-12 sm:h-14 sm:w-14" fill="none" aria-hidden="true">
         <path d="M12 2.2l8.5 4.9v9.8L12 21.8l-8.5-4.9V7.1L12 2.2z" fill="#539E43" />
         <path d="M12 2.2v19.6l8.5-4.9V7.1L12 2.2z" fill="#68B857" fillOpacity="0.45" />
         <circle cx="12" cy="12" r="3.4" fill="#FFFFFF" fillOpacity="0.92" />
@@ -162,9 +162,24 @@ const TECH_ITEMS: TechItem[] = [
     ),
   },
   {
+    name: "Python",
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-12 w-12 sm:h-14 sm:w-14" fill="none" aria-hidden="true">
+        <path
+          d="M11.9 2C7.4 2 7.7 3.95 7.7 3.95l.01 2.02h4.27v.61H5.97S3 6.24 3 10.74c0 4.5 2.5 4.34 2.5 4.34h1.49v-2.09s-.08-2.5 2.46-2.5h4.24s2.38.04 2.38-2.3V4.3S16.45 2 11.9 2zm-2.36 1.33a.77.77 0 110 1.54.77.77 0 010-1.54z"
+          fill="#3776AB"
+        />
+        <path
+          d="M12.1 22c4.5 0 4.2-1.95 4.2-1.95l-.01-2.02h-4.27v-.61h6.01S21 17.76 21 13.26c0-4.5-2.5-4.34-2.5-4.34h-1.49v2.09s.08 2.5-2.46 2.5h-4.24s-2.38-.04-2.38 2.3v3.89S7.55 22 12.1 22zm2.36-1.33a.77.77 0 110-1.54.77.77 0 010 1.54z"
+          fill="#FFD43B"
+        />
+      </svg>
+    ),
+  },
+  {
     name: "GitHub",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-11 w-11 sm:h-12 sm:w-12" fill="#181717" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="h-12 w-12 sm:h-14 sm:w-14" fill="#181717" aria-hidden="true">
         <path
           fillRule="evenodd"
           clipRule="evenodd"
@@ -176,7 +191,7 @@ const TECH_ITEMS: TechItem[] = [
   {
     name: "Vercel",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-11 w-11 sm:h-12 sm:w-12" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="h-12 w-12 sm:h-14 sm:w-14" fill="none" aria-hidden="true">
         <circle cx="12" cy="12" r="10.5" fill="#0F172A" />
         <path d="M12 6.2l6.2 10.6H5.8L12 6.2z" fill="#FFFFFF" />
       </svg>
@@ -185,7 +200,7 @@ const TECH_ITEMS: TechItem[] = [
   {
     name: "Render",
     icon: (
-      <svg viewBox="0 0 24 24" className="h-11 w-11 sm:h-12 sm:w-12" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="h-12 w-12 sm:h-14 sm:w-14" fill="none" aria-hidden="true">
         <rect x="2" y="2" width="20" height="20" rx="5.5" fill="#0F172A" />
         <path
           d="M15.6 7.2a4.4 4.4 0 00-4.38 4.02c-.05.61-.55 1.08-1.16 1.08H7.2v4.5h4.5v-2.4c0-.66.54-1.2 1.2-1.2h2.7a4.4 4.4 0 000-8.8z"
@@ -245,7 +260,7 @@ export function TechMarquee() {
 
           <div className="gd-marquee-track items-center">
             {[0, 1].map((dupIdx) => (
-              <div key={dupIdx} className="flex items-center gap-10 sm:gap-14 pr-10 sm:pr-14">
+              <div key={dupIdx} className="flex items-center gap-14 sm:gap-20 pr-14 sm:pr-20">
                 {TECH_ITEMS.map((item) => (
                   <div
                     key={`${dupIdx}-${item.name}`}
