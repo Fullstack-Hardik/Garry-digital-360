@@ -190,7 +190,7 @@ export function Navbar() {
           </Link>
 
           <Link
-            href="#blogs"
+            href="/blogs"
             className="text-sm font-medium text-slate-700 transition-colors hover:text-blue-600"
           >
             Blogs
@@ -204,7 +204,7 @@ export function Navbar() {
           </Link>
 
           <Link
-            href="#faqs"
+            href="/faqs"
             className="text-sm font-medium text-slate-700 transition-colors hover:text-blue-600"
           >
             FAQs
@@ -289,7 +289,7 @@ export function Navbar() {
               New 360° Tours
             </Link>
             <Link
-              href="#blogs"
+              href="/blogs"
               onClick={() => setMobileOpen(false)}
               className="rounded-lg px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
             >
@@ -303,7 +303,7 @@ export function Navbar() {
               About Us
             </Link>
             <Link
-              href="#faqs"
+              href="/faqs"
               onClick={() => setMobileOpen(false)}
               className="rounded-lg px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100"
             >

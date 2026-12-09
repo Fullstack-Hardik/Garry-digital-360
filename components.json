@@ -30,7 +30,7 @@
       "headers": {
         "Authorization": "Bearer ${REACTBITS_LICENSE_KEY}"
       }
-    }
+    },
+    "@23rd": "https://23rd.dev/r/{name}.json"
   }
 }
-
