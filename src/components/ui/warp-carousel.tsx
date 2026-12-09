@@ -696,10 +696,16 @@ function paintCard(cv: HTMLCanvasElement, card: WarpCard, family: string) {
     ctx.fillStyle = rgba(accent, 0.55);
     ctx.fillRect(18, 246, 36, 2.5);
 
-    // Shaded service name at the bottom
+    // Shaded service name at the bottom (auto-fit width cleanly inside 220px)
     const mainTitle = card.shadeLabel || card.footer || "";
-    const titlePx = sizeForCap(ctx, 700, family, 14.5, "H");
+    let titlePx = sizeForCap(ctx, 700, family, 14.5, "H");
     ctx.font = fontStr(700, titlePx, family);
+    const measured = ctx.measureText(mainTitle).width;
+    const maxWidth = CW - 36;
+    if (measured > maxWidth && measured > 0) {
+      titlePx = titlePx * (maxWidth / measured);
+      ctx.font = fontStr(700, titlePx, family);
+    }
     ctx.save();
     ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
     ctx.shadowBlur = 8 * k;

@@ -4,6 +4,7 @@ import Navbar from "@/components/navbar";
 import Aurora from "@/components/ui/Aurora";
 import { WarpCarousel, type WarpCard } from "@/components/ui/warp-carousel";
 import { WhatsAppContactForm } from "@/components/ui/login-form";
+import CloudAtlas from "@/components/ui/cloud-atlas";
 import MeadowRiseFooter from "@/components/ui/meadow-rise-footer";
 import { Mail, PhoneCall, MapPin, ArrowUpRight } from "lucide-react";
 
@@ -51,8 +52,8 @@ const SERVICE_WARP_CARDS: WarpCard[] = [
   {
     title: "Google Maps\n& VR Spaces",
     illustration: "360",
-    shadeLabel: "360",
-    shadeSublabel: "Virtual Tours • 8K HDR",
+    shadeLabel: "360° Virtual Tour",
+    shadeSublabel: "Street View • 8K HDR",
     accent: "#2dd4bf",
     glow: "#14b8a6",
     mesh: [
@@ -97,7 +98,7 @@ export default function ContactPage() {
       <div className="relative z-10">
         <Navbar />
 
-        <main className="pt-4 pb-16">
+        <main className="pt-4 pb-0">
           {/* Header */}
           <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center pt-6 pb-4">
             <span className="inline-block rounded-full bg-white/70 backdrop-blur-md px-3.5 py-1 text-xs font-semibold tracking-wide text-blue-700 ring-1 ring-slate-900/10 mb-3 shadow-sm">
@@ -137,13 +138,43 @@ export default function ContactPage() {
             </div>
           </section>
 
-          {/* 2. WHATSAPP INQUIRY FORM (Smokey Glassmorphic Form) */}
-          <section id="contact-form" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
-            <WhatsAppContactForm whatsappNumber="919740044911" />
+          {/* 2. CLOUDY BACKDROP + TRANSPARENT PLASMA-RAY WHATSAPP FORM */}
+          <section
+            id="contact-form"
+            className="relative w-full py-14 sm:py-20 overflow-hidden"
+          >
+            {/* Billowing Cloudy Shader behind the transparent glass form */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-0"
+              style={{
+                maskImage:
+                  "linear-gradient(180deg, transparent 0%, black 16%, black 84%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(180deg, transparent 0%, black 16%, black 84%, transparent 100%)",
+              }}
+            >
+              <CloudAtlas
+                coverage={0.68}
+                density={0.85}
+                scale={1.0}
+                opacity={0.9}
+                wind={0.18}
+                billow={1.3}
+                speed={0.8}
+                interactive={true}
+                skyColor={[0.72, 0.84, 0.98]}
+                cloudColor={[0.96, 0.98, 1.0]}
+              />
+            </div>
+
+            <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <WhatsAppContactForm whatsappNumber="919740044911" />
+            </div>
           </section>
 
           {/* 3. DIRECT COMPANY DETAILS — STRETCHED EDGE-FADED APPLE GLASSMORPHISM BAND */}
-          <section aria-label="Direct Contact Details" className="w-full py-10">
+          <section aria-label="Direct Contact Details" className="w-full pt-4 pb-16">
             <div
               className="relative w-full py-10 sm:py-12 px-4 sm:px-8 bg-white/40 backdrop-blur-2xl border-y border-white/80 shadow-[0_20px_60px_-15px_rgba(15,23,42,0.07),inset_0_1px_0_0_rgba(255,255,255,0.95)]"
               style={{
@@ -224,6 +255,53 @@ export default function ContactPage() {
                   </a>
                 </div>
               </div>
+            </div>
+          </section>
+
+          {/* 4. DARK VINTAGE CINEMATIC ENDING TRANSITION */}
+          <section
+            aria-label="Closing Chapter"
+            className="relative w-full overflow-hidden"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(28,23,20,0.88) 28%, #120e0b 58%, #1c1510 78%, #f7eee2 100%)",
+            }}
+          >
+            {/* Analog vintage film grain & radial dark vignette */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-20 mix-blend-overlay"
+              style={{
+                backgroundImage:
+                  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(circle at center, transparent 35%, rgba(0,0,0,0.62) 100%)",
+              }}
+            />
+
+            <div className="relative z-10 mx-auto max-w-4xl px-6 py-28 sm:py-36 text-center">
+              {/* Vintage chapter hairline ornament */}
+              <div className="flex items-center justify-center gap-4 mb-6">
+                <span className="h-px w-14 sm:w-24 bg-gradient-to-r from-transparent to-amber-200/45" />
+                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.34em] text-amber-200/75">
+                  Fin · End of Reel
+                </span>
+                <span className="h-px w-14 sm:w-24 bg-gradient-to-l from-transparent to-amber-200/45" />
+              </div>
+
+              <p className="font-serif italic text-2xl sm:text-4xl text-amber-50/90 tracking-wide drop-shadow-md">
+                &ldquo;Every great brand begins at the end of ordinary.&rdquo;
+              </p>
+
+              <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.26em] text-stone-400">
+                Garry Digital 360 · Meerut · India
+              </p>
             </div>
           </section>
         </main>

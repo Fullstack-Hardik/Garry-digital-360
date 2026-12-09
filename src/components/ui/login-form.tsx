@@ -49,6 +49,44 @@ void main() {
 }
 `;
 
+// Fragment shader source code for translucent plasma rays (alpha blended so clouds behind remain visible)
+const fragmentPlasmaRaysSource = `
+precision mediump float;
+
+uniform vec2 iResolution;
+uniform float iTime;
+uniform vec2 iMouse;
+
+void main() {
+    vec2 p = (2.0 * gl_FragCoord.xy - iResolution.xy) / min(iResolution.x, iResolution.y);
+    vec2 mouse = (2.0 * iMouse / iResolution) - 1.0;
+
+    vec2 origin = vec2(-0.32 + mouse.x * 0.18, 0.72 + mouse.y * 0.12);
+    vec2 d = p - origin;
+    float angle = atan(d.y, d.x);
+    float dist = length(d);
+
+    float t = iTime * 0.42;
+
+    float ray1 = pow(max(0.0, sin(angle * 7.0 + t * 1.1 + sin(dist * 3.2 - t))), 3.0);
+    float ray2 = pow(max(0.0, cos(angle * 11.0 - t * 0.8 + cos(dist * 4.5 + t))), 4.0);
+    float ray3 = pow(max(0.0, sin(angle * 4.0 + t * 0.6)), 2.5);
+
+    float plasma = 0.5 + 0.5 * sin(p.x * 3.2 + t + sin(p.y * 2.4 - t * 0.7));
+    float beams = (ray1 * 0.58 + ray2 * 0.48 + ray3 * 0.36) * exp(-dist * 0.52);
+
+    vec3 cyan = vec3(0.24, 0.82, 1.0);
+    vec3 indigo = vec3(0.42, 0.38, 1.0);
+    vec3 violet = vec3(0.76, 0.38, 0.98);
+
+    vec3 col = mix(indigo, cyan, plasma);
+    col = mix(col, violet, ray2 * 0.65);
+
+    float alpha = clamp(beams * 0.58 + 0.08 * exp(-dist * 0.8), 0.0, 0.52);
+    gl_FragColor = vec4(col * alpha, alpha);
+}
+`;
+
 type BlurSize = "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
 
 interface SmokeyBackgroundProps {
@@ -196,6 +234,118 @@ export function SmokeyBackground({
 }
 
 /**
+ * Translucent WebGL plasma rays layer — allows clouds behind the form to show cleanly.
+ */
+export function PlasmaRaysBackground({ className = "" }: { className?: string }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const mouseRef = useRef({ x: 0, y: 0, hovering: false });
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true });
+    if (!gl) return;
+
+    const compileShader = (type: number, source: string): WebGLShader | null => {
+      const shader = gl.createShader(type);
+      if (!shader) return null;
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        gl.deleteShader(shader);
+        return null;
+      }
+      return shader;
+    };
+
+    const vertexShader = compileShader(gl.VERTEX_SHADER, vertexSmokeySource);
+    const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentPlasmaRaysSource);
+    if (!vertexShader || !fragmentShader) return;
+
+    const program = gl.createProgram();
+    if (!program) return;
+    gl.attachShader(program, vertexShader);
+    gl.attachShader(program, fragmentShader);
+    gl.linkProgram(program);
+
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+
+    gl.useProgram(program);
+    gl.clearColor(0, 0, 0, 0);
+
+    const positionBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+
+    const positionLocation = gl.getAttribLocation(program, "a_position");
+    gl.enableVertexAttribArray(positionLocation);
+    gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+    const iResolutionLocation = gl.getUniformLocation(program, "iResolution");
+    const iTimeLocation = gl.getUniformLocation(program, "iTime");
+    const iMouseLocation = gl.getUniformLocation(program, "iMouse");
+
+    const startTime = Date.now();
+    let raf = 0;
+
+    const render = () => {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (canvas.width !== width) canvas.width = width;
+      if (canvas.height !== height) canvas.height = height;
+      gl.viewport(0, 0, width, height);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+
+      const currentTime = (Date.now() - startTime) / 1000;
+      const { x, y, hovering } = mouseRef.current;
+
+      gl.uniform2f(iResolutionLocation, width, height);
+      gl.uniform1f(iTimeLocation, currentTime);
+      gl.uniform2f(iMouseLocation, hovering ? x : width * 0.5, hovering ? height - y : height * 0.5);
+
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      raf = requestAnimationFrame(render);
+    };
+
+    const handleMouseMove = (event: MouseEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      mouseRef.current.x = event.clientX - rect.left;
+      mouseRef.current.y = event.clientY - rect.top;
+    };
+    const handleMouseEnter = () => {
+      mouseRef.current.hovering = true;
+    };
+    const handleMouseLeave = () => {
+      mouseRef.current.hovering = false;
+    };
+
+    canvas.addEventListener("mousemove", handleMouseMove);
+    canvas.addEventListener("mouseenter", handleMouseEnter);
+    canvas.addEventListener("mouseleave", handleMouseLeave);
+
+    render();
+
+    return () => {
+      cancelAnimationFrame(raf);
+      canvas.removeEventListener("mousemove", handleMouseMove);
+      canvas.removeEventListener("mouseenter", handleMouseEnter);
+      canvas.removeEventListener("mouseleave", handleMouseLeave);
+      gl.deleteProgram(program);
+      gl.deleteShader(vertexShader);
+      gl.deleteShader(fragmentShader);
+      gl.deleteBuffer(positionBuffer);
+    };
+  }, []);
+
+  return (
+    <div className={`pointer-events-none absolute inset-0 w-full h-full overflow-hidden ${className}`}>
+      <canvas ref={canvasRef} className="w-full h-full" />
+    </div>
+  );
+}
+
+/**
  * Glassmorphism login form component with animated floating labels.
  */
 export function LoginForm() {
@@ -261,191 +411,291 @@ export interface WhatsAppContactFormProps {
   whatsappNumber?: string;
 }
 
+const EYE_CLOSE_CSS = `
+@keyframes gd-eye-blink {
+  0%, 84% { transform: scaleY(0); }
+  91% { transform: scaleY(1); }
+  100% { transform: scaleY(0); }
+}
+.gd-eyelid-top {
+  transform-origin: top center;
+  animation: gd-eye-blink 7.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+.gd-eyelid-bottom {
+  transform-origin: bottom center;
+  animation: gd-eye-blink 7.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+.gd-eyelid-closed {
+  animation: none !important;
+  transform: scaleY(1) !important;
+  transition: transform 0.7s cubic-bezier(0.45, 0, 0.25, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .gd-eyelid-top, .gd-eyelid-bottom {
+    animation: none;
+    transform: scaleY(0);
+  }
+}
+`;
+
 /**
- * Contact Inquiry Form built on the animated floating-label & glassmorphism pattern,
- * sending structured lead data directly to Garry Digital 360 on WhatsApp.
+ * Translucent glassmorphic WhatsApp inquiry form with plasma ray shader inside,
+ * detailed project fields, and a single eyelid-close ("eyes close") animation.
  */
 export function WhatsAppContactForm({ whatsappNumber = "919740044911" }: WhatsAppContactFormProps) {
   const [name, setName] = useState("");
-  const [contact, setContact] = useState("");
-  const [reason, setReason] = useState("Web Development");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [reason, setReason] = useState("Website Development & Custom Software");
   const [company, setCompany] = useState("");
-  const [budget, setBudget] = useState("");
+  const [location, setLocation] = useState("");
+  const [budget, setBudget] = useState("₹15,000 – ₹40,000");
+  const [timeline, setTimeline] = useState("2–4 Weeks");
   const [details, setDetails] = useState("");
-  const [sent, setSent] = useState(false);
+  const [eyesClosed, setEyesClosed] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !contact.trim()) return;
+    if (!name.trim() || !phone.trim()) return;
 
     const lines = [
-      `Hello Garry Digital 360! New Project Inquiry:`,
+      `Hello Garry Digital 360! New Project Brief:`,
       ``,
       `*Name:* ${name.trim()}`,
-      `*Contact:* ${contact.trim()}`,
-      `*Service / Reason:* ${reason.trim()}`,
+      `*Phone / WhatsApp:* ${phone.trim()}`,
+      email.trim() ? `*Email:* ${email.trim()}` : null,
+      `*Service / Reason:* ${reason}`,
       company.trim() ? `*Business / Brand:* ${company.trim()}` : null,
-      budget.trim() ? `*Budget / Timeline:* ${budget.trim()}` : null,
-      details.trim() ? `*Project Notes:* ${details.trim()}` : null,
+      location.trim() ? `*City / Location:* ${location.trim()}` : null,
+      budget ? `*Estimated Budget:* ${budget}` : null,
+      timeline ? `*Preferred Timeline:* ${timeline}` : null,
+      details.trim() ? `*Requirements:* ${details.trim()}` : null,
     ].filter(Boolean);
 
+    setEyesClosed(true);
     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
     window.open(url, "_blank", "noopener,noreferrer");
-    setSent(true);
-    window.setTimeout(() => setSent(false), 5000);
   };
 
   return (
-    <div className="relative w-full max-w-2xl mx-auto rounded-3xl overflow-hidden shadow-[0_24px_70px_-15px_rgba(15,23,42,0.22)] border border-white/60 bg-slate-950/90">
-      {/* Interactive Smokey WebGL Shader behind the frosted glass form */}
-      <SmokeyBackground backdropBlurAmount="md" color="#2563EB" className="opacity-70" />
+    <div className="relative w-full max-w-3xl mx-auto rounded-3xl overflow-hidden shadow-[0_24px_80px_-20px_rgba(15,23,42,0.22)] border border-white/50 bg-slate-950/30 backdrop-blur-2xl">
+      <style>{EYE_CLOSE_CSS}</style>
 
-      <div className="relative z-10 p-7 sm:p-10 bg-slate-950/45 backdrop-blur-2xl border border-white/15">
-        <div className="text-left mb-8">
-          <span className="inline-block rounded-full bg-blue-500/15 px-3 py-1 text-[11px] font-semibold tracking-wider uppercase text-blue-300 ring-1 ring-blue-400/30 mb-3">
-            Direct WhatsApp Consultation
-          </span>
+      {/* Translucent Plasma Rays Shader inside the glass form */}
+      <PlasmaRaysBackground className="opacity-95" />
+
+      {/* Subtle frosted layer so clouds behind remain visible while keeping text crisp */}
+      <div className="relative z-10 p-7 sm:p-11 bg-slate-950/25">
+        <div className="text-left mb-8 border-b border-white/15 pb-5">
+          <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-cyan-200/90 mb-2">
+            Direct Consultation · WhatsApp Brief
+          </p>
           <h2 className="font-changa text-3xl sm:text-4xl font-normal tracking-wide text-white">
-            Start a Conversation
+            Tell Us About Your Project
           </h2>
-          <p className="mt-1.5 text-sm text-slate-300">
-            Share your requirements below — your brief opens straight on WhatsApp with our team.
+          <p className="mt-1.5 text-sm text-slate-100/85 max-w-xl">
+            Fill in your project requirements — once submitted, your complete brief opens directly on WhatsApp with our team.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-7">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
-            {/* Name */}
-            <div className="relative z-0">
+        <form onSubmit={handleSubmit} className="space-y-6">
+          {/* Row 1: Name & Phone */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label htmlFor="gd_name" className="block text-xs font-medium uppercase tracking-wider text-slate-100/85 mb-2">
+                Full Name *
+              </label>
               <input
+                id="gd_name"
                 type="text"
-                id="contact_name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-white/30 appearance-none focus:outline-none focus:ring-0 focus:border-cyan-400 peer"
-                placeholder=" "
+                placeholder="e.g. Aarav Sharma"
                 required
+                className="w-full rounded-xl bg-white/12 border border-white/25 px-4 py-2.5 text-sm text-white placeholder:text-slate-200/55 focus:outline-none focus:border-cyan-300"
               />
-              <label
-                htmlFor="contact_name"
-                className="absolute text-sm text-slate-300 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-cyan-300 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-              >
-                Your Full Name *
-              </label>
             </div>
 
-            {/* Contact */}
-            <div className="relative z-0">
-              <input
-                type="text"
-                id="contact_phone_email"
-                value={contact}
-                onChange={(e) => setContact(e.target.value)}
-                className="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-white/30 appearance-none focus:outline-none focus:ring-0 focus:border-cyan-400 peer"
-                placeholder=" "
-                required
-              />
-              <label
-                htmlFor="contact_phone_email"
-                className="absolute text-sm text-slate-300 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-cyan-300 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-              >
-                Phone Number or Email *
+            <div>
+              <label htmlFor="gd_phone" className="block text-xs font-medium uppercase tracking-wider text-slate-100/85 mb-2">
+                Phone / WhatsApp Number *
               </label>
+              <input
+                id="gd_phone"
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="+91 98XXX XXXXX"
+                required
+                className="w-full rounded-xl bg-white/12 border border-white/25 px-4 py-2.5 text-sm text-white placeholder:text-slate-200/55 focus:outline-none focus:border-cyan-300"
+              />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
-            {/* Reason / Service */}
-            <div className="relative z-0">
-              <select
-                id="contact_reason"
-                value={reason}
-                onChange={(e) => setReason(e.target.value)}
-                className="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-white/30 appearance-none focus:outline-none focus:ring-0 focus:border-cyan-400 peer cursor-pointer [&>option]:bg-slate-900 [&>option]:text-white"
-                required
-              >
-                <option value="Web Development">Web Development &amp; Custom Software</option>
-                <option value="SEO & Google Ranking">SEO &amp; Local Maps Ranking</option>
-                <option value="360° Virtual Tour">360° Virtual Tour Camera Shoot</option>
-                <option value="Digital Marketing & Ads">Digital Marketing, Video &amp; Ads</option>
-                <option value="General Inquiry">Other / Consultation</option>
-              </select>
-              <label
-                htmlFor="contact_reason"
-                className="absolute text-xs text-cyan-300 -top-3.5 left-0 origin-[0]"
-              >
+          {/* Row 2: Email & Reason */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label htmlFor="gd_email" className="block text-xs font-medium uppercase tracking-wider text-slate-100/85 mb-2">
+                Email Address
+              </label>
+              <input
+                id="gd_email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@company.com"
+                className="w-full rounded-xl bg-white/12 border border-white/25 px-4 py-2.5 text-sm text-white placeholder:text-slate-200/55 focus:outline-none focus:border-cyan-300"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="gd_reason" className="block text-xs font-medium uppercase tracking-wider text-slate-100/85 mb-2">
                 Reason / Service Needed *
               </label>
-            </div>
-
-            {/* Business / Brand */}
-            <div className="relative z-0">
-              <input
-                type="text"
-                id="contact_company"
-                value={company}
-                onChange={(e) => setCompany(e.target.value)}
-                className="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-white/30 appearance-none focus:outline-none focus:ring-0 focus:border-cyan-400 peer"
-                placeholder=" "
-              />
-              <label
-                htmlFor="contact_company"
-                className="absolute text-sm text-slate-300 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-cyan-300 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+              <select
+                id="gd_reason"
+                value={reason}
+                onChange={(e) => setReason(e.target.value)}
+                required
+                className="w-full rounded-xl bg-white/12 border border-white/25 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-300 cursor-pointer [&>option]:bg-slate-900 [&>option]:text-white"
               >
+                <option value="Website Development & Custom Software">Website Development &amp; Custom Software</option>
+                <option value="SEO & Google Maps Ranking">SEO &amp; Google Maps Ranking</option>
+                <option value="360° Virtual Tour Shoot">360° Virtual Tour Camera Shoot</option>
+                <option value="Digital Marketing & Video Ads">Digital Marketing, Reels &amp; Video Ads</option>
+                <option value="Complete 360° Brand Package">Complete 360° Growth Package</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Row 3: Business Name & City */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label htmlFor="gd_company" className="block text-xs font-medium uppercase tracking-wider text-slate-100/85 mb-2">
                 Business / Showroom Name
               </label>
+              <input
+                id="gd_company"
+                type="text"
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+                placeholder="Your store, clinic, hotel, or brand"
+                className="w-full rounded-xl bg-white/12 border border-white/25 px-4 py-2.5 text-sm text-white placeholder:text-slate-200/55 focus:outline-none focus:border-cyan-300"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="gd_location" className="block text-xs font-medium uppercase tracking-wider text-slate-100/85 mb-2">
+                City / Shoot Location
+              </label>
+              <input
+                id="gd_location"
+                type="text"
+                value={location}
+                onChange={(e) => setLocation(e.target.value)}
+                placeholder="e.g. Meerut, Delhi NCR, Pune"
+                className="w-full rounded-xl bg-white/12 border border-white/25 px-4 py-2.5 text-sm text-white placeholder:text-slate-200/55 focus:outline-none focus:border-cyan-300"
+              />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
-            {/* City / Location */}
-            <div className="relative z-0">
-              <input
-                type="text"
-                id="contact_budget"
+          {/* Row 4: Budget & Timeline */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label htmlFor="gd_budget" className="block text-xs font-medium uppercase tracking-wider text-slate-100/85 mb-2">
+                Estimated Budget
+              </label>
+              <select
+                id="gd_budget"
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
-                className="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-white/30 appearance-none focus:outline-none focus:ring-0 focus:border-cyan-400 peer"
-                placeholder=" "
-              />
-              <label
-                htmlFor="contact_budget"
-                className="absolute text-sm text-slate-300 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-cyan-300 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+                className="w-full rounded-xl bg-white/12 border border-white/25 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-300 cursor-pointer [&>option]:bg-slate-900 [&>option]:text-white"
               >
-                City or Target Timeline
-              </label>
+                <option value="Under ₹15,000">Under ₹15,000</option>
+                <option value="₹15,000 – ₹40,000">₹15,000 – ₹40,000</option>
+                <option value="₹40,000 – ₹1,00,000">₹40,000 – ₹1,00,000</option>
+                <option value="₹1,00,000+ / Enterprise">₹1,00,000+ / Custom Enterprise</option>
+              </select>
             </div>
 
-            {/* Brief Message */}
-            <div className="relative z-0">
-              <input
-                type="text"
-                id="contact_details"
-                value={details}
-                onChange={(e) => setDetails(e.target.value)}
-                className="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-white/30 appearance-none focus:outline-none focus:ring-0 focus:border-cyan-400 peer"
-                placeholder=" "
-              />
-              <label
-                htmlFor="contact_details"
-                className="absolute text-sm text-slate-300 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-cyan-300 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-              >
-                Tell us briefly about your project
+            <div>
+              <label htmlFor="gd_timeline" className="block text-xs font-medium uppercase tracking-wider text-slate-100/85 mb-2">
+                Target Timeline
               </label>
+              <select
+                id="gd_timeline"
+                value={timeline}
+                onChange={(e) => setTimeline(e.target.value)}
+                className="w-full rounded-xl bg-white/12 border border-white/25 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-300 cursor-pointer [&>option]:bg-slate-900 [&>option]:text-white"
+              >
+                <option value="Immediate (This Week)">Immediate (This Week)</option>
+                <option value="2–4 Weeks">2–4 Weeks</option>
+                <option value="1–2 Months">1–2 Months</option>
+                <option value="Flexible / Exploring">Flexible / Exploring Options</option>
+              </select>
             </div>
           </div>
 
-          <div className="pt-2">
+          {/* Row 5: Detailed Message */}
+          <div>
+            <label htmlFor="gd_details" className="block text-xs font-medium uppercase tracking-wider text-slate-100/85 mb-2">
+              Project Goals &amp; Specific Details
+            </label>
+            <textarea
+              id="gd_details"
+              rows={3}
+              value={details}
+              onChange={(e) => setDetails(e.target.value)}
+              placeholder="Share key pages, features, square footage for 360° shoot, or target keywords..."
+              className="w-full rounded-xl bg-white/12 border border-white/25 px-4 py-2.5 text-sm text-white placeholder:text-slate-200/55 focus:outline-none focus:border-cyan-300 resize-none"
+            />
+          </div>
+
+          {/* Submit */}
+          <div className="pt-1">
             <button
               type="submit"
-              className="group w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:brightness-110 text-white text-sm font-semibold tracking-wide shadow-lg shadow-blue-600/25 focus:outline-none focus:ring-2 focus:ring-cyan-400 transition-all duration-300 cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-white/90 hover:bg-white text-slate-950 text-sm font-semibold tracking-wide shadow-lg cursor-pointer"
             >
-              <span>{sent ? "Opening WhatsApp..." : "Send Details via WhatsApp"}</span>
-              <ArrowRight className="h-4 w-4 transform group-hover:translate-x-1 transition-transform" />
+              <span>Send Complete Brief to WhatsApp</span>
+              <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </form>
       </div>
+
+      {/* ONLY ANIMATION ON FORM: Eyelid-close ("eyes close") upper & lower curved curtains */}
+      <div
+        aria-hidden={!eyesClosed}
+        className={`absolute inset-x-0 top-0 h-1/2 z-20 bg-slate-950/90 backdrop-blur-2xl border-b border-white/20 ${
+          eyesClosed ? "gd-eyelid-closed pointer-events-auto" : "gd-eyelid-top pointer-events-none"
+        }`}
+      />
+      <div
+        aria-hidden={!eyesClosed}
+        className={`absolute inset-x-0 bottom-0 h-1/2 z-20 bg-slate-950/90 backdrop-blur-2xl border-t border-white/20 ${
+          eyesClosed ? "gd-eyelid-closed pointer-events-auto" : "gd-eyelid-bottom pointer-events-none"
+        }`}
+      />
+
+      {eyesClosed ? (
+        <div className="absolute inset-0 z-30 flex flex-col items-center justify-center p-6 text-center">
+          <p className="text-xs font-mono uppercase tracking-[0.2em] text-cyan-300 mb-2">
+            Inquiry Prepared
+          </p>
+          <h3 className="font-changa text-3xl text-white">Opening WhatsApp Chat</h3>
+          <p className="mt-2 text-sm text-slate-300 max-w-sm">
+            Your project brief has been formatted for +91 97400 44911.
+          </p>
+          <button
+            type="button"
+            onClick={() => setEyesClosed(false)}
+            className="mt-6 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 px-5 py-2 text-xs font-semibold uppercase tracking-widest text-white cursor-pointer"
+          >
+            Reopen Form
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }
