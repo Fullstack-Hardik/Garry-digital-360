@@ -134,8 +134,8 @@ const PRESETS: MeadowPaletteMap = {
     pill: "#fffaf2",
     pillInk: "#1d140b",
     text: "#f6efe0",
-    muted: "#bdb294",
-    line: "rgba(246, 239, 224, 0.16)",
+    muted: "#dfd6c1",
+    line: "rgba(246, 239, 224, 0.18)",
   },
   moonlit: {
     sky: ["#121a26", "#27324a"],
@@ -165,32 +165,30 @@ const DEFAULT_COLUMNS: MeadowColumn[] = [
   {
     title: "Services",
     links: [
-      { label: "Website Development", href: "#services" },
-      { label: "Software & App Dev", href: "#services" },
-      { label: "Digital Marketing & Ads", href: "#services" },
-      { label: "Virtual Tours 360", href: "#services" },
-      { label: "Search Engine Optimization", href: "#services" },
-      { label: "Social Media Growth", href: "#services" },
-      { label: "Video Editing & Ads", href: "#services" },
+      { label: "Website Development", href: "/#services" },
+      { label: "Software & SaaS", href: "/#services" },
+      { label: "360° Virtual Tours", href: "/#services" },
+      { label: "Technical SEO", href: "/#services" },
+      { label: "Performance Ads & Video", href: "/#services" },
     ],
   },
   {
-    title: "Company",
+    title: "Explore",
     links: [
+      { label: "Home", href: "/" },
+      { label: "Our Works", href: "/works" },
+      { label: "Blogs & Insights", href: "/blogs" },
       { label: "About Us", href: "/about" },
-      { label: "Our Works", href: "#works" },
-      { label: "What's New", href: "#new" },
-      { label: "Blogs & Insights", href: "#blogs" },
-      { label: "FAQs", href: "#faqs" },
+      { label: "FAQs", href: "/faqs" },
     ],
   },
   {
-    title: "Contact & Support",
+    title: "Contact",
     links: [
-      { label: "Book Free Strategy Call", href: "#contact" },
+      { label: "Start a Project", href: "/contact" },
       { label: "support@garrydigital360.com", href: "mailto:support@garrydigital360.com" },
-      { label: "Headquarters: New Delhi, India", href: "#" },
-      { label: "Emergency Client Line", href: "tel:+919876543210" },
+      { label: "+91 98765 43210", href: "tel:+919876543210" },
+      { label: "New Delhi, India", href: "/contact" },
     ],
   },
 ]
@@ -952,7 +950,7 @@ const MRF_CSS = `
   gap: 44px;
 }
 @media (min-width: 860px) {
-  .mrf-grid { grid-template-columns: minmax(280px, 1.1fr) minmax(0, 1.9fr); gap: 56px; }
+  .mrf-grid { grid-template-columns: minmax(280px, 1fr) minmax(0, 2.2fr); gap: 72px; }
 }
 .mrf-brand { max-width: 360px; }
 .mrf-logo {
@@ -1089,16 +1087,16 @@ const MRF_CSS = `
 .mrf-cols {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px 24px;
+  gap: 44px 36px;
 }
 @media (min-width: 640px) {
-  .mrf-cols { grid-template-columns: repeat(var(--mrf-n), minmax(0, 1fr)); }
+  .mrf-cols { grid-template-columns: repeat(var(--mrf-n), minmax(0, 1fr)); gap: 44px 48px; }
 }
 .mrf-col h3 {
-  margin: 0 0 18px;
+  margin: 0 0 22px;
   font-size: 13.5px;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.02em;
   color: var(--mrf-text);
 }
 .mrf-col ul {
@@ -1106,7 +1104,7 @@ const MRF_CSS = `
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 11px;
+  gap: 15px;
 }
 .mrf-link {
   position: relative;
@@ -1136,7 +1134,7 @@ const MRF_CSS = `
 .mrf-link:hover, .mrf-link:focus-visible { color: var(--mrf-text); transform: translateX(8px); }
 .mrf-link:hover::before, .mrf-link:focus-visible::before { opacity: 1; transform: none; }
 .mrf-link:focus-visible { outline: 2px solid var(--mrf-text); outline-offset: 3px; }
-.mrf-social { display: flex; flex-wrap: wrap; gap: 8px; margin: -7px 0 0 -7px; }
+.mrf-social { display: flex; flex-wrap: wrap; gap: 12px; margin: -4px 0 0 -4px; }
 .mrf-icon {
   display: grid;
   place-items: center;
@@ -1170,7 +1168,7 @@ const MRF_CSS = `
   background: var(--mrf-line);
   transform: scaleX(0);
   transform-origin: 0 50%;
-  transition: transform 1800ms cubic-bezier(.65, 0, .25, 1) 1500ms;
+  transition: transform 900ms cubic-bezier(.65, 0, .25, 1) 240ms;
 }
 .mrf-in .mrf-rule { transform: none; }
 .mrf-bottom p { margin: 0; }
@@ -1731,17 +1729,17 @@ export default function MeadowRiseFooter({
         <div className="mrf-wrap">
           <div className="mrf-grid">
             <div className="mrf-brand">
-              <a className="mrf-logo mrf-r" href={brandHref} style={{ "--d": 1250 } as React.CSSProperties}>
+              <a className="mrf-logo mrf-r" href={brandHref} style={{ "--d": 120 } as React.CSSProperties}>
                 {logo ?? <PetalMark />}
                 <span>{name}</span>
               </a>
               {tagline ? (
-                <p className="mrf-tag mrf-r" style={{ "--d": 1380 } as React.CSSProperties}>
+                <p className="mrf-tag mrf-r" style={{ "--d": 180 } as React.CSSProperties}>
                   {tagline}
                 </p>
               ) : null}
               {newsletter ? (
-                <form className="mrf-form mrf-r" style={{ "--d": 1500 } as React.CSSProperties} data-state={formState} onSubmit={submit} noValidate>
+                <form className="mrf-form mrf-r" style={{ "--d": 240 } as React.CSSProperties} data-state={formState} onSubmit={submit} noValidate>
                   <label className="mrf-sr" htmlFor={inputId}>
                     Email address
                   </label>
@@ -1788,12 +1786,12 @@ export default function MeadowRiseFooter({
             <nav className="mrf-cols" aria-label="Footer">
               {columns.map((col, ci) => (
                 <div className="mrf-col" key={col.title + ci}>
-                  <h3 className="mrf-r" style={{ "--d": 1300 + ci * 90 } as React.CSSProperties}>
+                  <h3 className="mrf-r" style={{ "--d": 140 + ci * 50 } as React.CSSProperties}>
                     {col.title}
                   </h3>
                   <ul>
                     {col.links.map((l, li) => (
-                      <li key={l.label + li} className="mrf-r" style={{ "--d": 1380 + ci * 90 + li * 55 } as React.CSSProperties}>
+                      <li key={l.label + li} className="mrf-r" style={{ "--d": 180 + ci * 50 + li * 30 } as React.CSSProperties}>
                         <a className="mrf-link" href={l.href || "#"}>
                           {l.label}
                         </a>
@@ -1805,13 +1803,13 @@ export default function MeadowRiseFooter({
               {socials.length ? (
                 <div className="mrf-col">
                   {socialTitle ? (
-                    <h3 className="mrf-r" style={{ "--d": 1300 + columns.length * 90 } as React.CSSProperties}>
+                    <h3 className="mrf-r" style={{ "--d": 140 + columns.length * 50 } as React.CSSProperties}>
                       {socialTitle}
                     </h3>
                   ) : null}
                   <ul className="mrf-social">
                     {socials.map((s, i) => (
-                      <li key={s.icon + i} className="mrf-r" style={{ "--d": 1400 + columns.length * 90 + i * 60 } as React.CSSProperties}>
+                      <li key={s.icon + i} className="mrf-r" style={{ "--d": 200 + columns.length * 50 + i * 35 } as React.CSSProperties}>
                         <a className="mrf-icon" href={s.href || "#"} aria-label={s.label || SOCIAL_NAMES[s.icon]}>
                           <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
                             {SOCIAL_ICONS[s.icon]}
@@ -1829,11 +1827,11 @@ export default function MeadowRiseFooter({
 
           <div className="mrf-bottom">
             <span className="mrf-rule" aria-hidden="true" />
-            <p className="mrf-r" style={{ "--d": 1700 } as React.CSSProperties}>
+            <p className="mrf-r" style={{ "--d": 320 } as React.CSSProperties}>
               {line}
             </p>
             {legal.length ? (
-              <ul className="mrf-legal mrf-r" style={{ "--d": 1800 } as React.CSSProperties}>
+              <ul className="mrf-legal mrf-r" style={{ "--d": 360 } as React.CSSProperties}>
                 {legal.map((l, i) => (
                   <li key={l.label + i}>
                     <a className="mrf-link" href={l.href || "#"}>

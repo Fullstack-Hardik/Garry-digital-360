@@ -8,6 +8,7 @@ import GridFeatureCardsSection from "@/components/ui/grid-feature-cards-section"
 import InkOrbitFeatures from "@/components/ui/ink-orbit-features";
 import MeadowRiseFooter from "@/components/ui/meadow-rise-footer";
 import FlexCarousel from "@/components/ui/FlexCarousel";
+import TechMarquee from "@/components/ui/tech-marquee";
 import TechText from "@/components/ui/TechText";
 import Aurora from "@/components/ui/Aurora";
 
@@ -192,6 +193,9 @@ export default function Home() {
           </div>
         </section>
 
+        {/* TECH STACK MARQUEE (ABOVE OUR SERVICES) */}
+        <TechMarquee />
+
         {/* 3. SECTION 2: SERVICES SHOWCASE (SPLIT PHOTO SLIDER WITH CHROMATIC SHADERS) */}
         <section id="services" className="relative pt-12 md:pt-16 pb-0 mb-0 bg-gradient-to-b from-white to-purple-50/20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center pb-6 md:pb-8">
@@ -274,6 +278,7 @@ export default function Home() {
             cta={{ label: "Contact Us", href: "#contact" }}
             tagline="Garry Digital 360 — Accelerating brands through high-impact software and marketing engineering."
             placeholder="Enter your email"
+            socialTitle="Connect"
             preset="golden"
           />
         </div>

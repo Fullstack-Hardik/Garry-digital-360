@@ -133,7 +133,7 @@ const BEND_PRESETS = {
 const FIT_ASPECT: Record<string, number> = { portrait: 0.75, square: 1, landscape: 4 / 3 };
 const TAPS = 12;
 const PIXEL_BUDGET = 4.5e6;
-const INTRO_DURATION: Record<string, number> = { rise: 2.1, bloom: 1.6, spin: 2.2, deal: 1.5, fade: 0.35 };
+const INTRO_DURATION: Record<string, number> = { rise: 0.85, bloom: 0.75, spin: 1.0, deal: 0.8, fade: 0.25 };
 
 const wrap = (value: number, size: number) => ((((value + size / 2) % size) + size) % size) - size / 2;
 const clamp01 = (value: number) => Math.min(Math.max(value, 0), 1);
@@ -826,7 +826,7 @@ const FlexCarousel = ({
       }
       if (!pointer.dragging) {
         const spinning = introState.running && introState.kind === 'spin';
-        const stiffness = spinning ? 9 : mode === 'wheel' ? 80 : 55;
+        const stiffness = spinning ? 11 : mode === 'wheel' ? 110 : 75;
         const damping = 2 * Math.sqrt(stiffness);
         const steps = Math.ceil(dt / (1 / 240));
         const h = dt / steps;
@@ -1225,9 +1225,9 @@ const FlexCarousel = ({
         const cycle = Math.round((pos - m.centers[currIdx]) / m.loop) * m.loop;
         const minG = cycle + m.centers[0];
         const maxG = cycle + m.centers[lastIdx];
-        goal = Math.max(minG, Math.min(maxG, goal + delta * 1.25));
+        goal = Math.max(minG, Math.min(maxG, goal + delta * 1.45));
       } else {
-        goal += delta * 1.25;
+        goal += delta * 1.45;
       }
 
       mode = 'wheel';
@@ -1292,10 +1292,13 @@ const FlexCarousel = ({
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
-    const intersectionObserver = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      start();
-    });
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        start();
+      },
+      { rootMargin: '260px 0px' }
+    );
     intersectionObserver.observe(container);
 
     engineRef.current = {
