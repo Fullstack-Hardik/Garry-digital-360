@@ -66,6 +66,7 @@ const SERVICES_ITEMS = [
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Works", href: "/works" },
+  { label: "360° Tours", href: "/360deg" },
   { label: "Blogs", href: "/blogs" },
   { label: "About", href: "/about" },
   { label: "FAQs", href: "/faqs" },
