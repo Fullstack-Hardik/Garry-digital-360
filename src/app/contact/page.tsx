@@ -3,10 +3,44 @@ import * as React from "react";
 import Navbar from "@/components/navbar";
 import Aurora from "@/components/ui/Aurora";
 import { WarpCarousel, type WarpCard } from "@/components/ui/warp-carousel";
-import { WhatsAppContactForm } from "@/components/ui/login-form";
+import { NexusCloudyContact } from "@/components/ui/nexus-3d-animated-login-futuristic-authentication-ui";
 import CloudAtlas from "@/components/ui/cloud-atlas";
 import MeadowRiseFooter from "@/components/ui/meadow-rise-footer";
-import { Mail, PhoneCall, MapPin, ArrowUpRight } from "lucide-react";
+import {
+  Mail,
+  PhoneCall,
+  MapPin,
+  MessageCircle,
+} from "lucide-react";
+
+function InstagramIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+function LinkedinIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
+
+function YoutubeIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+      <path d="m10 15 5-3-5-3v6Z" />
+    </svg>
+  );
+}
 
 export const metadata: Metadata = {
   title: "Contact Us | Garry Digital 360 — Web Development, SEO & 360° Virtual Tours",
@@ -65,6 +99,58 @@ const SERVICE_WARP_CARDS: WarpCard[] = [
       "#052a2e", "#09474a", "#12757a", "#1c9ea3", "#094447", "#042326",
       "#021317", "#052226", "#083438", "#0c454a", "#052024", "#021114",
     ],
+  },
+];
+
+const SOCIAL_LINKS = [
+  {
+    label: "WhatsApp",
+    detail: "+91 97400 44911",
+    href: "https://wa.me/919740044911",
+    icon: MessageCircle,
+    external: true,
+  },
+  {
+    label: "Email",
+    detail: "garrydigital360@gmail.com",
+    href: "mailto:garrydigital360@gmail.com",
+    icon: Mail,
+    external: false,
+  },
+  {
+    label: "Call",
+    detail: "+91 97400 44911",
+    href: "tel:+919740044911",
+    icon: PhoneCall,
+    external: false,
+  },
+  {
+    label: "Instagram",
+    detail: "@garrydigital360",
+    href: "https://instagram.com",
+    icon: InstagramIcon,
+    external: true,
+  },
+  {
+    label: "LinkedIn",
+    detail: "Garry Digital 360",
+    href: "https://linkedin.com",
+    icon: LinkedinIcon,
+    external: true,
+  },
+  {
+    label: "YouTube",
+    detail: "Garry Digital 360",
+    href: "https://youtube.com",
+    icon: YoutubeIcon,
+    external: true,
+  },
+  {
+    label: "Meerut Studio",
+    detail: "F1-707, Meerut Sports City",
+    href: "https://maps.google.com/?q=F1-707+Meerut+Sports+City+Supertech+Modipuram+Meerut+250110",
+    icon: MapPin,
+    external: true,
   },
 ];
 
@@ -132,26 +218,26 @@ export default function ContactPage() {
                 interval={3.5}
                 background="#ffffff"
                 warp={0.95}
-                ariaLabel="Garry Digital 360 Core Services: Web Development, SEO, 360 Virtual Tours"
+                ariaLabel="Garry Digital 360 Core Services: Web Development, SEO, 360° Virtual Tour"
                 style={{ width: "100%", height: "100%" }}
               />
             </div>
           </section>
 
-          {/* 2. CLOUDY BACKDROP + TRANSPARENT PLASMA-RAY WHATSAPP FORM */}
+          {/* 2. CLOUDY BACKDROP + BRIGHT TRANSPARENT CLOUDY-GLASS NEXUS 3D FORM */}
           <section
             id="contact-form"
-            className="relative w-full py-14 sm:py-20 overflow-hidden"
+            className="relative w-full py-12 sm:py-16 overflow-hidden"
           >
-            {/* Billowing Cloudy Shader behind the transparent glass form */}
+            {/* Volumetric Cloudy Sky Shader behind the bright cloudy glass form */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 z-0"
               style={{
                 maskImage:
-                  "linear-gradient(180deg, transparent 0%, black 16%, black 84%, transparent 100%)",
+                  "linear-gradient(180deg, transparent 0%, black 14%, black 86%, transparent 100%)",
                 WebkitMaskImage:
-                  "linear-gradient(180deg, transparent 0%, black 16%, black 84%, transparent 100%)",
+                  "linear-gradient(180deg, transparent 0%, black 14%, black 86%, transparent 100%)",
               }}
             >
               <CloudAtlas
@@ -163,20 +249,20 @@ export default function ContactPage() {
                 billow={1.3}
                 speed={0.8}
                 interactive={true}
-                skyColor={[0.72, 0.84, 0.98]}
-                cloudColor={[0.96, 0.98, 1.0]}
+                skyColor={[0.78, 0.88, 1.0]}
+                cloudColor={[0.98, 0.99, 1.0]}
               />
             </div>
 
-            <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <WhatsAppContactForm whatsappNumber="919740044911" />
+            <div className="relative z-10">
+              <NexusCloudyContact whatsappNumber="919740044911" accentColor="#3B82F6" />
             </div>
           </section>
 
-          {/* 3. DIRECT COMPANY DETAILS — STRETCHED EDGE-FADED APPLE GLASSMORPHISM BAND */}
-          <section aria-label="Direct Contact Details" className="w-full pt-4 pb-16">
+          {/* 3. MINIMAL SOCIAL & CONTACT ICONS WITH COLORFUL GOOGLE-LIKE ANIMATED HOVER LINES */}
+          <section aria-label="Social Media and Direct Contact" className="w-full py-10">
             <div
-              className="relative w-full py-10 sm:py-12 px-4 sm:px-8 bg-white/40 backdrop-blur-2xl border-y border-white/80 shadow-[0_20px_60px_-15px_rgba(15,23,42,0.07),inset_0_1px_0_0_rgba(255,255,255,0.95)]"
+              className="relative w-full py-9 sm:py-11 px-4 sm:px-8 bg-white/35 backdrop-blur-2xl border-y border-white/75 shadow-[0_20px_60px_-15px_rgba(15,23,42,0.06),inset_0_1px_0_0_rgba(255,255,255,0.95)]"
               style={{
                 maskImage:
                   "linear-gradient(90deg, transparent 0%, black 7%, black 93%, transparent 100%)",
@@ -185,74 +271,42 @@ export default function ContactPage() {
                 WebkitBackdropFilter: "blur(24px)",
               }}
             >
-              <div className="mx-auto max-w-5xl">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                  {/* Card 1: Direct Email */}
-                  <a
-                    href="mailto:garrydigital360@gmail.com"
-                    className="group relative flex flex-col justify-between p-6 rounded-2xl bg-white/55 hover:bg-white/80 backdrop-blur-xl border border-white/80 shadow-[0_4px_24px_-6px_rgba(15,23,42,0.06),inset_0_1px_0_0_rgba(255,255,255,0.9)] transition-all duration-300 hover:-translate-y-0.5"
-                  >
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900/5 text-slate-800 border border-slate-900/5">
-                        <Mail className="h-4 w-4" />
-                      </div>
-                      <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-slate-900" />
-                    </div>
-                    <div>
-                      <p className="text-[11px] font-medium uppercase tracking-widest text-slate-400">
-                        Email Us
-                      </p>
-                      <p className="mt-1 text-base font-semibold tracking-tight text-slate-900 break-all">
-                        garrydigital360@gmail.com
-                      </p>
-                    </div>
-                  </a>
+              <div className="mx-auto max-w-5xl flex flex-col items-center">
+                <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-slate-500 mb-6">
+                  Connect Directly
+                </p>
 
-                  {/* Card 2: Phone & WhatsApp Direct */}
-                  <a
-                    href="https://wa.me/919740044911"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group relative flex flex-col justify-between p-6 rounded-2xl bg-white/55 hover:bg-white/80 backdrop-blur-xl border border-white/80 shadow-[0_4px_24px_-6px_rgba(15,23,42,0.06),inset_0_1px_0_0_rgba(255,255,255,0.9)] transition-all duration-300 hover:-translate-y-0.5"
-                  >
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900/5 text-slate-800 border border-slate-900/5">
-                        <PhoneCall className="h-4 w-4" />
-                      </div>
-                      <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-slate-900" />
-                    </div>
-                    <div>
-                      <p className="text-[11px] font-medium uppercase tracking-widest text-slate-400">
-                        WhatsApp &amp; Direct Call
-                      </p>
-                      <p className="mt-1 text-base font-semibold tracking-tight text-slate-900 tabular-nums">
-                        +91 97400 44911
-                      </p>
-                    </div>
-                  </a>
+                <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
+                  {SOCIAL_LINKS.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        target={item.external ? "_blank" : undefined}
+                        rel={item.external ? "noopener noreferrer" : undefined}
+                        aria-label={`${item.label}: ${item.detail}`}
+                        className="group relative flex flex-col items-center py-2 px-2 text-slate-700 hover:text-slate-950 transition-colors"
+                      >
+                        <div className="flex items-center gap-2">
+                          <Icon className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5" />
+                          <span className="text-sm font-medium tracking-tight">
+                            {item.label}
+                          </span>
+                        </div>
 
-                  {/* Card 3: Studio Location */}
-                  <a
-                    href="https://maps.google.com/?q=F1-707+Meerut+Sports+City+Supertech+Modipuram+Meerut+250110"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group relative flex flex-col justify-between p-6 rounded-2xl bg-white/55 hover:bg-white/80 backdrop-blur-xl border border-white/80 shadow-[0_4px_24px_-6px_rgba(15,23,42,0.06),inset_0_1px_0_0_rgba(255,255,255,0.9)] transition-all duration-300 hover:-translate-y-0.5"
-                  >
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900/5 text-slate-800 border border-slate-900/5">
-                        <MapPin className="h-4 w-4" />
-                      </div>
-                      <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-slate-900" />
-                    </div>
-                    <div>
-                      <p className="text-[11px] font-medium uppercase tracking-widest text-slate-400">
-                        Studio Address
-                      </p>
-                      <p className="mt-1 text-sm font-medium leading-snug text-slate-900">
-                        F1-707, Meerut Sports City, Modipuram, Meerut – 250110
-                      </p>
-                    </div>
-                  </a>
+                        <span className="mt-1 text-[11px] text-slate-500 group-hover:text-slate-800 transition-colors">
+                          {item.detail}
+                        </span>
+
+                        {/* Google-like Colorful Animated Line expanding on hover */}
+                        <span
+                          aria-hidden="true"
+                          className="google-hover-line mt-2.5 h-[2.5px] w-full rounded-full origin-center scale-x-0 opacity-0 transition-all duration-300 ease-out group-hover:scale-x-100 group-hover:opacity-100"
+                        />
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -267,7 +321,6 @@ export default function ContactPage() {
                 "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(28,23,20,0.88) 28%, #120e0b 58%, #1c1510 78%, #f7eee2 100%)",
             }}
           >
-            {/* Analog vintage film grain & radial dark vignette */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 opacity-20 mix-blend-overlay"
@@ -286,7 +339,6 @@ export default function ContactPage() {
             />
 
             <div className="relative z-10 mx-auto max-w-4xl px-6 py-28 sm:py-36 text-center">
-              {/* Vintage chapter hairline ornament */}
               <div className="flex items-center justify-center gap-4 mb-6">
                 <span className="h-px w-14 sm:w-24 bg-gradient-to-r from-transparent to-amber-200/45" />
                 <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.34em] text-amber-200/75">

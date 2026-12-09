@@ -102,3 +102,25 @@ body {
   display: inline-block;
 }
 
+@keyframes google-line-slide {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.google-hover-line {
+  background: linear-gradient(
+    90deg,
+    #4285F4 0%,
+    #EA4335 25%,
+    #FBBC05 50%,
+    #34A853 75%,
+    #4285F4 100%
+  );
+  background-size: 200% 100%;
+  animation: google-line-slide 2.2s linear infinite;
+}
+
