@@ -7,6 +7,7 @@ import SplitPhotoSlider from "@/components/ui/split-photo-slider";
 import GridFeatureCardsSection from "@/components/ui/grid-feature-cards-section";
 import InkOrbitFeatures from "@/components/ui/ink-orbit-features";
 import MeadowRiseFooter from "@/components/ui/meadow-rise-footer";
+import FlexCarousel from "@/components/ui/FlexCarousel";
 import TechText from "@/components/ui/TechText";
 import Aurora from "@/components/ui/Aurora";
 
@@ -246,7 +247,25 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 5. FOOTER: MEADOW RISE FOOTER */}
+        {/* 6. VISUAL GALLERY SHOWCASE: FLEX CAROUSEL (BEFORE FOOTER) */}
+        <section aria-label="Visual Showcase" className="relative py-12 md:py-16">
+          <div className="mx-auto max-w-full px-2 sm:px-4 md:px-6">
+            <div className="relative w-full h-[540px] sm:h-[600px]">
+              <FlexCarousel
+                preset="liquid"
+                intro="rise"
+                cardHeight={0.5}
+                gap={12}
+                squeeze={0.2}
+                focusOnClick
+                captions
+                captureWheel
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* 7. FOOTER: MEADOW RISE FOOTER */}
         <div id="contact" className="w-full">
           <MeadowRiseFooter
             name="Garry Digital 360"
