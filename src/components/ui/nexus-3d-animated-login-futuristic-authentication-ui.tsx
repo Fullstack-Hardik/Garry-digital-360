@@ -1506,7 +1506,7 @@ export function NexusCloudyContact({
             <img
               src="/logo.png"
               alt="Garry Digital 360"
-              className="h-14 w-14 object-contain mix-blend-multiply rounded-xl"
+              className="h-14 w-14 object-contain"
             />
           }
           eyebrow=""
@@ -1541,7 +1541,7 @@ export function NexusCloudyContact({
             <img
               src="/logo.png"
               alt="Garry Digital 360"
-              className="h-10 w-10 shrink-0 object-contain mix-blend-multiply rounded-lg"
+              className="h-10 w-10 shrink-0 object-contain"
             />
           </div>
 

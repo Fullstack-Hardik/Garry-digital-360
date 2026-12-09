@@ -45,6 +45,8 @@ export default function AboutPage() {
             palette={{ bg: "transparent" }}
             nav={[]}
             login={null}
+            action={{ label: "Get a Quote", href: "/contact" }}
+            volumes={["1 Website", "Web + SEO", "Web + 360° Tour", "Full 360° Growth"]}
             footer={null}
             announcement={null}
             liveCalls={null}

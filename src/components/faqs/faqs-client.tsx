@@ -152,7 +152,7 @@ export function FaqsClient() {
         <p className="text-[11px] font-mono uppercase tracking-[0.24em] text-slate-500 mb-3">
           Clear Answers &amp; Process
         </p>
-        <h1 className="font-changa text-4xl sm:text-5xl md:text-6xl font-normal tracking-wide text-slate-900">
+        <h1 className="font-sans text-4xl sm:text-5xl md:text-6xl font-normal tracking-[-0.028em] leading-[1.08] text-slate-900">
           Frequently Asked Questions
         </h1>
         <p className="mt-4 font-editorial text-xl sm:text-2xl font-light text-slate-600 max-w-2xl mx-auto leading-relaxed">

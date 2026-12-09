@@ -3,6 +3,7 @@
 import * as React from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { ServiceShaderCanvas, type ServiceShaderMode } from "@/components/ui/service-shader-canvas"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -17,6 +18,9 @@ export type SplitSlide = {
   image: string
   /** Small round thumbnail for the seam. Falls back to the photo. */
   thumb?: string
+  /** Live shader mode & palette for the left panel. */
+  shaderMode?: ServiceShaderMode
+  shaderColors?: [string, string, string]
   alt?: string
   /** Button label. Falls back to `ctaLabel`. */
   cta?: string
@@ -98,7 +102,7 @@ const CSS =
   ".sps-shot{position:absolute;inset:0;overflow:hidden;visibility:hidden}" +
   ".sps-shot[data-on]{visibility:visible;z-index:1}" +
   ".sps-img{position:absolute;inset:0;transform-origin:50% 50%}" +
-  ".sps-img>img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%}" +
+  ".sps-img>img,.sps-img>canvas{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%}" +
   ".sps-shot-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1.5rem;text-align:center;pointer-events:none;background:radial-gradient(ellipse at center,rgba(15,23,42,0.4) 0%,rgba(15,23,42,0.65) 100%)}" +
   ".sps-shot-title{font-family:var(--sps-font);font-weight:400;letter-spacing:0.06em;color:#ffffff;text-shadow:0 4px 20px rgba(0,0,0,0.6);font-size:clamp(22px,2.6cqw,44px);line-height:1.2;max-width:85%}" +
   ".sps-dots{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:clamp(10px,1.45cqw,24px);margin:0;padding:0;list-style:none}" +
@@ -184,50 +188,56 @@ export const DEFAULT_SERVICES_SLIDES: SplitSlide[] = [
   {
     title: "Website Engineering",
     description: "Next.js App Router architecture, sub-second edge rendering, and bespoke responsive layouts built to convert cold visitors into high-ticket clients.",
-    image: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/hero_gradient/hero-gradients-01.png",
-    thumb: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/hero_gradient/hero-gradients-01.png",
+    image: "",
+    shaderMode: "silk",
+    shaderColors: ["#0b1636", "#1d4ed8", "#60a5fa"],
     cta: "Explore Web Engineering",
-    href: "#contact",
+    href: "/contact",
   },
   {
     title: "Custom SaaS & Software",
     description: "End-to-end cloud platforms, multi-tenant database modeling, real-time analytics portals, and robust enterprise microservices.",
-    image: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/shade_shiters/shade-shifters-05.png",
-    thumb: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/shade_shiters/shade-shifters-05.png",
+    image: "",
+    shaderMode: "metaballs",
+    shaderColors: ["#1e103c", "#6d28d9", "#c084fc"],
     cta: "Discover Software Stack",
-    href: "#contact",
+    href: "/contact",
   },
   {
     title: "360° Virtual Tours",
     description: "Proprietary high-resolution spatial virtual reality tours with embedded hotspots, booking forms, and Google Maps integration.",
-    image: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/moon/moon-grade-03.png",
-    thumb: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/moon/moon-grade-03.png",
+    image: "",
+    shaderMode: "vortex",
+    shaderColors: ["#042f2e", "#0d9488", "#5eead4"],
     cta: "View 360 Experience",
-    href: "#contact",
+    href: "/contact",
   },
   {
     title: "Growth Marketing & PPC",
     description: "Scientific customer acquisition campaigns across Google Ads, Meta, and TikTok paired with automated retargeting funnels that multiply ROI.",
-    image: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/shade_shiters/shade-shifters-02.png",
-    thumb: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/shade_shiters/shade-shifters-02.png",
+    image: "",
+    shaderMode: "solar",
+    shaderColors: ["#2d1016", "#e11d48", "#fb923c"],
     cta: "Scale Ad Campaigns",
-    href: "#contact",
+    href: "/contact",
   },
   {
     title: "Technical SEO & Authority",
     description: "Comprehensive semantic schema markup, Core Web Vitals optimization, and keyword authority strategies that secure top search rankings.",
-    image: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/hero_gradient/hero-gradients-04.png",
-    thumb: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/hero_gradient/hero-gradients-04.png",
+    image: "",
+    shaderMode: "ripple",
+    shaderColors: ["#0c1e35", "#0284c7", "#7dd3fc"],
     cta: "Audit Your Rankings",
-    href: "#contact",
+    href: "/contact",
   },
   {
     title: "Cinematic Video Ads",
     description: "Studio-grade visual storytelling, high-tempo viral social cuts, dynamic motion graphics, and sound design tailored for brand prestige.",
-    image: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/moon/moon-grade-01.png",
-    thumb: "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev/gradients/moon/moon-grade-01.png",
+    image: "",
+    shaderMode: "velvet",
+    shaderColors: ["#1c0d2b", "#a21caf", "#f472b6"],
     cta: "Launch Video Campaigns",
-    href: "#contact",
+    href: "/contact",
   },
 ]
 
@@ -422,15 +432,23 @@ export default function SplitPhotoSlider({
               }}
             >
               <div className="sps-img">
-                <img
-                  src={s.image}
-                  alt={s.alt ?? s.title}
-                  width={800}
-                  height={1000}
-                  draggable={false}
-                  loading={i === index ? "eager" : "lazy"}
-                  decoding="async"
-                />
+                {s.shaderMode ? (
+                  <ServiceShaderCanvas
+                    mode={s.shaderMode}
+                    colors={s.shaderColors ?? ["#0b1636", "#1d4ed8", "#60a5fa"]}
+                    active={i === index || Math.abs(i - index) <= 1}
+                  />
+                ) : (
+                  <img
+                    src={s.image}
+                    alt={s.alt ?? s.title}
+                    width={800}
+                    height={1000}
+                    draggable={false}
+                    loading={i === index ? "eager" : "lazy"}
+                    decoding="async"
+                  />
+                )}
               </div>
               <div className="sps-shot-center">
                 <span className="sps-shot-title">
@@ -445,7 +463,16 @@ export default function SplitPhotoSlider({
           {slides.map((s, i) => (
             <li key={i}>
               <button type="button" className="sps-dot" aria-label={s.title} aria-current={i === index} onClick={() => jump(i)}>
-                <img src={s.thumb ?? s.image} alt="" width={42} height={42} draggable={false} />
+                {s.shaderColors ? (
+                  <span
+                    className="block w-full h-full rounded-full"
+                    style={{
+                      background: `linear-gradient(135deg, ${s.shaderColors[0]} 0%, ${s.shaderColors[1]} 55%, ${s.shaderColors[2]} 100%)`,
+                    }}
+                  />
+                ) : (
+                  <img src={s.thumb ?? s.image} alt="" width={42} height={42} draggable={false} />
+                )}
               </button>
             </li>
           ))}

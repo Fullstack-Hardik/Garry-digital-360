@@ -323,7 +323,7 @@ export function BlogsClient() {
               </div>
 
               <div className="p-6 sm:p-9">
-                <h2 className="font-editorial text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 leading-tight">
+                <h2 className="font-sans text-3xl sm:text-4xl font-normal tracking-[-0.025em] text-slate-900 leading-tight">
                   {activePost.title}
                 </h2>
 

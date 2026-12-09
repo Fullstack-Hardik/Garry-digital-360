@@ -7,13 +7,10 @@ import CloudAtlas from "@/components/ui/cloud-atlas";
 import Folder from "@/components/ui/Folder";
 import MeadowRiseFooter from "@/components/ui/meadow-rise-footer";
 import {
-  Code2,
-  Compass,
   Mail,
   MapPin,
   MessageCircle,
   PhoneCall,
-  Search,
 } from "lucide-react";
 
 function InstagramIcon({ className = "h-5 w-5" }: { className?: string }) {
@@ -55,36 +52,6 @@ export const metadata: Metadata = {
     "Connect with Garry Digital 360 for custom Website Development, SEO & Local Google Maps ranking, and 360° Virtual Tour photography. Reach us on WhatsApp or email.",
 };
 
-const CORE_PILLARS = [
-  {
-    tag: "01 · Engineering",
-    title: "Web & Software Development",
-    description:
-      "Fast Next.js websites, custom SaaS portals, CRM dashboards, and clean TypeScript code engineered without shortcuts.",
-    deliverables: "Next.js • React • Custom APIs",
-    icon: Code2,
-    iconBg: "bg-blue-50 text-blue-600 border-blue-200/70",
-  },
-  {
-    tag: "02 · Visibility",
-    title: "Technical SEO & Growth",
-    description:
-      "Search-first architecture, Core Web Vitals optimization, and Google Business ranking built to bring consistent organic leads.",
-    deliverables: "Technical SEO • Local Maps • Analytics",
-    icon: Search,
-    iconBg: "bg-violet-50 text-violet-600 border-violet-200/70",
-  },
-  {
-    tag: "03 · Spatial Media",
-    title: "360° Virtual Tours",
-    description:
-      "8K HDR 360° camera shoots for showrooms, clinics, hotels, and campuses — published directly to Google Street View and your site.",
-    deliverables: "8K HDR • Street View • Web Embeds",
-    icon: Compass,
-    iconBg: "bg-teal-50 text-teal-600 border-teal-200/70",
-  },
-];
-
 const SOCIAL_LINKS = [
   {
     label: "WhatsApp",
@@ -92,7 +59,6 @@ const SOCIAL_LINKS = [
     href: "https://wa.me/919740044911",
     icon: MessageCircle,
     iconColor: "text-[#25D366]",
-    badgeBg: "bg-[#25D366]/12 border-[#25D366]/25",
     external: true,
   },
   {
@@ -101,7 +67,6 @@ const SOCIAL_LINKS = [
     href: "mailto:garrydigital360@gmail.com",
     icon: Mail,
     iconColor: "text-[#EA4335]",
-    badgeBg: "bg-[#EA4335]/10 border-[#EA4335]/20",
     external: false,
   },
   {
@@ -110,7 +75,6 @@ const SOCIAL_LINKS = [
     href: "tel:+919740044911",
     icon: PhoneCall,
     iconColor: "text-[#0EA5E9]",
-    badgeBg: "bg-[#0EA5E9]/10 border-[#0EA5E9]/25",
     external: false,
   },
   {
@@ -119,7 +83,6 @@ const SOCIAL_LINKS = [
     href: "https://instagram.com",
     icon: InstagramIcon,
     iconColor: "",
-    badgeBg: "bg-pink-50 border-pink-200/70",
     external: true,
   },
   {
@@ -128,7 +91,6 @@ const SOCIAL_LINKS = [
     href: "https://linkedin.com",
     icon: LinkedinIcon,
     iconColor: "",
-    badgeBg: "bg-[#0A66C2]/10 border-[#0A66C2]/20",
     external: true,
   },
   {
@@ -137,7 +99,6 @@ const SOCIAL_LINKS = [
     href: "https://youtube.com",
     icon: YoutubeIcon,
     iconColor: "",
-    badgeBg: "bg-[#FF0000]/10 border-[#FF0000]/20",
     external: true,
   },
   {
@@ -146,7 +107,6 @@ const SOCIAL_LINKS = [
     href: "https://maps.google.com/?q=F1-707+Meerut+Sports+City+Supertech+Modipuram+Meerut+250110",
     icon: MapPin,
     iconColor: "text-[#EF4444]",
-    badgeBg: "bg-red-50 border-red-200/70",
     external: true,
   },
 ];
@@ -228,108 +188,22 @@ export default function ContactPage() {
 
         <main className="pt-4 pb-0">
           {/* Header */}
-          <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center pt-6 pb-4">
-            <span className="inline-block rounded-full bg-white/75 backdrop-blur-md px-3.5 py-1 text-xs font-semibold tracking-wide text-blue-700 ring-1 ring-slate-900/10 mb-3 shadow-sm">
+          <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center pt-6 pb-2">
+            <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-slate-500 mb-3">
               Connect With Garry Digital 360
-            </span>
-            <h1 className="font-changa text-4xl sm:text-5xl md:text-6xl font-normal tracking-wide text-slate-900 drop-shadow-sm">
+            </p>
+            <h1 className="font-sans text-4xl sm:text-5xl md:text-6xl font-normal tracking-[-0.028em] leading-[1.08] text-slate-900">
               Let&apos;s Build Something Remarkable
             </h1>
             <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
-              Reach us directly on WhatsApp, email, or phone — or send a quick project brief below.
+              Send your project brief below or reach out directly on WhatsApp, email, or phone.
             </p>
           </section>
 
-          {/* 1. DIRECT CONTACT & REAL BRAND ICON COLORS (MOVED HIGHER UP) */}
-          <section aria-label="Social Media and Direct Contact" className="w-full py-6">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-              <div className="rounded-3xl bg-white/65 backdrop-blur-2xl border border-white/90 px-4 py-7 sm:px-8 shadow-[0_14px_45px_-15px_rgba(15,23,42,0.08),inset_0_1px_0_0_rgba(255,255,255,0.95)]">
-                <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-7">
-                  {SOCIAL_LINKS.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <a
-                        key={item.label}
-                        href={item.href}
-                        target={item.external ? "_blank" : undefined}
-                        rel={item.external ? "noopener noreferrer" : undefined}
-                        aria-label={`${item.label}: ${item.detail}`}
-                        className="group relative flex flex-col items-center rounded-2xl px-3.5 py-2.5 text-slate-700 hover:bg-white/80 hover:text-slate-950 transition-all duration-200"
-                      >
-                        <div className="flex items-center gap-2.5">
-                          <span
-                            className={`flex h-9 w-9 items-center justify-center rounded-xl border ${item.badgeBg} transition-transform duration-200 group-hover:-translate-y-0.5`}
-                          >
-                            <Icon className={`h-4.5 w-4.5 ${item.iconColor}`} />
-                          </span>
-                          <div className="text-left">
-                            <div className="text-sm font-semibold tracking-tight text-slate-900 leading-tight">
-                              {item.label}
-                            </div>
-                            <div className="text-[11.5px] text-slate-500 group-hover:text-slate-700 transition-colors">
-                              {item.detail}
-                            </div>
-                          </div>
-                        </div>
-
-                        <span
-                          aria-hidden="true"
-                          className="google-hover-line mt-2 h-[2px] w-full rounded-full origin-center scale-x-0 opacity-0 transition-all duration-300 ease-out group-hover:scale-x-100 group-hover:opacity-100"
-                        />
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* 2. THREE REAL-FEEL GROUNDED CAPABILITY CARDS (NO GIMMICKY ANIMATION) */}
-          <section
-            aria-label="Core Services"
-            className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6"
-          >
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {CORE_PILLARS.map((card) => {
-                const Icon = card.icon;
-                return (
-                  <div
-                    key={card.title}
-                    className="flex flex-col justify-between rounded-3xl bg-white/70 backdrop-blur-xl border border-slate-900/[0.07] p-6 sm:p-7 shadow-[0_12px_36px_-14px_rgba(15,23,42,0.08)]"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-3 mb-5">
-                        <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-slate-500">
-                          {card.tag}
-                        </span>
-                        <span
-                          className={`flex h-10 w-10 items-center justify-center rounded-xl border ${card.iconBg}`}
-                        >
-                          <Icon className="h-5 w-5" strokeWidth={1.75} />
-                        </span>
-                      </div>
-
-                      <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-                        {card.title}
-                      </h2>
-                      <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
-                        {card.description}
-                      </p>
-                    </div>
-
-                    <div className="mt-6 pt-4 border-t border-slate-900/[0.06] text-xs font-medium text-slate-500">
-                      {card.deliverables}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* 3. CLOUDY BACKDROP + CLEAN TRANSPARENT GLASS FORM & 3D ICON ORBIT WITH LOGO */}
+          {/* 1. CLOUDY BACKDROP + CLEAN TRANSPARENT GLASS FORM & 3D ICON ORBIT WITH LOGO */}
           <section
             id="contact-form"
-            className="relative w-full py-12 sm:py-16 overflow-hidden"
+            className="relative w-full py-10 sm:py-14 overflow-hidden"
           >
             <div
               aria-hidden="true"
@@ -360,7 +234,45 @@ export default function ContactPage() {
             </div>
           </section>
 
-          {/* 4. THREE INTERACTIVE FOLDERS: PRIVACY POLICY, OUR WORKING, OUR MESSAGE */}
+          {/* 2. BACKGROUNDLESS DIRECT CONTACT & SOCIAL LINKS (AFTER FORM) */}
+          <section aria-label="Social Media and Direct Contact" className="w-full py-8 sm:py-10">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-5 sm:gap-x-10">
+                {SOCIAL_LINKS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target={item.external ? "_blank" : undefined}
+                      rel={item.external ? "noopener noreferrer" : undefined}
+                      aria-label={`${item.label}: ${item.detail}`}
+                      className="group relative flex flex-col items-center px-2 py-1.5 text-slate-700 hover:text-slate-950 transition-colors"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <Icon className={`h-5 w-5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 ${item.iconColor}`} />
+                        <div className="text-left">
+                          <div className="text-sm font-semibold tracking-tight text-slate-900 leading-tight">
+                            {item.label}
+                          </div>
+                          <div className="text-[11.5px] text-slate-500 group-hover:text-slate-700 transition-colors">
+                            {item.detail}
+                          </div>
+                        </div>
+                      </div>
+
+                      <span
+                        aria-hidden="true"
+                        className="google-hover-line mt-2 h-[2px] w-full rounded-full origin-center scale-x-0 opacity-0 transition-all duration-300 ease-out group-hover:scale-x-100 group-hover:opacity-100"
+                      />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          {/* 3. THREE INTERACTIVE FOLDERS: PRIVACY POLICY, OUR WORKING, OUR MESSAGE */}
           <section
             aria-label="Studio Documents"
             className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-6 pb-20"
@@ -369,7 +281,7 @@ export default function ContactPage() {
               <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-slate-500 mb-2">
                 Click Any Folder To Open
               </p>
-              <h2 className="font-changa text-3xl sm:text-4xl font-normal tracking-wide text-slate-900">
+              <h2 className="font-sans text-3xl sm:text-4xl font-normal tracking-[-0.025em] text-slate-900">
                 How We Work With You
               </h2>
             </div>
@@ -419,7 +331,7 @@ export default function ContactPage() {
             </div>
           </section>
 
-          {/* 5. DARK VINTAGE CINEMATIC ENDING TRANSITION */}
+          {/* 4. DARK VINTAGE CINEMATIC ENDING TRANSITION */}
           <section
             aria-label="Closing Chapter"
             className="relative w-full overflow-hidden"

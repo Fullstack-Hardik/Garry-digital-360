@@ -104,7 +104,7 @@ export function Navbar() {
           <img
             src="/logo.png"
             alt="Garry Digital 360 Logo"
-            className="h-8 w-8 rounded-lg object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+            className="h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-105"
           />
           <span
             className="font-asimovian text-lg sm:text-[1.15rem] font-bold tracking-tight leading-none"
