@@ -137,7 +137,7 @@ export default function Home() {
                     style={{
                       backgroundColor: "#020024",
                       backgroundImage:
-                        "linear-gradient(90deg, rgba(2, 0, 36, 1) 0%, rgba(9, 9, 121, 1) 41%, rgba(0, 212, 255, 1) 96%)",
+                        "linear-gradient(90deg, rgba(2, 0, 36, 1) 0%, rgba(9, 9, 121, 1) 46%, rgba(3, 105, 161, 1) 96%)",
                       WebkitBackgroundClip: "text",
                       backgroundClip: "text",
                       WebkitTextFillColor: "transparent",

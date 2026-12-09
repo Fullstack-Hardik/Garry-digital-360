@@ -824,47 +824,55 @@ function ShowcasePanel({
         </div>
       </div>
 
-      <motion.div
-        className="relative z-10 mt-2 hidden max-w-md text-center md:block lg:mt-4"
-        initial={animate ? { opacity: 0, y: 24 } : false}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: animate ? 0.8 : 0, delay: animate ? 0.25 : 0, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <p className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/60 px-4 py-1.5 text-xs font-medium tracking-[0.2em] text-slate-700 backdrop-blur-md shadow-sm">
-          <span className="relative flex h-2 w-2">
-            <span
-              className={cn("absolute inline-flex h-full w-full rounded-full opacity-70", animate && "animate-ping motion-reduce:animate-none")}
-              style={{ background: CYAN }}
-            />
-            <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: CYAN }} />
-          </span>
-          {eyebrow}
-        </p>
-
-        <h2 className="mt-5 font-changa text-3xl font-normal leading-[1.08] tracking-wide text-slate-900 lg:text-4xl xl:text-5xl">
-          {lines.map((line, i) => {
-            const last = i === lines.length - 1;
-            return (
-              <span key={i} className="block">
-                {last ? (
-                  <span
-                    className="bg-clip-text text-transparent"
-                    style={{ backgroundImage: `linear-gradient(90deg, ${accent}, ${BLUE}, ${CYAN})` }}
-                  >
-                    {line}
-                  </span>
-                ) : (
-                  line
-                )}
+      {(eyebrow || headline || tagline) && (
+        <motion.div
+          className="relative z-10 mt-2 hidden max-w-md text-center md:block lg:mt-4"
+          initial={animate ? { opacity: 0, y: 24 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: animate ? 0.8 : 0, delay: animate ? 0.25 : 0, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {eyebrow && (
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/60 px-4 py-1.5 text-xs font-medium tracking-[0.2em] text-slate-700 backdrop-blur-md shadow-sm">
+              <span className="relative flex h-2 w-2">
+                <span
+                  className={cn("absolute inline-flex h-full w-full rounded-full opacity-70", animate && "animate-ping motion-reduce:animate-none")}
+                  style={{ background: CYAN }}
+                />
+                <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: CYAN }} />
               </span>
-            );
-          })}
-        </h2>
+              {eyebrow}
+            </p>
+          )}
 
-        <p className="mx-auto mt-4 max-w-sm text-balance text-sm leading-relaxed text-slate-700 sm:text-base">
-          {tagline}
-        </p>
-      </motion.div>
+          {headline && (
+            <h2 className="mt-5 font-changa text-3xl font-normal leading-[1.08] tracking-wide text-slate-900 lg:text-4xl xl:text-5xl">
+              {lines.map((line, i) => {
+                const last = i === lines.length - 1;
+                return (
+                  <span key={i} className="block">
+                    {last ? (
+                      <span
+                        className="bg-clip-text text-transparent"
+                        style={{ backgroundImage: `linear-gradient(90deg, ${accent}, ${BLUE}, ${CYAN})` }}
+                      >
+                        {line}
+                      </span>
+                    ) : (
+                      line
+                    )}
+                  </span>
+                );
+              })}
+            </h2>
+          )}
+
+          {tagline && (
+            <p className="mx-auto mt-4 max-w-sm text-balance text-sm leading-relaxed text-slate-700 sm:text-base">
+              {tagline}
+            </p>
+          )}
+        </motion.div>
+      )}
     </aside>
   );
 }
@@ -1459,9 +1467,6 @@ export function NexusCloudyContact({
   const [email, setEmail] = useState("");
   const [reason, setReason] = useState("Website Development & Custom Software");
   const [company, setCompany] = useState("");
-  const [location, setLocation] = useState("");
-  const [budget, setBudget] = useState("₹15,000 – ₹40,000");
-  const [timeline, setTimeline] = useState("2–4 Weeks");
   const [details, setDetails] = useState("");
   const [sent, setSent] = useState(false);
 
@@ -1477,9 +1482,6 @@ export function NexusCloudyContact({
       email.trim() ? `*Email:* ${email.trim()}` : null,
       `*Service / Reason:* ${reason}`,
       company.trim() ? `*Business / Brand:* ${company.trim()}` : null,
-      location.trim() ? `*City / Location:* ${location.trim()}` : null,
-      budget ? `*Estimated Budget:* ${budget}` : null,
-      timeline ? `*Preferred Timeline:* ${timeline}` : null,
       details.trim() ? `*Requirements:* ${details.trim()}` : null,
     ].filter(Boolean);
 
@@ -1492,26 +1494,32 @@ export function NexusCloudyContact({
   return (
     <div
       style={{ "--nx-accent": accent, "--nx-accent-soft": withAlpha(accent, 0.16) } as CSSProperties}
-      className="relative grid w-full max-w-7xl mx-auto lg:grid-cols-12 items-center gap-6 px-4 sm:px-6 lg:px-8"
+      className="relative grid w-full max-w-7xl mx-auto lg:grid-cols-12 items-center gap-8 px-4 sm:px-6 lg:px-8 font-sans antialiased"
     >
-      {/* Left: 3D Floating Tech Orbit over transparent cloudy sky */}
+      {/* Left: 3D Floating Tech Orbit with Website Logo in Center */}
       <div className="lg:col-span-5">
         <ShowcasePanel
           animate={animate}
           parallax={parallax}
           accent={accent}
-          logo={<NexusMark className="h-full w-full" />}
-          eyebrow="GARRY DIGITAL 360"
-          headline="Design. Rank. Scale 360°."
-          tagline="Transparent, cloud-light engineering built for speed, SEO visibility, and real-world 360° presence."
+          logo={
+            <img
+              src="/logo.png"
+              alt="Garry Digital 360"
+              className="h-14 w-14 object-contain mix-blend-multiply rounded-xl"
+            />
+          }
+          eyebrow=""
+          headline=""
+          tagline=""
           transparent
         />
       </div>
 
-      {/* Right: Bright Transparent Cloudy Glass Inquiry Card */}
+      {/* Right: Clean Smooth Glass Inquiry Form */}
       <div className="lg:col-span-7">
         <div
-          className="relative overflow-hidden rounded-3xl border border-white/85 bg-white/42 p-6 sm:p-9 text-slate-900 shadow-[0_24px_70px_-18px_rgba(37,99,235,0.14),inset_0_1px_0_0_rgba(255,255,255,0.95)] backdrop-blur-2xl"
+          className="relative overflow-hidden rounded-3xl border border-white/90 bg-white/55 p-6 sm:p-9 text-slate-900 shadow-[0_24px_70px_-18px_rgba(15,23,42,0.1),inset_0_1px_0_0_rgba(255,255,255,0.95)] backdrop-blur-2xl"
           style={{ WebkitBackdropFilter: "blur(28px)" }}
         >
           {/* Soft top light hairline */}
@@ -1521,24 +1529,26 @@ export function NexusCloudyContact({
             style={{ background: `linear-gradient(90deg, transparent, rgba(255,255,255,0.95), ${CYAN}, transparent)` }}
           />
 
-          <div className="flex items-center justify-between gap-3 border-b border-slate-900/10 pb-5 mb-6">
+          <div className="flex items-center justify-between gap-3 border-b border-slate-900/[0.08] pb-5 mb-6">
             <div>
-              <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-blue-700/80 mb-1">
+              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-blue-700/80 mb-1">
                 Direct WhatsApp Brief
               </p>
-              <h2 className="font-changa text-3xl sm:text-4xl font-normal tracking-wide text-slate-900">
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
                 Start Your Project
               </h2>
             </div>
-            <div className="h-10 w-10 shrink-0">
-              <NexusMark className="h-full w-full" />
-            </div>
+            <img
+              src="/logo.png"
+              alt="Garry Digital 360"
+              className="h-10 w-10 shrink-0 object-contain mix-blend-multiply rounded-lg"
+            />
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="nx_name" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                <label htmlFor="nx_name" className="block text-xs font-medium tracking-wide text-slate-600 mb-1.5">
                   Full Name *
                 </label>
                 <input
@@ -1548,12 +1558,12 @@ export function NexusCloudyContact({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Aarav Sharma"
-                  className="h-11 w-full rounded-xl border border-white/80 bg-white/55 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 backdrop-blur-md focus:outline-none focus:border-blue-500 focus:bg-white/80 transition-colors"
+                  className="h-11 w-full rounded-xl border border-slate-900/[0.09] bg-white/75 px-3.5 text-[14px] text-slate-900 placeholder:text-slate-400 backdrop-blur-md focus:outline-none focus:border-blue-500 focus:bg-white transition-all"
                 />
               </div>
 
               <div>
-                <label htmlFor="nx_phone" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                <label htmlFor="nx_phone" className="block text-xs font-medium tracking-wide text-slate-600 mb-1.5">
                   Phone / WhatsApp *
                 </label>
                 <input
@@ -1563,14 +1573,14 @@ export function NexusCloudyContact({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98XXX XXXXX"
-                  className="h-11 w-full rounded-xl border border-white/80 bg-white/55 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 backdrop-blur-md focus:outline-none focus:border-blue-500 focus:bg-white/80 transition-colors"
+                  className="h-11 w-full rounded-xl border border-slate-900/[0.09] bg-white/75 px-3.5 text-[14px] text-slate-900 placeholder:text-slate-400 backdrop-blur-md focus:outline-none focus:border-blue-500 focus:bg-white transition-all"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="nx_email" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                <label htmlFor="nx_email" className="block text-xs font-medium tracking-wide text-slate-600 mb-1.5">
                   Email Address
                 </label>
                 <input
@@ -1579,34 +1589,13 @@ export function NexusCloudyContact({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
-                  className="h-11 w-full rounded-xl border border-white/80 bg-white/55 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 backdrop-blur-md focus:outline-none focus:border-blue-500 focus:bg-white/80 transition-colors"
+                  className="h-11 w-full rounded-xl border border-slate-900/[0.09] bg-white/75 px-3.5 text-[14px] text-slate-900 placeholder:text-slate-400 backdrop-blur-md focus:outline-none focus:border-blue-500 focus:bg-white transition-all"
                 />
               </div>
 
               <div>
-                <label htmlFor="nx_reason" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                  Service / Reason *
-                </label>
-                <select
-                  id="nx_reason"
-                  required
-                  value={reason}
-                  onChange={(e) => setReason(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-white/80 bg-white/55 px-3.5 text-sm text-slate-900 backdrop-blur-md focus:outline-none focus:border-blue-500 focus:bg-white/80 transition-colors cursor-pointer"
-                >
-                  <option value="Website Development & Custom Software">Website Development &amp; Custom Software</option>
-                  <option value="SEO & Google Maps Ranking">SEO &amp; Google Maps Ranking</option>
-                  <option value="360° Virtual Tour Shoot">360° Virtual Tour Camera Shoot</option>
-                  <option value="Digital Marketing & Video Ads">Digital Marketing, Reels &amp; Video Ads</option>
-                  <option value="Complete 360° Brand Package">Complete 360° Growth Package</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label htmlFor="nx_company" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                  Business / Showroom Name
+                <label htmlFor="nx_company" className="block text-xs font-medium tracking-wide text-slate-600 mb-1.5">
+                  Business / Brand Name
                 </label>
                 <input
                   id="nx_company"
@@ -1614,72 +1603,41 @@ export function NexusCloudyContact({
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                   placeholder="Your store, clinic, hotel, or brand"
-                  className="h-11 w-full rounded-xl border border-white/80 bg-white/55 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 backdrop-blur-md focus:outline-none focus:border-blue-500 focus:bg-white/80 transition-colors"
+                  className="h-11 w-full rounded-xl border border-slate-900/[0.09] bg-white/75 px-3.5 text-[14px] text-slate-900 placeholder:text-slate-400 backdrop-blur-md focus:outline-none focus:border-blue-500 focus:bg-white transition-all"
                 />
-              </div>
-
-              <div>
-                <label htmlFor="nx_location" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                  City / Shoot Location
-                </label>
-                <input
-                  id="nx_location"
-                  type="text"
-                  value={location}
-                  onChange={(e) => setLocation(e.target.value)}
-                  placeholder="e.g. Meerut, Delhi NCR, Pune"
-                  className="h-11 w-full rounded-xl border border-white/80 bg-white/55 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 backdrop-blur-md focus:outline-none focus:border-blue-500 focus:bg-white/80 transition-colors"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label htmlFor="nx_budget" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                  Estimated Budget
-                </label>
-                <select
-                  id="nx_budget"
-                  value={budget}
-                  onChange={(e) => setBudget(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-white/80 bg-white/55 px-3.5 text-sm text-slate-900 backdrop-blur-md focus:outline-none focus:border-blue-500 focus:bg-white/80 transition-colors cursor-pointer"
-                >
-                  <option value="Under ₹15,000">Under ₹15,000</option>
-                  <option value="₹15,000 – ₹40,000">₹15,000 – ₹40,000</option>
-                  <option value="₹40,000 – ₹1,00,000">₹40,000 – ₹1,00,000</option>
-                  <option value="₹1,00,000+ / Enterprise">₹1,00,000+ / Custom Enterprise</option>
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="nx_timeline" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                  Target Timeline
-                </label>
-                <select
-                  id="nx_timeline"
-                  value={timeline}
-                  onChange={(e) => setTimeline(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-white/80 bg-white/55 px-3.5 text-sm text-slate-900 backdrop-blur-md focus:outline-none focus:border-blue-500 focus:bg-white/80 transition-colors cursor-pointer"
-                >
-                  <option value="Immediate (This Week)">Immediate (This Week)</option>
-                  <option value="2–4 Weeks">2–4 Weeks</option>
-                  <option value="1–2 Months">1–2 Months</option>
-                  <option value="Flexible / Exploring">Flexible / Exploring Options</option>
-                </select>
               </div>
             </div>
 
             <div>
-              <label htmlFor="nx_details" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
-                Project Requirements &amp; Notes
+              <label htmlFor="nx_reason" className="block text-xs font-medium tracking-wide text-slate-600 mb-1.5">
+                Service Needed *
+              </label>
+              <select
+                id="nx_reason"
+                required
+                value={reason}
+                onChange={(e) => setReason(e.target.value)}
+                className="h-11 w-full rounded-xl border border-slate-900/[0.09] bg-white/75 px-3.5 text-[14px] text-slate-900 backdrop-blur-md focus:outline-none focus:border-blue-500 focus:bg-white transition-all cursor-pointer"
+              >
+                <option value="Website Development & Custom Software">Website Development &amp; Custom Software</option>
+                <option value="SEO & Google Maps Ranking">SEO &amp; Google Maps Ranking</option>
+                <option value="360° Virtual Tour Shoot">360° Virtual Tour Camera Shoot</option>
+                <option value="Digital Marketing & Video Ads">Digital Marketing, Reels &amp; Video Ads</option>
+                <option value="Complete 360° Brand Package">Complete 360° Growth Package</option>
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="nx_details" className="block text-xs font-medium tracking-wide text-slate-600 mb-1.5">
+                Tell Us About Your Project
               </label>
               <textarea
                 id="nx_details"
-                rows={3}
+                rows={4}
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
-                placeholder="Share key pages, features, square footage for 360° shoot, or target keywords..."
-                className="w-full rounded-xl border border-white/80 bg-white/55 p-3.5 text-sm text-slate-900 placeholder:text-slate-400 backdrop-blur-md focus:outline-none focus:border-blue-500 focus:bg-white/80 transition-colors resize-none"
+                placeholder="Share your goals, key pages, or what you'd like us to build..."
+                className="w-full rounded-xl border border-slate-900/[0.09] bg-white/75 p-3.5 text-[14px] text-slate-900 placeholder:text-slate-400 backdrop-blur-md focus:outline-none focus:border-blue-500 focus:bg-white transition-all resize-none"
               />
             </div>
 

@@ -146,21 +146,23 @@ export function BlogsClient() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-20">
-      {/* CLEAN TYPEWRITER-ONLY HERO */}
-      <section aria-label="Blog Typewriter" className="py-4 md:py-8">
+      {/* CLEAN REALISTIC TYPEWRITER-ONLY HERO (NO BOX BACKGROUND) */}
+      <section aria-label="Blog Typewriter" className="pt-2 pb-4 md:pt-4 md:pb-6">
         <div className="mx-auto max-w-4xl">
-          <div className="relative h-[340px] sm:h-[410px] w-full rounded-[2rem] overflow-hidden bg-white/45 backdrop-blur-2xl border border-white/85 shadow-[0_24px_70px_-20px_rgba(15,23,42,0.12),inset_0_1px_0_0_rgba(255,255,255,0.95)] p-2 sm:p-3">
+          <div className="relative h-[400px] sm:h-[490px] md:h-[520px] w-full">
             <Typewriter
-              color="#93C5FD"
+              color="#7EB6D9"
               label="GARRY DIGITAL 360"
-              speed={15}
+              speed={14}
               columns={36}
-              hold={3500}
-              startDelay={400}
+              jitter={0.35}
+              humanize={true}
+              hold={3600}
+              startDelay={350}
               text={
-                "Welcome to Garry Digital 360.\n\nWe are a modern digital & software startup crafting sub-second Next.js apps, SEO engines, and 8K 360° virtual tours.\n\nClick here to type or scroll below."
+                "Welcome to Garry Digital 360.\n\nWe are a modern digital & software studio crafting sub-second Next.js apps, SEO engines, and 8K 360° virtual tours.\n\nClick the keys to type, or scroll below."
               }
-              className="h-full w-full"
+              className="h-full w-full drop-shadow-[0_28px_42px_rgba(15,23,42,0.16)]"
             />
           </div>
         </div>

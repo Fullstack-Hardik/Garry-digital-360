@@ -99,29 +99,19 @@ export function Navbar() {
             : "max-w-7xl h-16 px-4 sm:px-6 rounded-2xl bg-white/45 backdrop-blur-xl border border-white/60 shadow-[0_4px_20px_-8px_rgba(15,23,42,0.05)]"
         }`}
       >
-        {/* Minimalist Crafted Brand Mark */}
+        {/* Website Logo & Wordmark */}
         <Link href="/" className="group flex items-center gap-2.5 shrink-0">
-          <svg
-            viewBox="0 0 28 28"
-            className="h-6 w-6 text-slate-900 transition-transform duration-500 ease-out group-hover:rotate-45"
-            fill="none"
-            aria-hidden="true"
-          >
-            <circle cx="14" cy="14" r="11" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.22" />
-            <path
-              d="M14 3a11 11 0 0 1 11 11"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-            />
-            <circle cx="14" cy="14" r="3.2" fill="currentColor" />
-          </svg>
+          <img
+            src="/logo.png"
+            alt="Garry Digital 360 Logo"
+            className="h-8 w-8 rounded-lg object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+          />
           <span
             className="font-asimovian text-lg sm:text-[1.15rem] font-bold tracking-tight leading-none"
             style={{
               backgroundColor: "#020024",
               backgroundImage:
-                "linear-gradient(90deg, rgba(2, 0, 36, 1) 0%, rgba(9, 9, 121, 1) 41%, rgba(0, 212, 255, 1) 96%)",
+                "linear-gradient(90deg, rgba(2, 0, 36, 1) 0%, rgba(9, 9, 121, 1) 46%, rgba(3, 105, 161, 1) 96%)",
               WebkitBackgroundClip: "text",
               backgroundClip: "text",
               WebkitTextFillColor: "transparent",

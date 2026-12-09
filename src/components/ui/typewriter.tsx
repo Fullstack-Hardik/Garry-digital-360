@@ -2583,7 +2583,7 @@ export function Typewriter({
       ref={rootRef}
       data-slot="typewriter"
       className={cn(
-        "relative size-full overflow-hidden bg-background font-mono text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset",
+        "relative size-full overflow-hidden bg-transparent font-mono text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset",
         className
       )}
     />
