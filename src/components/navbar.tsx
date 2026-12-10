@@ -94,23 +94,19 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full px-3 sm:px-6 pt-3 pb-1 pointer-events-none">
       <div
-        className={`pointer-events-auto mx-auto flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`navbar-mobile-glow pointer-events-auto mx-auto flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           scrolled
             ? "max-w-6xl h-14 px-4 sm:px-5 rounded-full bg-white/75 backdrop-blur-2xl border border-slate-900/[0.08] shadow-[0_10px_35px_-12px_rgba(15,23,42,0.12),inset_0_1px_0_0_rgba(255,255,255,0.9)]"
-            : "max-w-7xl h-16 px-4 sm:px-6 rounded-2xl bg-white/45 backdrop-blur-xl border border-white/60 shadow-[0_4px_20px_-8px_rgba(15,23,42,0.05)]"
+            : "max-w-7xl h-16 px-4 sm:px-6 rounded-2xl bg-white/50 backdrop-blur-xl border border-white/60 shadow-[0_4px_20px_-8px_rgba(15,23,42,0.05)]"
         }`}
       >
-        {/* Crisp Vector Brand Mark (zero raster corruption on mobile) */}
-        <Link href="/" className="group flex items-center gap-2.5 shrink-0" aria-label="Garry Digital 360 Home">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#020024] via-[#090979] to-[#00d4ff] text-white shadow-sm transition-transform duration-300 group-hover:scale-105">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
-              <path
-                d="M12 3a9 9 0 1 0 9 9h-4.5a4.5 4.5 0 1 1-4.5-4.5c1.54 0 2.9.77 3.72 1.95L18.9 6.3A8.96 8.96 0 0 0 12 3Z"
-                fill="currentColor"
-              />
-              <circle cx="17.5" cy="6.5" r="2" fill="#38bdf8" />
-            </svg>
-          </span>
+        {/* Real Website Logo */}
+        <Link href="/" className="group flex items-center shrink-0" aria-label="Garry Digital 360 Home">
+          <img
+            src="/logo.png"
+            alt="Garry Digital 360 Logo"
+            className="h-11 w-11 sm:h-12 sm:w-12 object-contain transition-transform duration-300 group-hover:scale-105"
+          />
         </Link>
 
         {/* Desktop Navigation */}
@@ -233,7 +229,7 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Side-Opening Blurry Glass Sidebar */}
+      {/* Mobile Side-Opening ChatGPT-Style Blurry Glass Sidebar */}
       <AnimatePresence>
         {mobileOpen && (
           <>
@@ -243,7 +239,8 @@ export function Navbar() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
               onClick={() => setMobileOpen(false)}
-              className="pointer-events-auto fixed inset-0 z-50 bg-slate-950/25 backdrop-blur-md lg:hidden"
+              className="pointer-events-auto fixed inset-0 z-50 bg-slate-950/20 backdrop-blur-md lg:hidden"
+              style={{ WebkitBackdropFilter: "blur(14px)" }}
               aria-hidden="true"
             />
             <motion.aside
@@ -251,8 +248,8 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-auto fixed top-0 right-0 bottom-0 z-50 w-[82vw] max-w-[330px] overflow-y-auto border-l border-white/60 bg-white/75 p-5 shadow-2xl backdrop-blur-2xl lg:hidden"
-              style={{ WebkitBackdropFilter: "blur(24px)" }}
+              className="pointer-events-auto fixed top-0 right-0 bottom-0 z-50 w-[82vw] max-w-[330px] overflow-y-auto border-l border-white/55 bg-white/55 p-5 shadow-2xl backdrop-blur-3xl backdrop-saturate-150 lg:hidden"
+              style={{ WebkitBackdropFilter: "blur(40px) saturate(160%)" }}
               aria-label="Mobile Navigation"
             >
               <div className="flex items-center justify-between pb-4 mb-3 border-b border-slate-900/[0.08]">

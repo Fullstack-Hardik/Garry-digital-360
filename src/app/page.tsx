@@ -85,27 +85,32 @@ const HERO_IMAGES = [
 export default function Home() {
   return (
     <div className="relative min-h-screen bg-white text-slate-900 overflow-x-clip">
-      {/* FIXED TOP AURORA BACKGROUND */}
+      {/* FIXED TOP RAINBOW AURORA BACKGROUND */}
       <div
         aria-hidden="true"
-        className="fixed top-0 left-0 right-0 w-full h-[520px] sm:h-[620px] pointer-events-none z-0 overflow-hidden"
+        className="fixed top-0 left-0 right-0 w-full h-[540px] sm:h-[640px] pointer-events-none z-0 overflow-hidden"
+        style={{
+          background:
+            "radial-gradient(ellipse 90% 60% at 15% 10%, rgba(109, 40, 217, 0.26), transparent 60%), radial-gradient(ellipse 80% 55% at 50% 6%, rgba(34, 197, 94, 0.22), transparent 60%), radial-gradient(ellipse 85% 60% at 88% 12%, rgba(236, 72, 153, 0.24), transparent 60%)",
+        }}
       >
         <Aurora
-          colorStops={["#5227FF", "#7cff67", "#6366f1"]}
+          colorStops={["#6d28d9", "#06b6d4", "#22c55e", "#f59e0b", "#ec4899"]}
           amplitude={2.2}
           blend={0.9}
-          height={0.68}
+          height={0.72}
           speed={0.45}
-          glow={1.2}
+          glow={1.3}
           scale={0.95}
-          brightness={1.1}
-          opacity={0.85}
+          brightness={1.2}
+          opacity={0.95}
           lightMode={true}
           direction="top"
+          intro={false}
           mouseInteraction={true}
           className="w-full h-full"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/20 to-white pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white pointer-events-none" />
       </div>
 
       {/* FOREGROUND CONTENT */}
@@ -266,7 +271,9 @@ export default function Home() {
                 squeeze={0.2}
                 focusOnClick
                 captions
-                captureWheel
+                autoplay={true}
+                interval={3}
+                captureWheel={false}
               />
             </div>
           </div>

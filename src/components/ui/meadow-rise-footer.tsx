@@ -1742,7 +1742,7 @@ export default function MeadowRiseFooter({
                   <img
                     src="/logo.png"
                     alt={`${name} Logo`}
-                    className="h-16 w-16 sm:h-20 sm:w-20 object-contain rounded-2xl bg-white/95 p-1.5 shadow-md"
+                    className="h-20 w-20 sm:h-24 sm:w-24 object-contain rounded-2xl bg-white/95 p-2 shadow-lg"
                   />
                 )}
                 <span>{name}</span>
