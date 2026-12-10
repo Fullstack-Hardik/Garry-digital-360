@@ -111,7 +111,10 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-[100] w-full px-3 sm:px-6 pt-3 pb-1">
+    <header
+      className="sticky top-0 z-[100] w-full px-3 sm:px-6 pt-3 pb-1"
+      style={{ transform: "translateZ(0)", isolation: "isolate" }}
+    >
       <ElectricBorder
         color="#2563eb"
         glowColor="#7c3aed"
@@ -133,8 +136,8 @@ export function Navbar() {
         <div
           className={`relative z-[1] flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             scrolled
-              ? "h-14 px-4 sm:px-5 rounded-full bg-white/80 backdrop-blur-2xl shadow-[0_10px_35px_-12px_rgba(15,23,42,0.12)]"
-              : "h-16 px-4 sm:px-6 rounded-[18px] bg-white/65 backdrop-blur-xl shadow-[0_4px_20px_-8px_rgba(15,23,42,0.06)]"
+              ? "h-14 px-4 sm:px-5 rounded-full bg-white/92 lg:bg-white/80 lg:backdrop-blur-2xl shadow-[0_10px_35px_-12px_rgba(15,23,42,0.12)]"
+              : "h-16 px-4 sm:px-6 rounded-[18px] bg-white/90 lg:bg-white/70 lg:backdrop-blur-xl shadow-[0_4px_20px_-8px_rgba(15,23,42,0.06)]"
           }`}
         >
           {/* Logo */}

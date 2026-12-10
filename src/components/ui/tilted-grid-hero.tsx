@@ -150,7 +150,7 @@ export function TiltedGridHero({
       ref={ref}
       className={cn("relative overflow-hidden", className)}
       {...props}
-      style={{ containerType: "size", ...props.style }}
+      style={{ containerType: "size", isolation: "isolate", contain: "layout paint", ...props.style }}
     >
       <style>{css}</style>
 

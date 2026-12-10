@@ -7,6 +7,7 @@ export function PageBackground() {
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      style={{ transform: "translateZ(0)" }}
     >
       <style>{`
         @keyframes pb-drift-a {
