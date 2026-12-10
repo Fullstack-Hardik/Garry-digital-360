@@ -89,24 +89,28 @@ export default function Home() {
       <div
         aria-hidden="true"
         className="fixed top-0 left-0 right-0 w-full h-[540px] sm:h-[620px] pointer-events-none z-0 overflow-hidden"
+        style={{
+          background:
+            "radial-gradient(ellipse 85% 65% at 15% 10%, rgba(82, 39, 255, 0.28), transparent 62%), radial-gradient(ellipse 75% 58% at 52% 8%, rgba(124, 255, 103, 0.26), transparent 62%), radial-gradient(ellipse 85% 65% at 88% 12%, rgba(99, 102, 241, 0.28), transparent 62%)",
+        }}
       >
         <Aurora
           colorStops={["#5227FF", "#7cff67", "#6366f1"]}
           amplitude={2.2}
           blend={0.9}
-          height={0.65}
+          height={0.68}
           speed={0.45}
           glow={1.2}
           scale={0.95}
-          brightness={1.05}
-          opacity={0.72}
+          brightness={1.08}
+          opacity={0.78}
           lightMode={true}
           direction="top"
           intro={false}
           mouseInteraction={true}
           className="w-full h-full"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/20 to-white pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/15 to-white pointer-events-none" />
       </div>
 
       {/* FOREGROUND CONTENT */}
