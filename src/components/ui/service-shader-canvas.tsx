@@ -47,79 +47,123 @@ const FRAG = `
   uniform vec3 u_c3;
   uniform int u_mode;
 
+  float hash(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+  }
+
+  float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash(i);
+    float b = hash(i + vec2(1.0, 0.0));
+    float c = hash(i + vec2(0.0, 1.0));
+    float d = hash(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+  }
+
+  float fbm(vec2 p) {
+    float v = 0.0;
+    float a = 0.5;
+    mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+    for (int i = 0; i < 4; i++) {
+      v += a * noise(p);
+      p = rot * p * 2.02 + vec2(1.7, 9.2);
+      a *= 0.5;
+    }
+    return v;
+  }
+
   void main() {
     vec2 aspect = vec2(u_res.x / max(u_res.y, 1.0), 1.0);
     vec2 p = (v_uv - 0.5) * aspect * 2.0;
-    float t = u_time * 0.55;
+    float t = u_time * 0.42;
     vec3 col = u_c1;
 
     if (u_mode == 0) {
-      // Liquid silk ribbons
-      vec2 q = p;
-      for (int i = 1; i <= 4; i++) {
-        float fi = float(i);
-        q.x += 0.35 / fi * sin(fi * 2.2 * q.y + t * (0.6 + fi * 0.1));
-        q.y += 0.35 / fi * cos(fi * 2.0 * q.x - t * (0.5 + fi * 0.12));
-      }
-      float sheen = 0.5 + 0.5 * sin(q.x * 2.4 + q.y * 1.8);
-      col = mix(u_c1, u_c2, smoothstep(0.15, 0.85, sheen));
-      col = mix(col, u_c3, pow(sheen, 3.0) * 0.85);
+      // Domain-warped liquid silk with iridescent specular ridges
+      vec2 q = vec2(fbm(p * 1.4 + t * 0.35), fbm(p * 1.4 + vec2(5.2, 1.3) - t * 0.28));
+      vec2 r = vec2(fbm(p * 1.8 + 2.2 * q + vec2(1.7, 9.2) + t * 0.22), fbm(p * 1.8 + 2.2 * q + vec2(8.3, 2.8) - t * 0.18));
+      float f = fbm(p * 1.5 + 1.8 * r);
+      float ridge = pow(smoothstep(0.32, 0.85, f), 1.6);
+      float spec = pow(max(0.0, sin(r.x * 6.0 + r.y * 4.0 + t)), 4.0);
+      col = mix(u_c1, u_c2, smoothstep(0.18, 0.78, f));
+      col = mix(col, u_c3, ridge * 0.88);
+      col += mix(u_c2, vec3(1.0), 0.45) * spec * 0.22;
     } else if (u_mode == 1) {
-      // Organic glowing metaballs
+      // Luminous glass metaballs with soft chromatic halo
       float field = 0.0;
-      for (int i = 0; i < 5; i++) {
+      float halo = 0.0;
+      for (int i = 0; i < 6; i++) {
         float fi = float(i);
         vec2 center = vec2(
-          sin(t * (0.5 + fi * 0.13) + fi * 1.7) * 0.65,
-          cos(t * (0.42 + fi * 0.11) + fi * 2.3) * 0.7
+          sin(t * (0.48 + fi * 0.11) + fi * 1.65) * 0.68,
+          cos(t * (0.39 + fi * 0.09) + fi * 2.15) * 0.72
         );
-        field += 0.16 / (length(p - center) + 0.18);
+        float d = length(p - center);
+        field += 0.15 / (d + 0.14);
+        halo += exp(-d * 3.1) * 0.35;
       }
-      float glow = smoothstep(0.9, 2.3, field);
-      col = mix(u_c1, u_c2, clamp(field * 0.42, 0.0, 1.0));
-      col = mix(col, u_c3, glow * 0.9);
+      float warp = fbm(p * 2.2 + t * 0.25) * 0.25;
+      float core = smoothstep(1.05, 2.45, field + warp);
+      float rim = smoothstep(0.75, 1.35, field) - smoothstep(1.35, 2.1, field);
+      col = mix(u_c1, u_c2, clamp(field * 0.38 + halo * 0.4, 0.0, 1.0));
+      col = mix(col, u_c3, core * 0.92);
+      col += mix(u_c3, vec3(1.0), 0.35) * rim * 0.45;
     } else if (u_mode == 2) {
-      // Harmonic wave interference
-      float w1 = sin(length(p - vec2(-0.5, 0.3)) * 8.0 - t * 1.6);
-      float w2 = sin(length(p - vec2(0.55, -0.35)) * 8.0 - t * 1.3);
-      float w3 = sin((p.x + p.y) * 5.0 + t);
-      float m = (w1 + w2 + w3) / 3.0;
-      col = mix(u_c1, u_c2, 0.5 + 0.5 * m);
-      col += u_c3 * pow(max(0.0, m), 2.2) * 0.85;
+      // Refracted caustic wave interference
+      vec2 w = p + 0.22 * vec2(sin(p.y * 3.0 + t), cos(p.x * 3.0 - t));
+      float w1 = sin(length(w - vec2(-0.55, 0.35)) * 7.5 - t * 1.9);
+      float w2 = sin(length(w - vec2(0.55, -0.35)) * 7.5 - t * 1.5);
+      float w3 = fbm(w * 2.4 + t * 0.3) * 2.0 - 1.0;
+      float m = (w1 + w2 + w3 * 0.85) / 2.85;
+      float caustic = pow(max(0.0, 1.0 - abs(m) * 2.2), 3.0);
+      col = mix(u_c1, u_c2, smoothstep(-0.6, 0.65, m));
+      col = mix(col, u_c3, caustic * 0.85 + pow(max(0.0, m), 2.0) * 0.45);
     } else if (u_mode == 3) {
-      // 360° spherical horizon vortex
+      // 360° spherical portal vortex with depth rings
       float r = length(p);
       float a = atan(p.y, p.x);
-      float spiral = sin(a * 4.0 + r * 5.5 - t * 1.6) * 0.5 + 0.5;
-      float ring = exp(-abs(r - 0.58 - 0.1 * sin(a * 3.0 + t)) * 5.0);
-      col = mix(u_c1, u_c2, spiral * 0.75);
-      col = mix(col, u_c3, clamp(ring + spiral * 0.25, 0.0, 1.0));
+      float n = fbm(vec2(r * 3.0 - t * 0.6, a * 1.5 + t * 0.3));
+      float spiral = 0.5 + 0.5 * sin(a * 3.0 + r * 5.0 - t * 1.5 + n * 2.2);
+      float ring = exp(-abs(r - 0.54 - 0.09 * sin(a * 3.0 + t * 1.2)) * 6.5);
+      float innerGlow = exp(-r * 2.1);
+      col = mix(u_c1, u_c2, smoothstep(0.15, 0.85, spiral * 0.7 + n * 0.4));
+      col = mix(col, u_c3, clamp(ring * 0.9 + innerGlow * 0.55, 0.0, 1.0));
+      col += vec3(1.0) * ring * 0.16;
     } else if (u_mode == 4) {
-      // Radiant solar corona
+      // Radiant solar aura with volumetric rays
       float r = length(p);
       float a = atan(p.y, p.x);
-      float rays = 0.5 + 0.5 * sin(a * 7.0 + sin(r * 4.0 - t) * 2.0 + t * 0.8);
-      float core = exp(-r * 1.7);
-      col = mix(u_c1, u_c2, clamp(core * 1.15, 0.0, 1.0));
-      col += u_c3 * (rays * core * 0.95 + exp(-r * 3.2) * 0.4);
+      float turb = fbm(vec2(cos(a) * 2.0 + t * 0.3, sin(a) * 2.0 + r * 1.6));
+      float rays = 0.5 + 0.5 * sin(a * 6.0 + turb * 3.5 - t * 0.9);
+      float core = exp(-r * 1.55);
+      col = mix(u_c1, u_c2, clamp(core * 1.15 + turb * 0.25, 0.0, 1.0));
+      col += u_c3 * (rays * core * 0.95 + exp(-r * 2.8) * 0.45);
     } else if (u_mode == 5) {
-      // Concentric glass ripples
+      // Silk-smooth concentric glass ripples
       float r = length(p);
-      float wave = sin(r * 12.0 - t * 2.1 + sin(p.x * 3.0) * 0.8);
-      float band = smoothstep(-0.2, 0.9, wave);
-      col = mix(u_c1, u_c2, clamp(1.0 - r * 0.55, 0.0, 1.0));
-      col = mix(col, u_c3, band * 0.65 * exp(-r * 0.45));
+      float n = fbm(p * 2.0 + t * 0.2);
+      float wave = sin(r * 10.5 - t * 2.0 + n * 2.4);
+      float band = smoothstep(-0.15, 0.92, wave);
+      col = mix(u_c1, u_c2, clamp(1.0 - r * 0.48 + n * 0.18, 0.0, 1.0));
+      col = mix(col, u_c3, band * 0.72 * exp(-r * 0.35));
     } else {
-      // Velvet diagonal light folds
-      float fold = sin(p.x * 3.2 + sin(p.y * 2.4 + t * 0.9) * 1.4 - t * 0.7);
-      float highlight = pow(0.5 + 0.5 * fold, 2.4);
-      float mist = 0.5 + 0.5 * cos(p.y * 2.8 - p.x * 1.5 + t * 0.6);
-      col = mix(u_c1, u_c2, mist * 0.85);
-      col = mix(col, u_c3, highlight * 0.8);
+      // Velvet aurora light folds
+      float n = fbm(p * 1.6 + vec2(t * 0.2, -t * 0.15));
+      float fold = sin(p.x * 2.8 + sin(p.y * 2.1 + t * 0.8) * 1.3 + n * 2.5 - t * 0.65);
+      float highlight = pow(0.5 + 0.5 * fold, 2.2);
+      float mist = 0.5 + 0.5 * cos(p.y * 2.4 - p.x * 1.3 + t * 0.5 + n);
+      col = mix(u_c1, u_c2, smoothstep(0.1, 0.9, mist * 0.85));
+      col = mix(col, u_c3, highlight * 0.86);
     }
 
-    float vig = 1.0 - smoothstep(0.5, 1.45, length(v_uv - 0.5) * 1.45);
-    col *= 0.8 + 0.25 * vig;
+    // Subtle film grain + soft vignette for depth
+    float grain = (hash(v_uv * u_res + fract(u_time)) - 0.5) * 0.025;
+    float vig = 1.0 - smoothstep(0.55, 1.5, length(v_uv - 0.5) * 1.42);
+    col = col * (0.82 + 0.24 * vig) + grain;
     gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
   }
 `;

@@ -44,13 +44,13 @@ export interface TornPortraitScrollProps {
   className?: string;
 }
 
-const ease = [0.42, 0, 0, 1] as const;
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export function TornPortraitScroll({ items, className }: TornPortraitScrollProps) {
   const ref = React.useRef<HTMLElement>(null);
   const [i, setI] = React.useState(0);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.2", "end 0.8"] });
   useMotionValueEvent(scrollYProgress, "change", (v) => {
     setI(Math.min(items.length - 1, Math.max(0, Math.floor(v * items.length * 0.999))));
   });
@@ -71,7 +71,7 @@ export function TornPortraitScroll({ items, className }: TornPortraitScrollProps
     <section
       ref={ref}
       className={cn("relative w-full bg-white", className)}
-      style={{ height: `${items.length * 70 + 30}vh` }}
+      style={{ height: `${items.length * 42 + 45}vh` }}
     >
       <div className="sticky top-0 flex h-svh items-center px-6 md:px-10">
         <div className="mx-auto grid w-full max-w-[1312px] items-center gap-10 md:grid-cols-[minmax(0,4fr)_minmax(0,4fr)_minmax(0,3fr)] md:gap-14">
@@ -100,10 +100,10 @@ export function TornPortraitScroll({ items, className }: TornPortraitScrollProps
                 key={`paper-${i}`}
                 className="absolute bottom-[-6%] left-[10%] right-[-12%] top-[22%]"
                 style={{ background: it.paper, clipPath: paperClips[i], rotate: 2.5 }}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.8, ease }}
+                transition={{ duration: 0.35, ease }}
               />
             </AnimatePresence>
             <AnimatePresence initial={false}>
@@ -112,8 +112,8 @@ export function TornPortraitScroll({ items, className }: TornPortraitScrollProps
                 className="absolute inset-0"
                 initial={{ opacity: 0, clipPath: "inset(100% 0 0 0)" }}
                 animate={{ opacity: 1, clipPath: "inset(0% 0 0 0)" }}
-                exit={{ opacity: 0, transition: { duration: 0.5, delay: 0.3 } }}
-                transition={{ duration: 0.9, ease }}
+                exit={{ opacity: 0, transition: { duration: 0.25 } }}
+                transition={{ duration: 0.4, ease }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={it.photo} alt={it.title} className="h-full w-full object-cover" style={{ clipPath: clips[i] }} />
@@ -126,9 +126,9 @@ export function TornPortraitScroll({ items, className }: TornPortraitScrollProps
                 <motion.div
                   key={`card-${i}`}
                   className="rounded-[10px] border border-black/[0.08] bg-white p-4 shadow-lg"
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0, transition: { duration: 0.6, ease, delay: 0.35 } }}
-                  exit={{ opacity: 0, y: -8, transition: { duration: 0.2 } }}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0, transition: { duration: 0.3, ease, delay: 0.06 } }}
+                  exit={{ opacity: 0, y: -6, transition: { duration: 0.15 } }}
                 >
                   <p className="font-serif text-[17px] text-[#0b1424]">{it.card.title}</p>
                   <ul className="mt-2">
@@ -136,9 +136,9 @@ export function TornPortraitScroll({ items, className }: TornPortraitScrollProps
                       <motion.li
                         key={r}
                         className="flex items-center gap-2 border-t border-black/[0.07] py-2 text-[13px] text-black/70"
-                        initial={{ opacity: 0, x: -8 }}
+                        initial={{ opacity: 0, x: -6 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.5, ease, delay: 0.55 + k * 0.1 }}
+                        transition={{ duration: 0.25, ease, delay: 0.08 + k * 0.04 }}
                       >
                         <Check className="size-3.5 text-[#1d3a8a]" strokeWidth={2.4} />
                         {r}
@@ -157,9 +157,9 @@ export function TornPortraitScroll({ items, className }: TornPortraitScrollProps
               <motion.p
                 key={i}
                 className="max-w-[34ch] text-[16px] leading-relaxed text-black/65"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0, transition: { duration: 0.6, ease, delay: 0.2 } }}
-                exit={{ opacity: 0, y: -8, transition: { duration: 0.2 } }}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0, transition: { duration: 0.28, ease, delay: 0.04 } }}
+                exit={{ opacity: 0, y: -6, transition: { duration: 0.15 } }}
               >
                 {it.body}
               </motion.p>
@@ -171,7 +171,7 @@ export function TornPortraitScroll({ items, className }: TornPortraitScrollProps
                     className="absolute inset-0 origin-left bg-[#0b1424]"
                     initial={false}
                     animate={{ scaleX: k <= i ? 1 : 0 }}
-                    transition={{ duration: 0.6, ease }}
+                    transition={{ duration: 0.3, ease }}
                   />
                 </span>
               ))}
