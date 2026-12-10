@@ -176,7 +176,7 @@ export default function Home() {
         <TechMarquee />
 
         {/* 3. SECTION 2: SERVICES SHOWCASE (CENTERED SPLIT PHOTO SLIDER WITH SHADERGRADIENT) */}
-        <section id="services" className="relative pt-10 md:pt-14 pb-2 mb-0 bg-gradient-to-b from-white to-purple-50/20">
+        <section id="services" className="relative pt-10 md:pt-14 pb-2 mb-0 bg-gradient-to-b from-transparent to-purple-50/20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center pb-6 md:pb-8">
             <span className="inline-block rounded-full bg-purple-50 px-3.5 py-1 text-xs font-semibold tracking-wide text-purple-700 ring-1 ring-purple-700/10 mb-2">
               Capabilities & Offerings
