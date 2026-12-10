@@ -94,7 +94,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full px-3 sm:px-6 pt-3 pb-1 pointer-events-none">
       <div
-        className={`navbar-mobile-glow pointer-events-auto mx-auto flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`pointer-events-auto mx-auto flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           scrolled
             ? "max-w-6xl h-14 px-4 sm:px-5 rounded-full bg-white/75 backdrop-blur-2xl border border-slate-900/[0.08] shadow-[0_10px_35px_-12px_rgba(15,23,42,0.12),inset_0_1px_0_0_rgba(255,255,255,0.9)]"
             : "max-w-7xl h-16 px-4 sm:px-6 rounded-2xl bg-white/50 backdrop-blur-xl border border-white/60 shadow-[0_4px_20px_-8px_rgba(15,23,42,0.05)]"
@@ -248,8 +248,12 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-auto fixed top-0 right-0 bottom-0 z-50 w-[82vw] max-w-[330px] overflow-y-auto border-l border-white/55 bg-white/55 p-5 shadow-2xl backdrop-blur-3xl backdrop-saturate-150 lg:hidden"
-              style={{ WebkitBackdropFilter: "blur(40px) saturate(160%)" }}
+              className="pointer-events-auto fixed top-0 right-0 bottom-0 z-50 w-[84vw] max-w-[340px] overflow-y-auto bg-white/60 pl-9 pr-5 py-5 shadow-2xl backdrop-blur-3xl backdrop-saturate-150 lg:hidden"
+              style={{
+                WebkitBackdropFilter: "blur(40px) saturate(160%)",
+                maskImage: "linear-gradient(to right, transparent 0%, black 28px, black 100%)",
+                WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 28px, black 100%)",
+              }}
               aria-label="Mobile Navigation"
             >
               <div className="flex items-center justify-between pb-4 mb-3 border-b border-slate-900/[0.08]">

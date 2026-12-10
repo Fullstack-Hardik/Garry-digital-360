@@ -115,42 +115,6 @@ body {
   }
 }
 
-@keyframes navbar-beam-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.navbar-mobile-glow {
-  position: relative;
-}
-
-@media (max-width: 1023px) {
-  .navbar-mobile-glow::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1.25px;
-    background: conic-gradient(
-      from 0deg,
-      transparent 0deg,
-      transparent 250deg,
-      rgba(56, 189, 248, 0.9) 295deg,
-      rgba(139, 92, 246, 0.95) 330deg,
-      rgba(52, 211, 153, 0.85) 350deg,
-      transparent 360deg
-    );
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    animation: navbar-beam-spin 4.5s linear infinite;
-  }
-}
-
 .google-hover-line {
   background: linear-gradient(
     90deg,
