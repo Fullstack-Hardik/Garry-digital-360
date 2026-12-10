@@ -1,10 +1,10 @@
 "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import ElectricBorder from "@/components/ui/ElectricBorder";
 import {
   ArrowUpRight,
   BookOpen,
@@ -85,8 +85,10 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [servicesOpen, setServicesOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
+  const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
+    setMounted(true);
     const onScroll = () => setScrolled(window.scrollY > 18);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -110,34 +112,121 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
+  const mobileSidebar = (
+    <AnimatePresence>
+      {mobileOpen && (
+        <>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setMobileOpen(false)}
+            onTouchMove={(e) => e.preventDefault()}
+            className="fixed inset-0 z-[9998] bg-white/25 backdrop-blur-2xl lg:hidden"
+            style={{ WebkitBackdropFilter: "blur(24px)" }}
+            aria-hidden="true"
+          />
+          <motion.aside
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            data-lenis-prevent
+            className="fixed top-0 right-0 bottom-0 z-[9999] w-[86vw] max-w-[350px] overflow-y-auto overscroll-contain bg-white/88 pl-12 pr-5 py-5 shadow-2xl backdrop-blur-2xl backdrop-saturate-150 lg:hidden"
+            style={{
+              WebkitBackdropFilter: "blur(32px) saturate(140%)",
+              maskImage:
+                "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 12px, rgba(0,0,0,0.85) 28px, black 44px, black 100%)",
+              WebkitMaskImage:
+                "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 12px, rgba(0,0,0,0.85) 28px, black 44px, black 100%)",
+            }}
+            aria-label="Mobile Navigation"
+          >
+            <div className="flex items-center justify-between pb-4 mb-3 border-b border-slate-900/[0.08]">
+              <span className="font-asimovian text-base font-bold text-slate-900 tracking-tight">
+                Menu
+              </span>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close Menu"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/[0.06] text-slate-900 hover:bg-slate-900/10 transition-colors cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <nav className="flex flex-col space-y-1.5">
+              {NAV_LINKS.map((link) => {
+                const active = pathname === link.href;
+                const Icon = link.icon;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
+                      active
+                        ? "bg-slate-900/[0.08] text-slate-950"
+                        : "text-slate-800 hover:bg-slate-900/[0.04]"
+                    }`}
+                  >
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-slate-900/10 shadow-xs">
+                      <Icon className="h-4 w-4 text-slate-950" strokeWidth={2} />
+                    </span>
+                    <span>{link.label}</span>
+                  </Link>
+                );
+              })}
+
+              <div className="pt-3 mt-3 border-t border-slate-900/[0.08]">
+                <div className="px-3 py-1.5 text-[11px] font-medium uppercase tracking-widest text-slate-500">
+                  Services
+                </div>
+                <div className="grid grid-cols-1 gap-1 mt-1">
+                  {SERVICES_ITEMS.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium text-slate-800 hover:bg-slate-900/[0.04]"
+                      >
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white border border-slate-900/10 shadow-xs">
+                          <Icon className="h-3.5 w-3.5 text-slate-950" strokeWidth={2} />
+                        </span>
+                        <span>{item.name}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <Link
+                href="/contact"
+                onClick={() => setMobileOpen(false)}
+                className="mt-4 flex items-center justify-center gap-1.5 rounded-full bg-slate-950 py-2.5 text-sm font-medium text-white shadow-md"
+              >
+                <span>Start a Project</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </nav>
+          </motion.aside>
+        </>
+      )}
+    </AnimatePresence>
+  );
+
   return (
-    <header
-      className="sticky top-0 z-[100] w-full px-3 sm:px-6 pt-3 pb-1"
-      style={{ transform: "translateZ(0)", isolation: "isolate" }}
-    >
-      <ElectricBorder
-        color="#2563eb"
-        glowColor="#7c3aed"
-        speed={1}
-        chaos={0.45}
-        spread={0.42}
-        strands={2}
-        thickness={1.4}
-        glow={0.6}
-        intensity={0.95}
-        arcs={0.8}
-        borderRadius={scrolled ? 999 : 18}
-        offset={0}
-        theme="light"
-        className={`mx-auto transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          scrolled ? "max-w-6xl" : "max-w-7xl"
-        }`}
-      >
+    <>
+      <header className="sticky top-0 z-[100] w-full px-3 sm:px-6 pt-3 pb-1">
         <div
-          className={`relative z-[1] flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`mx-auto flex items-center justify-between border border-slate-900/[0.08] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             scrolled
-              ? "h-14 px-4 sm:px-5 rounded-full bg-white/92 lg:bg-white/80 lg:backdrop-blur-2xl shadow-[0_10px_35px_-12px_rgba(15,23,42,0.12)]"
-              : "h-16 px-4 sm:px-6 rounded-[18px] bg-white/90 lg:bg-white/70 lg:backdrop-blur-xl shadow-[0_4px_20px_-8px_rgba(15,23,42,0.06)]"
+              ? "max-w-6xl h-14 px-4 sm:px-5 rounded-full bg-white/88 backdrop-blur-2xl shadow-[0_10px_35px_-12px_rgba(15,23,42,0.12)]"
+              : "max-w-7xl h-16 px-4 sm:px-6 rounded-2xl bg-white/75 backdrop-blur-xl shadow-[0_4px_20px_-8px_rgba(15,23,42,0.06)]"
           }`}
         >
           {/* Logo */}
@@ -309,114 +398,9 @@ export function Navbar() {
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-      </ElectricBorder>
-
-      {/* Mobile Side-Opening Bright Ultra-Blurry Frosted Sidebar */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
-              onClick={() => setMobileOpen(false)}
-              onTouchMove={(e) => e.preventDefault()}
-              className="fixed inset-0 z-50 bg-white/25 backdrop-blur-2xl lg:hidden"
-              style={{ WebkitBackdropFilter: "blur(24px)" }}
-              aria-hidden="true"
-            />
-            <motion.aside
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              data-lenis-prevent
-              className="fixed top-0 right-0 bottom-0 z-50 w-[86vw] max-w-[350px] overflow-y-auto overscroll-contain bg-white/82 pl-12 pr-5 py-5 shadow-2xl backdrop-blur-2xl backdrop-saturate-150 lg:hidden"
-              style={{
-                WebkitBackdropFilter: "blur(32px) saturate(140%)",
-                maskImage:
-                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 12px, rgba(0,0,0,0.85) 28px, black 44px, black 100%)",
-                WebkitMaskImage:
-                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 12px, rgba(0,0,0,0.85) 28px, black 44px, black 100%)",
-              }}
-              aria-label="Mobile Navigation"
-            >
-              <div className="flex items-center justify-between pb-4 mb-3 border-b border-slate-900/[0.08]">
-                <span className="font-asimovian text-base font-bold text-slate-900 tracking-tight">
-                  Menu
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setMobileOpen(false)}
-                  aria-label="Close Menu"
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/[0.06] text-slate-900 hover:bg-slate-900/10 transition-colors cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <nav className="flex flex-col space-y-1.5">
-                {NAV_LINKS.map((link) => {
-                  const active = pathname === link.href;
-                  const Icon = link.icon;
-                  return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setMobileOpen(false)}
-                      className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
-                        active
-                          ? "bg-slate-900/[0.08] text-slate-950"
-                          : "text-slate-800 hover:bg-slate-900/[0.04]"
-                      }`}
-                    >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-slate-900/10 shadow-xs">
-                        <Icon className="h-4 w-4 text-slate-950" strokeWidth={2} />
-                      </span>
-                      <span>{link.label}</span>
-                    </Link>
-                  );
-                })}
-
-                <div className="pt-3 mt-3 border-t border-slate-900/[0.08]">
-                  <div className="px-3 py-1.5 text-[11px] font-medium uppercase tracking-widest text-slate-500">
-                    Services
-                  </div>
-                  <div className="grid grid-cols-1 gap-1 mt-1">
-                    {SERVICES_ITEMS.map((item) => {
-                      const Icon = item.icon;
-                      return (
-                        <Link
-                          key={item.name}
-                          href={item.href}
-                          onClick={() => setMobileOpen(false)}
-                          className="flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium text-slate-800 hover:bg-slate-900/[0.04]"
-                        >
-                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white border border-slate-900/10 shadow-xs">
-                            <Icon className="h-3.5 w-3.5 text-slate-950" strokeWidth={2} />
-                          </span>
-                          <span>{item.name}</span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <Link
-                  href="/contact"
-                  onClick={() => setMobileOpen(false)}
-                  className="mt-4 flex items-center justify-center gap-1.5 rounded-full bg-slate-950 py-2.5 text-sm font-medium text-white shadow-md"
-                >
-                  <span>Start a Project</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </nav>
-            </motion.aside>
-          </>
-        )}
-      </AnimatePresence>
-    </header>
+      </header>
+      {mounted ? createPortal(mobileSidebar, document.body) : null}
+    </>
   );
 }
 

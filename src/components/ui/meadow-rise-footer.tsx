@@ -1230,7 +1230,7 @@ export default function MeadowRiseFooter({
   const sceneRef = React.useRef(null as HTMLDivElement | null)
   const canvasRef = React.useRef(null as HTMLCanvasElement | null)
   const revealAt = React.useRef(null as number | null)
-  const [inView, setInView] = React.useState(false)
+  const [inView, setInView] = React.useState(true)
   const [dark, setDark] = React.useState(false)
   const [email, setEmail] = React.useState("")
   const [formState, setFormState] = React.useState("idle")
