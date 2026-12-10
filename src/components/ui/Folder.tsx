@@ -200,7 +200,7 @@ const measureFolder = (
       : tabPosition === 'center'
         ? (w - tabW) / 2
         : w - corners[1] - 5 * scale - shoulder - tabW;
-  const docW = book ? w * 0.8 : w * 0.54;
+  const docW = book ? w * 0.85 : w * 0.66;
   return {
     book,
     scale,
@@ -215,7 +215,7 @@ const measureFolder = (
     frontTop,
     frontH: tabH + h - frontTop,
     docW,
-    docH: docW * (book ? 1.28 : 1.22),
+    docH: docW * (book ? 1.32 : 1.28),
   };
 };
 
@@ -1537,7 +1537,7 @@ export const Folder = ({
       const hovering = !drag && hover >= 0 && state.items[hover] ? state.items[hover] : null;
       const lead =
         hovering && hovering.place === 'inside' && phase === 'open' ? place(hovering.rank, inside, 'open', s) : null;
-      const focusScale = clamp(((geometry.tabH + geometry.h) * 1.18) / geometry.docH, 1.2, 2.2);
+      const focusScale = clamp(((geometry.tabH + geometry.h) * 1.95) / geometry.docH, 1.85, 2.85);
       const focusY = geometry.book ? geometry.tabH + geometry.h / 2 : geometry.tabH + geometry.h * 0.36;
 
       state.items.forEach((item: Record<string, any>, index: number) => {

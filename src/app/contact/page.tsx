@@ -5,14 +5,56 @@ import Aurora from "@/components/ui/Aurora";
 import { NexusCloudyContact } from "@/components/ui/nexus-3d-animated-login-futuristic-authentication-ui";
 import CloudAtlas from "@/components/ui/cloud-atlas";
 import Folder from "@/components/ui/Folder";
-import { ContactDirectInfo } from "@/components/contact/contact-direct-info";
 import MeadowRiseFooter from "@/components/ui/meadow-rise-footer";
-import {
-  Mail,
-  MapPin,
-  MessageCircle,
-  PhoneCall,
-} from "lucide-react";
+
+function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden="true">
+      <circle cx="16" cy="16" r="15" fill="#25D366" />
+      <path
+        fill="#FFFFFF"
+        d="M22.9 18.8c-.35-.18-2.06-1.02-2.38-1.13-.32-.12-.55-.18-.79.17-.23.35-.9 1.13-1.11 1.36-.2.23-.4.26-.75.09-.35-.18-1.46-.54-2.79-1.72-1.03-.92-1.73-2.06-1.93-2.41-.2-.35-.02-.54.15-.71.16-.16.35-.41.52-.61.18-.2.24-.35.35-.58.12-.23.06-.44-.03-.62-.09-.18-.79-1.9-1.08-2.6-.28-.68-.57-.59-.79-.6h-.67c-.23 0-.61.09-.93.44-.32.35-1.22 1.19-1.22 2.9 0 1.71 1.25 3.37 1.42 3.6.18.23 2.45 3.74 5.93 5.24.83.36 1.48.57 1.98.73.83.26 1.59.22 2.19.13.67-.1 2.06-.84 2.35-1.66.29-.81.29-1.51.2-1.66-.09-.15-.32-.23-.67-.41Z"
+      />
+    </svg>
+  );
+}
+
+function GmailIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
+      <path d="M2 6.5V18a2 2 0 0 0 2 2h2.5V11.2L12 15.3l5.5-4.1V20H20a2 2 0 0 0 2-2V6.5c0-1.45-1.63-2.29-2.8-1.44L17.5 6.3 12 10.4 6.5 6.3 4.8 5.06C3.63 4.21 2 5.05 2 6.5Z" fill="#FFFFFF" />
+      <path d="M2 18V8.5l4.5 3.35V20H4a2 2 0 0 1-2-2Z" fill="#4285F4" />
+      <path d="M22 18V8.5l-4.5 3.35V20H20a2 2 0 0 0 2-2Z" fill="#34A853" />
+      <path d="M17.5 11.85V6.3l2.2-1.64A1.75 1.75 0 0 1 22 6.06V8.5l-4.5 3.35Z" fill="#FBBC04" />
+      <path d="M2 8.5V6.06a1.75 1.75 0 0 1 2.3-1.4L6.5 6.3l5.5 4.1 5.5-4.1v5.55L12 15.95 6.5 11.85 2 8.5Z" fill="#EA4335" />
+      <path d="M2 6.06V8.5l4.5 3.35V6.3L4.3 4.66A1.75 1.75 0 0 0 2 6.06Z" fill="#C5221F" />
+    </svg>
+  );
+}
+
+function PhoneIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="6" fill="#0EA5E9" />
+      <path
+        d="M16.6 14.55c-.84 0-1.65-.13-2.41-.38a.76.76 0 0 0-.77.18l-1.52 1.14a11.35 11.35 0 0 1-4.89-4.89l1.11-1.49a.75.75 0 0 0 .19-.78A7.6 7.6 0 0 1 7.93 5.9a.75.75 0 0 0-.75-.75H5.25A.75.75 0 0 0 4.5 5.9c0 6.96 5.64 12.6 12.6 12.6a.75.75 0 0 0 .75-.75v-1.95a.75.75 0 0 0-.75-.75h-.5Z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}
+
+function GoogleMapsIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
+      <path d="M12 2C8.13 2 5 5.13 5 9c0 1.74.5 3.37 1.41 4.84l5.59 8.16 5.59-8.16C18.5 12.37 19 10.74 19 9c0-3.87-3.13-7-7-7Z" fill="#EA4335" />
+      <path d="M12 2a7 7 0 0 0-7 7c0 1.45.44 2.81 1.2 3.96L12 6.5V2Z" fill="#4285F4" />
+      <path d="M12 6.5 6.2 12.96c.35.53.78 1.07 1.26 1.66L12 10.2V6.5Z" fill="#FBBC04" />
+      <path d="M12 10.2 7.46 14.62 12 22l4.54-7.38L12 10.2Z" fill="#34A853" />
+      <circle cx="12" cy="9" r="2.7" fill="#FFFFFF" />
+    </svg>
+  );
+}
 
 function InstagramIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -58,24 +100,24 @@ const SOCIAL_LINKS = [
     label: "WhatsApp",
     detail: "+91 97400 44911",
     href: "https://wa.me/919740044911",
-    icon: MessageCircle,
-    iconColor: "text-[#25D366]",
+    icon: WhatsAppIcon,
+    iconColor: "",
     external: true,
   },
   {
     label: "Email",
     detail: "garrydigital360@gmail.com",
     href: "mailto:garrydigital360@gmail.com",
-    icon: Mail,
-    iconColor: "text-[#EA4335]",
+    icon: GmailIcon,
+    iconColor: "",
     external: false,
   },
   {
     label: "Call",
     detail: "+91 97400 44911",
     href: "tel:+919740044911",
-    icon: PhoneCall,
-    iconColor: "text-[#0EA5E9]",
+    icon: PhoneIcon,
+    iconColor: "",
     external: false,
   },
   {
@@ -106,54 +148,63 @@ const SOCIAL_LINKS = [
     label: "Meerut Studio",
     detail: "F1-707, Meerut Sports City",
     href: "https://maps.google.com/?q=F1-707+Meerut+Sports+City+Supertech+Modipuram+Meerut+250110",
-    icon: MapPin,
-    iconColor: "text-[#EF4444]",
+    icon: GoogleMapsIcon,
+    iconColor: "",
     external: true,
   },
 ];
 
 const PRIVACY_ITEMS = [
   {
-    title: "Zero Spam",
-    description: "Your phone & email are only used for your project discussion.",
+    title: "Zero Spam Guarantee",
+    description:
+      "Your phone number and email are used strictly for your project discussion. We never sell, share, or add your contact details to marketing lists.",
   },
   {
-    title: "NDA Ready",
-    description: "Your business plans, code, and assets stay strictly confidential.",
+    title: "Strict NDA Protection",
+    description:
+      "Every business idea, codebase, database credential, and 360° shoot asset stays confidential under our standard non-disclosure workflow.",
   },
   {
-    title: "Full Ownership",
-    description: "You own 100% of your domain, repository, and final production assets.",
+    title: "100% Client Ownership",
+    description:
+      "Upon completion, you retain complete ownership of your domain, GitHub repository, Google Street View tours, and production assets.",
   },
 ];
 
 const WORKING_ITEMS = [
   {
-    title: "1. Discovery",
-    description: "We understand your goals, audience, and exact workflow first.",
+    title: "1. Understand First",
+    description:
+      "We begin by mapping your business model, target customers, and local market so every line of code serves a measurable goal.",
   },
   {
-    title: "2. Live Demo",
-    description: "We show a working preview early so you never guess what you are getting.",
+    title: "2. Live Working Demo",
+    description:
+      "Before locking anything in, we share an interactive staging preview so you can test the UI, speed, and user flow with your team.",
   },
   {
-    title: "3. Launch 360°",
-    description: "Clean Next.js build, SEO setup, and Google Maps 360° deployment.",
+    title: "3. Launch & 360° Scale",
+    description:
+      "We deploy your Next.js platform, configure Technical SEO schema, and publish 8K 360° tours directly to Google Maps.",
   },
 ];
 
 const MESSAGE_ITEMS = [
   {
-    title: "Zero Shortcuts",
-    description: "No copy-paste templates or bloated plugins—only clean, fast engineering.",
+    title: "No Shortcuts or Templates",
+    description:
+      "We hand-craft fast, custom Next.js and software architectures—zero bloated page builders or copy-paste templates.",
   },
   {
-    title: "Honest Pricing",
-    description: "Clear milestones and transparent deliverables from day one.",
+    title: "Transparent Milestones",
+    description:
+      "Every engagement has clear deliverables, fixed timelines, and upfront pricing with zero hidden fees or surprise add-ons.",
   },
   {
-    title: "Here For You",
-    description: "Reliable post-launch updates, support, and long-term partnership.",
+    title: "Long-Term Partnership",
+    description:
+      "From post-launch updates and SEO tuning to new feature releases and ad campaigns, we stay available as your dedicated tech team.",
   },
 ];
 
@@ -235,9 +286,7 @@ export default function ContactPage() {
             </div>
           </section>
 
-          {/* 2. COPYABLE PHONE, EMAIL & LOCATION CARDS + LARGE BRAND SOCIAL ICONS */}
-          <ContactDirectInfo />
-
+          {/* 2. LARGE REAL BRAND SOCIAL ICONS */}
           <section aria-label="Social Media and Direct Contact" className="w-full py-6 sm:py-8">
             <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
               <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12">
@@ -279,14 +328,14 @@ export default function ContactPage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-14 md:gap-8 place-items-center pt-4 pb-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-10 place-items-center pt-6 pb-10">
               <div className="flex flex-col items-center gap-5">
                 <Folder
                   label="Privacy Policy"
                   color="#2563eb"
                   variant="glass"
                   theme="light"
-                  size={1.05}
+                  size={1.2}
                   items={PRIVACY_ITEMS}
                 />
                 <p className="text-xs font-medium text-slate-500 text-center max-w-[220px]">
@@ -300,7 +349,7 @@ export default function ContactPage() {
                   color="#7c3aed"
                   variant="glass"
                   theme="light"
-                  size={1.05}
+                  size={1.2}
                   items={WORKING_ITEMS}
                 />
                 <p className="text-xs font-medium text-slate-500 text-center max-w-[220px]">
@@ -314,7 +363,7 @@ export default function ContactPage() {
                   color="#0d9488"
                   variant="glass"
                   theme="light"
-                  size={1.05}
+                  size={1.2}
                   items={MESSAGE_ITEMS}
                 />
                 <p className="text-xs font-medium text-slate-500 text-center max-w-[220px]">

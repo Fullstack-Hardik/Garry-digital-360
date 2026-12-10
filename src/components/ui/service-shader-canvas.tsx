@@ -57,11 +57,11 @@ const FRAG = `
     vec2 i = floor(p);
     vec2 f = fract(p);
     vec2 u = f * f * (3.0 - 2.0 * f);
-    float a = hash(i);
-    float b = hash(i + vec2(1.0, 0.0));
-    float c = hash(i + vec2(0.0, 1.0));
-    float d = hash(i + vec2(1.0, 1.0));
-    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+    return mix(
+      mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+      mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+      u.y
+    );
   }
 
   float fbm(vec2 p) {
@@ -70,100 +70,99 @@ const FRAG = `
     mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
     for (int i = 0; i < 4; i++) {
       v += a * noise(p);
-      p = rot * p * 2.02 + vec2(1.7, 9.2);
+      p = rot * p * 1.9 + vec2(1.4, 7.3);
       a *= 0.5;
     }
     return v;
   }
 
+  // Smooth iOS-style glowing orb
+  float softOrb(vec2 p, vec2 c, float radius) {
+    float d = length(p - c) / radius;
+    return exp(-d * d * 2.2);
+  }
+
   void main() {
     vec2 aspect = vec2(u_res.x / max(u_res.y, 1.0), 1.0);
     vec2 p = (v_uv - 0.5) * aspect * 2.0;
-    float t = u_time * 0.42;
-    vec3 col = u_c1;
+    float t = u_time * 0.28;
+
+    // Soft base gradient inspired by iOS 17/18 dynamic wallpapers
+    vec3 deepBase = mix(u_c1 * 0.85, u_c2 * 0.65, smoothstep(-1.1, 1.1, p.y * 0.7 + p.x * 0.3));
+    vec3 col = deepBase;
 
     if (u_mode == 0) {
-      // Domain-warped liquid silk with iridescent specular ridges
-      vec2 q = vec2(fbm(p * 1.4 + t * 0.35), fbm(p * 1.4 + vec2(5.2, 1.3) - t * 0.28));
-      vec2 r = vec2(fbm(p * 1.8 + 2.2 * q + vec2(1.7, 9.2) + t * 0.22), fbm(p * 1.8 + 2.2 * q + vec2(8.3, 2.8) - t * 0.18));
-      float f = fbm(p * 1.5 + 1.8 * r);
-      float ridge = pow(smoothstep(0.32, 0.85, f), 1.6);
-      float spec = pow(max(0.0, sin(r.x * 6.0 + r.y * 4.0 + t)), 4.0);
-      col = mix(u_c1, u_c2, smoothstep(0.18, 0.78, f));
-      col = mix(col, u_c3, ridge * 0.88);
-      col += mix(u_c2, vec3(1.0), 0.45) * spec * 0.22;
+      // iOS Sonoma Silk Waves — sweeping translucent ribbons
+      vec2 q = vec2(fbm(p * 0.9 + t * 0.3), fbm(p * 0.9 + vec2(4.1, 2.7) - t * 0.25));
+      float wave1 = sin(p.x * 1.4 + p.y * 1.1 + q.x * 2.6 + t * 0.9);
+      float wave2 = cos(p.y * 1.6 - p.x * 0.9 + q.y * 2.4 - t * 0.7);
+      float ribbon1 = smoothstep(-0.35, 0.85, wave1);
+      float ribbon2 = smoothstep(-0.2, 0.95, wave2);
+      float sheen = pow(max(0.0, 0.5 + 0.5 * sin(q.x * 4.0 + wave1 * 1.5)), 3.0);
+      col = mix(deepBase, u_c2, ribbon1 * 0.82);
+      col = mix(col, u_c3, ribbon2 * 0.55);
+      col += mix(u_c3, vec3(1.0), 0.5) * sheen * 0.28;
     } else if (u_mode == 1) {
-      // Luminous glass metaballs with soft chromatic halo
-      float field = 0.0;
-      float halo = 0.0;
-      for (int i = 0; i < 6; i++) {
-        float fi = float(i);
-        vec2 center = vec2(
-          sin(t * (0.48 + fi * 0.11) + fi * 1.65) * 0.68,
-          cos(t * (0.39 + fi * 0.09) + fi * 2.15) * 0.72
-        );
-        float d = length(p - center);
-        field += 0.15 / (d + 0.14);
-        halo += exp(-d * 3.1) * 0.35;
-      }
-      float warp = fbm(p * 2.2 + t * 0.25) * 0.25;
-      float core = smoothstep(1.05, 2.45, field + warp);
-      float rim = smoothstep(0.75, 1.35, field) - smoothstep(1.35, 2.1, field);
-      col = mix(u_c1, u_c2, clamp(field * 0.38 + halo * 0.4, 0.0, 1.0));
-      col = mix(col, u_c3, core * 0.92);
-      col += mix(u_c3, vec3(1.0), 0.35) * rim * 0.45;
+      // iOS Breathing Mesh Orbs — silky floating color spheres
+      float o1 = softOrb(p, vec2(sin(t * 0.9) * 0.55, cos(t * 0.7) * 0.45), 0.95);
+      float o2 = softOrb(p, vec2(cos(t * 0.8 + 2.1) * 0.6, sin(t * 0.6 + 1.2) * 0.55), 0.85);
+      float o3 = softOrb(p, vec2(sin(t * 0.5 + 4.0) * 0.4, cos(t * 0.95 + 3.2) * 0.4), 0.75);
+      col = mix(deepBase, u_c2, clamp(o1 * 0.9 + o2 * 0.6, 0.0, 1.0));
+      col = mix(col, u_c3, clamp(o3 * 0.85 + o1 * o2 * 0.4, 0.0, 1.0));
+      col += vec3(1.0) * pow(o3, 2.5) * 0.16;
     } else if (u_mode == 2) {
-      // Refracted caustic wave interference
-      vec2 w = p + 0.22 * vec2(sin(p.y * 3.0 + t), cos(p.x * 3.0 - t));
-      float w1 = sin(length(w - vec2(-0.55, 0.35)) * 7.5 - t * 1.9);
-      float w2 = sin(length(w - vec2(0.55, -0.35)) * 7.5 - t * 1.5);
-      float w3 = fbm(w * 2.4 + t * 0.3) * 2.0 - 1.0;
-      float m = (w1 + w2 + w3 * 0.85) / 2.85;
-      float caustic = pow(max(0.0, 1.0 - abs(m) * 2.2), 3.0);
-      col = mix(u_c1, u_c2, smoothstep(-0.6, 0.65, m));
-      col = mix(col, u_c3, caustic * 0.85 + pow(max(0.0, m), 2.0) * 0.45);
+      // iOS Iridescent Glass Petals — layered translucent arcs
+      vec2 w = p + 0.25 * vec2(fbm(p * 1.1 + t * 0.2), fbm(p * 1.1 - t * 0.2));
+      float d1 = length(w - vec2(-0.35, 0.25));
+      float d2 = length(w - vec2(0.4, -0.3));
+      float arc1 = smoothstep(0.95, 0.2, abs(d1 - 0.55 - 0.12 * sin(t)));
+      float arc2 = smoothstep(0.9, 0.15, abs(d2 - 0.65 - 0.12 * cos(t * 0.8)));
+      float glow = softOrb(p, vec2(0.0, 0.0), 1.1);
+      col = mix(deepBase, u_c2, clamp(arc1 * 0.75 + glow * 0.35, 0.0, 1.0));
+      col = mix(col, u_c3, clamp(arc2 * 0.78 + arc1 * arc2 * 0.3, 0.0, 1.0));
+      col += mix(u_c3, vec3(1.0), 0.6) * pow(arc1 * arc2, 1.5) * 0.35;
     } else if (u_mode == 3) {
-      // 360° spherical portal vortex with depth rings
+      // iOS 18 Halo Bloom — luminous radial breathing ring
       float r = length(p);
       float a = atan(p.y, p.x);
-      float n = fbm(vec2(r * 3.0 - t * 0.6, a * 1.5 + t * 0.3));
-      float spiral = 0.5 + 0.5 * sin(a * 3.0 + r * 5.0 - t * 1.5 + n * 2.2);
-      float ring = exp(-abs(r - 0.54 - 0.09 * sin(a * 3.0 + t * 1.2)) * 6.5);
-      float innerGlow = exp(-r * 2.1);
-      col = mix(u_c1, u_c2, smoothstep(0.15, 0.85, spiral * 0.7 + n * 0.4));
-      col = mix(col, u_c3, clamp(ring * 0.9 + innerGlow * 0.55, 0.0, 1.0));
-      col += vec3(1.0) * ring * 0.16;
+      float breath = 0.58 + 0.08 * sin(t * 1.4 + a * 2.0);
+      float ring = exp(-pow((r - breath) * 3.4, 2.0));
+      float mist = fbm(vec2(cos(a) * 1.2 + t * 0.25, sin(a) * 1.2 + r));
+      float inner = softOrb(p, vec2(0.0, 0.0), 0.75);
+      col = mix(deepBase, u_c2, clamp(inner * 0.75 + mist * 0.35, 0.0, 1.0));
+      col = mix(col, u_c3, clamp(ring * 0.92, 0.0, 1.0));
+      col += vec3(1.0) * ring * 0.18;
     } else if (u_mode == 4) {
-      // Radiant solar aura with volumetric rays
-      float r = length(p);
-      float a = atan(p.y, p.x);
-      float turb = fbm(vec2(cos(a) * 2.0 + t * 0.3, sin(a) * 2.0 + r * 1.6));
-      float rays = 0.5 + 0.5 * sin(a * 6.0 + turb * 3.5 - t * 0.9);
-      float core = exp(-r * 1.55);
-      col = mix(u_c1, u_c2, clamp(core * 1.15 + turb * 0.25, 0.0, 1.0));
-      col += u_c3 * (rays * core * 0.95 + exp(-r * 2.8) * 0.45);
+      // iOS Sunset Glow — warm horizon gradient & soft lens bloom
+      float horizon = smoothstep(-0.9, 0.85, p.y + 0.18 * sin(p.x * 1.6 + t));
+      float sun = softOrb(p, vec2(sin(t * 0.6) * 0.35, 0.15 + cos(t * 0.5) * 0.12), 0.85);
+      float haze = fbm(p * 1.1 + vec2(t * 0.2, 0.0));
+      col = mix(u_c1, u_c2, horizon * 0.85 + haze * 0.2);
+      col = mix(col, u_c3, clamp(sun * 0.95, 0.0, 1.0));
+      col += vec3(1.0, 0.96, 0.9) * pow(sun, 2.2) * 0.22;
     } else if (u_mode == 5) {
-      // Silk-smooth concentric glass ripples
-      float r = length(p);
-      float n = fbm(p * 2.0 + t * 0.2);
-      float wave = sin(r * 10.5 - t * 2.0 + n * 2.4);
-      float band = smoothstep(-0.15, 0.92, wave);
-      col = mix(u_c1, u_c2, clamp(1.0 - r * 0.48 + n * 0.18, 0.0, 1.0));
-      col = mix(col, u_c3, band * 0.72 * exp(-r * 0.35));
+      // iOS Liquid Pearls — smooth fluid caustics & pearlescent sheen
+      vec2 q = p + 0.35 * vec2(sin(p.y * 1.8 + t), cos(p.x * 1.8 - t));
+      float f = fbm(q * 1.25 + t * 0.25);
+      float pearl = smoothstep(0.35, 0.78, f);
+      float highlight = pow(smoothstep(0.55, 0.92, f), 2.4);
+      col = mix(deepBase, u_c2, pearl * 0.85);
+      col = mix(col, u_c3, highlight * 0.9);
+      col += vec3(1.0) * pow(highlight, 2.0) * 0.2;
     } else {
-      // Velvet aurora light folds
-      float n = fbm(p * 1.6 + vec2(t * 0.2, -t * 0.15));
-      float fold = sin(p.x * 2.8 + sin(p.y * 2.1 + t * 0.8) * 1.3 + n * 2.5 - t * 0.65);
-      float highlight = pow(0.5 + 0.5 * fold, 2.2);
-      float mist = 0.5 + 0.5 * cos(p.y * 2.4 - p.x * 1.3 + t * 0.5 + n);
-      col = mix(u_c1, u_c2, smoothstep(0.1, 0.9, mist * 0.85));
-      col = mix(col, u_c3, highlight * 0.86);
+      // iOS Velvet Aurora — soft vertical curtains of light
+      float n = fbm(vec2(p.x * 1.3 + t * 0.25, p.y * 0.6 - t * 0.15));
+      float curtain = smoothstep(0.2, 0.85, 0.5 + 0.5 * sin(p.x * 2.1 + n * 3.0 + t * 0.6));
+      float glow = softOrb(p, vec2(0.0, -0.1), 1.15);
+      col = mix(deepBase, u_c2, clamp(curtain * 0.78 + glow * 0.3, 0.0, 1.0));
+      col = mix(col, u_c3, pow(curtain, 2.0) * 0.78);
+      col += mix(u_c3, vec3(1.0), 0.4) * pow(curtain, 3.5) * 0.2;
     }
 
-    // Subtle film grain + soft vignette for depth
-    float grain = (hash(v_uv * u_res + fract(u_time)) - 0.5) * 0.025;
-    float vig = 1.0 - smoothstep(0.55, 1.5, length(v_uv - 0.5) * 1.42);
-    col = col * (0.82 + 0.24 * vig) + grain;
+    // Ultra-fine dithering to prevent gradient banding (authentic iOS OLED smoothness)
+    float dither = (hash(v_uv * u_res + fract(u_time)) - 0.5) * 0.015;
+    float vig = 1.0 - smoothstep(0.65, 1.55, length(v_uv - 0.5) * 1.35);
+    col = col * (0.88 + 0.16 * vig) + dither;
     gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
   }
 `;

@@ -95,10 +95,10 @@ const FONT =
 const CSS =
   FONT +
   ".sps-track{position:relative;width:100%;container-type:inline-size}" +
-  ".sps-root{position:sticky;top:0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;" +
+  ".sps-root{position:sticky;top:24px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;border-radius:2rem;box-shadow:0 24px 60px -18px rgba(15,23,42,0.14),0 0 0 1px rgba(15,23,42,0.06);" +
   "color:var(--color-foreground);background:color-mix(in oklab,var(--color-background) 76%,var(--sps-accent));font-family:ui-sans-serif,system-ui,sans-serif;outline:none}" +
   ".sps-root:focus-visible{box-shadow:inset 0 0 0 2px var(--sps-accent)}" +
-  ".sps-media{position:relative;overflow:hidden;background:color-mix(in oklab,var(--color-foreground) 10%,var(--color-background))}" +
+  ".sps-media{position:relative;overflow:hidden;border-radius:1.5rem;margin:10px;background:color-mix(in oklab,var(--color-foreground) 10%,var(--color-background))}" +
   ".sps-shot{position:absolute;inset:0;overflow:hidden;visibility:hidden}" +
   ".sps-shot[data-on]{visibility:visible;z-index:1}" +
   ".sps-img{position:absolute;inset:0;transform-origin:50% 50%}" +

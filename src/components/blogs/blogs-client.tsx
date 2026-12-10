@@ -1,134 +1,18 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { Typewriter } from "@/components/ui/typewriter";
-import { ShaderThumbnail, type ShaderVariant } from "@/components/ui/shader-thumbnail";
-import { Search, Clock, ArrowUpRight, X } from "lucide-react";
-
-export interface BlogPost {
-  id: string;
-  title: string;
-  excerpt: string;
-  category: "Web & Next.js" | "SEO & Growth" | "360° Virtual Tours" | "AI & Engineering";
-  readTime: string;
-  date: string;
-  shaderVariant: ShaderVariant;
-  shaderColors: [string, string, string];
-  shaderSeed: number;
-  content: string[];
-}
-
-const BLOG_POSTS: BlogPost[] = [
-  {
-    id: "nextjs-16-subsecond-architecture",
-    title: "Next.js App Router & Sub-Second Web Architecture in 2026",
-    excerpt:
-      "How we engineer modern business platforms with React Server Components, edge caching, and zero-bloat UI for instant Core Web Vitals.",
-    category: "Web & Next.js",
-    readTime: "6 min read",
-    date: "Dec 2026",
-    shaderVariant: "aurora",
-    shaderColors: ["#091326", "#1d4ed8", "#38bdf8"],
-    shaderSeed: 1.4,
-    content: [
-      "Speed is no longer a technical bonus—it directly determines conversion rates and Google search rankings. At Garry Digital 360, every website begins with a clean Next.js App Router architecture.",
-      "By keeping heavy data fetching on the server and hydrating only interactive islands on the client, pages load with minimal JavaScript overhead even on mobile 4G networks.",
-      "Combined with strict semantic HTML, structured JSON-LD schema, and image optimization, your website becomes a fast, reliable sales engine built to scale.",
-    ],
-  },
-  {
-    id: "360-virtual-tours-google-maps",
-    title: "How 360° Virtual Tours Boost Google Maps Rankings & Walk-Ins",
-    excerpt:
-      "Why hotels, showrooms, clinics, and retail spaces using verified Street View 360° tours see higher trust and local discovery.",
-    category: "360° Virtual Tours",
-    readTime: "5 min read",
-    date: "Nov 2026",
-    shaderVariant: "caustics",
-    shaderColors: ["#042f2e", "#0f766e", "#67e8f9"],
-    shaderSeed: 2.7,
-    content: [
-      "Customers decide whether to visit a showroom, restaurant, or clinic within seconds of opening Google Maps. Static photos can feel staged—an interactive 360° walkthrough builds immediate authenticity.",
-      "As a Google Street View Trusted workflow, our 8K HDR panoramic shoots embed directly onto your Google Business Profile and website, increasing dwell time and engagement signals.",
-      "More time spent exploring your space signals relevance to local search algorithms, helping your business stand out ahead of nearby competitors.",
-    ],
-  },
-  {
-    id: "technical-seo-roadmap",
-    title: "Technical SEO Checklist: From Zero Visibility to Page One",
-    excerpt:
-      "Clean URL structures, Core Web Vitals, local schema markup, and search-intent content systems that drive compounding organic traffic.",
-    category: "SEO & Growth",
-    readTime: "7 min read",
-    date: "Nov 2026",
-    shaderVariant: "topography",
-    shaderColors: ["#1e1b2e", "#db2777", "#fbbf24"],
-    shaderSeed: 3.9,
-    content: [
-      "Great design means nothing if customers cannot find you. Rather than bolting SEO on at the end, we weave technical SEO into every component from day one.",
-      "We structure heading hierarchies cleanly, eliminate duplicate meta tags, configure canonical URLs, and integrate LocalBusiness and FAQ schema so search engines understand your exact services.",
-      "Paired with consistent local authority signals, businesses achieve steady organic lead flow without depending solely on paid ad spend.",
-    ],
-  },
-  {
-    id: "ai-integrations-for-smes",
-    title: "Practical AI & WhatsApp Automation for Growing Businesses",
-    excerpt:
-      "Embedding smart lead qualification, instant WhatsApp routing, and automated CRM workflows into everyday operations.",
-    category: "AI & Engineering",
-    readTime: "5 min read",
-    date: "Oct 2026",
-    shaderVariant: "nebula",
-    shaderColors: ["#0b0f19", "#6d28d9", "#e879f9"],
-    shaderSeed: 5.2,
-    content: [
-      "AI does not need to be complicated to create real ROI. For most growing brands, the biggest bottleneck is slow response times to incoming inquiries.",
-      "By connecting clean web forms and AI assistants directly to WhatsApp Business and internal CRM dashboards, teams reply in seconds instead of hours.",
-      "We focus on reliable, maintainable integrations—no fragile hacks or unnecessary complexity.",
-    ],
-  },
-  {
-    id: "custom-software-vs-templates",
-    title: "Custom Software vs. Off-the-Shelf Tools: When to Build Your Own",
-    excerpt:
-      "Understanding when a tailored portal, inventory CRM, or booking engine pays for itself over rigid monthly SaaS subscriptions.",
-    category: "Web & Next.js",
-    readTime: "6 min read",
-    date: "Oct 2026",
-    shaderVariant: "prism",
-    shaderColors: ["#0f172a", "#0284c7", "#a7f3d0"],
-    shaderSeed: 6.8,
-    content: [
-      "Many companies juggle five disconnected spreadsheets and expensive SaaS subscriptions just to manage daily bookings, invoices, and staff logs.",
-      "A focused custom web application unifies your exact workflow under one fast interface—giving managers real-time analytics and eliminating manual copy-pasting.",
-      "We start with a clear working demo first so you can test the flow with your team before full deployment.",
-    ],
-  },
-  {
-    id: "high-converting-video-ads",
-    title: "Short-Form Video Ads & Reels That Stop the Scroll",
-    excerpt:
-      "Crafting sharp hooks in the first two seconds, crisp sound design, and retargeting funnels across Instagram and Meta Ads.",
-    category: "SEO & Growth",
-    readTime: "4 min read",
-    date: "Sep 2026",
-    shaderVariant: "plasma",
-    shaderColors: ["#1f1024", "#e11d48", "#fb923c"],
-    shaderSeed: 8.1,
-    content: [
-      "Attention spans on Reels and Shorts are measured in milliseconds. Smooth pacing, bold visual storytelling, and clear value propositions separate profitable campaigns from wasted ad spend.",
-      "At Garry Digital 360, we pair studio-grade video editing with targeted Meta and Google Ads funnels so every creative asset drives measurable inquiries.",
-    ],
-  },
-];
+import { ShaderThumbnail } from "@/components/ui/shader-thumbnail";
+import { BLOG_POSTS } from "@/data/blogs";
+import { Search, Clock, ArrowUpRight } from "lucide-react";
 
 const CATEGORIES = ["All", "Web & Next.js", "SEO & Growth", "360° Virtual Tours", "AI & Engineering"] as const;
 
 export function BlogsClient() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [query, setQuery] = useState("");
-  const [activePost, setActivePost] = useState<BlogPost | null>(null);
   const reduced = useReducedMotion();
 
   const filteredPosts = useMemo(() => {
@@ -215,7 +99,6 @@ export function BlogsClient() {
             {filteredPosts.map((post, idx) => (
               <motion.article
                 key={post.id}
-                onClick={() => setActivePost(post)}
                 initial={
                   reduced
                     ? { opacity: 1 }
@@ -228,115 +111,59 @@ export function BlogsClient() {
                   delay: Math.min(idx * 0.06, 0.24),
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group cursor-pointer flex flex-col justify-between rounded-[1.75rem] bg-white/55 hover:bg-white/80 backdrop-blur-2xl border border-white/90 p-3.5 shadow-[0_14px_40px_-14px_rgba(15,23,42,0.08),inset_0_1px_0_0_rgba(255,255,255,0.95)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_54px_-16px_rgba(15,23,42,0.14)]"
+                className="group rounded-[1.75rem] bg-white/55 hover:bg-white/80 backdrop-blur-2xl border border-white/90 shadow-[0_14px_40px_-14px_rgba(15,23,42,0.08),inset_0_1px_0_0_rgba(255,255,255,0.95)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_54px_-16px_rgba(15,23,42,0.14)]"
                 style={{ WebkitBackdropFilter: "blur(24px)" }}
               >
-                <div>
-                  {/* Live Procedural GLSL Shader Thumbnail */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.2rem] bg-slate-950 shadow-inner">
-                    <ShaderThumbnail
-                      variant={post.shaderVariant}
-                      colors={post.shaderColors}
-                      seed={post.shaderSeed}
-                      className="transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent" />
-                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center rounded-full bg-white/15 backdrop-blur-md border border-white/25 px-3 py-1 text-[11px] font-medium tracking-wide text-white">
-                        {post.category}
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-slate-950/35 backdrop-blur-md border border-white/15 px-2.5 py-1 text-[11px] text-white/90">
-                        <Clock className="h-3 w-3" />
-                        {post.readTime}
-                      </span>
+                <Link
+                  href={`/blogs/${post.id}`}
+                  className="flex h-full flex-col justify-between p-3.5"
+                >
+                  <div>
+                    {/* Live Procedural GLSL Shader Thumbnail */}
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.2rem] bg-slate-950 shadow-inner">
+                      <ShaderThumbnail
+                        variant={post.shaderVariant}
+                        colors={post.shaderColors}
+                        seed={post.shaderSeed}
+                        className="transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent" />
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center rounded-full bg-white/15 backdrop-blur-md border border-white/25 px-3 py-1 text-[11px] font-medium tracking-wide text-white">
+                          {post.category}
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-slate-950/35 backdrop-blur-md border border-white/15 px-2.5 py-1 text-[11px] text-white/90">
+                          <Clock className="h-3 w-3" />
+                          {post.readTime}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Card Copy */}
+                    <div className="px-2.5 pt-5 pb-2">
+                      <h2 className="text-[1.18rem] font-semibold tracking-[-0.015em] text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
+                        {post.title}
+                      </h2>
+
+                      <p className="mt-2.5 text-[13.5px] text-slate-600 leading-relaxed line-clamp-3">
+                        {post.excerpt}
+                      </p>
                     </div>
                   </div>
 
-                  {/* Card Copy */}
-                  <div className="px-2.5 pt-5 pb-2">
-                    <h2 className="text-[1.18rem] font-semibold tracking-[-0.015em] text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
-                      {post.title}
-                    </h2>
-
-                    <p className="mt-2.5 text-[13.5px] text-slate-600 leading-relaxed line-clamp-3">
-                      {post.excerpt}
-                    </p>
+                  <div className="mx-2.5 mt-4 pt-3.5 pb-1.5 border-t border-slate-900/[0.06] flex items-center justify-between text-xs">
+                    <span className="text-slate-500 font-medium">{post.date}</span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-slate-900 group-hover:text-blue-700 transition-colors">
+                      Read Article
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
                   </div>
-                </div>
-
-                <div className="mx-2.5 mt-4 pt-3.5 pb-1.5 border-t border-slate-900/[0.06] flex items-center justify-between text-xs">
-                  <span className="text-slate-500 font-medium">{post.date}</span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-slate-900 group-hover:text-blue-700 transition-colors">
-                    Read Article
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </div>
+                </Link>
               </motion.article>
             ))}
           </div>
         )}
       </section>
-
-      {/* GLASSMORPHISM ARTICLE READER MODAL */}
-      <AnimatePresence>
-        {activePost && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 backdrop-blur-md p-4"
-            onClick={() => setActivePost(null)}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.98 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-2xl rounded-[2rem] bg-white/90 backdrop-blur-2xl border border-white overflow-hidden shadow-2xl text-slate-900 max-h-[86vh] overflow-y-auto"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Modal Shader Header */}
-              <div className="relative h-44 sm:h-52 w-full bg-slate-950">
-                <ShaderThumbnail
-                  variant={activePost.shaderVariant}
-                  colors={activePost.shaderColors}
-                  seed={activePost.shaderSeed}
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
-                <button
-                  type="button"
-                  onClick={() => setActivePost(null)}
-                  aria-label="Close article"
-                  className="absolute top-4 right-4 h-9 w-9 rounded-full bg-white/20 hover:bg-white/35 backdrop-blur-md border border-white/30 flex items-center justify-center text-white transition-colors cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-                <div className="absolute bottom-4 left-6 flex items-center gap-2.5">
-                  <span className="rounded-full bg-white/20 backdrop-blur-md border border-white/25 px-3 py-1 text-xs font-medium text-white">
-                    {activePost.category}
-                  </span>
-                  <span className="text-xs text-white/85">
-                    {activePost.date} · {activePost.readTime}
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-6 sm:p-9">
-                <h2 className="font-sans text-3xl sm:text-4xl font-normal tracking-[-0.025em] text-slate-900 leading-tight">
-                  {activePost.title}
-                </h2>
-
-                <div className="mt-6 space-y-4 text-slate-700 text-[15.5px] leading-relaxed">
-                  {activePost.content.map((para, idx) => (
-                    <p key={idx}>{para}</p>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

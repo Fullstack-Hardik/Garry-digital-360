@@ -209,12 +209,15 @@ export default function Home() {
               End-to-end digital engineering and growth solutions crafted with precision, aesthetic excellence, and unmatched performance.
             </p>
           </div>
-          <SplitPhotoSlider
-            accent="#8b5cf6"
-            ctaLabel="Explore Service"
-            scrollPerSlide={0.8}
-            loop={false}
-          />
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pb-6">
+            <SplitPhotoSlider
+              accent="#8b5cf6"
+              ctaLabel="Explore Service"
+              height="min(620px, 78svh)"
+              scrollPerSlide={0.75}
+              loop={false}
+            />
+          </div>
         </section>
 
         {/* 4. SECTION 3: SKILLS & WORKFLOW GRID (GRID FEATURE CARDS) */}

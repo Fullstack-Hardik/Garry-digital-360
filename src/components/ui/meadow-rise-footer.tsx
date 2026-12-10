@@ -950,7 +950,7 @@ const MRF_CSS = `
   gap: 44px;
 }
 @media (min-width: 860px) {
-  .mrf-grid { grid-template-columns: minmax(280px, 1fr) minmax(0, 2.2fr); gap: 72px; }
+  .mrf-grid { grid-template-columns: minmax(260px, 1fr) minmax(0, 2.2fr); gap: 48px 64px; align-items: start; }
 }
 .mrf-brand { max-width: 360px; }
 .mrf-logo {
@@ -1087,13 +1087,17 @@ const MRF_CSS = `
 .mrf-cols {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 44px 36px;
+  gap: 36px 28px;
+  align-items: start;
 }
 @media (min-width: 640px) {
-  .mrf-cols { grid-template-columns: repeat(var(--mrf-n), minmax(0, 1fr)); gap: 44px 48px; }
+  .mrf-cols { grid-template-columns: repeat(var(--mrf-n), minmax(130px, 1fr)); gap: 36px 32px; }
+}
+.mrf-col {
+  min-width: 0;
 }
 .mrf-col h3 {
-  margin: 0 0 22px;
+  margin: 0 0 18px;
   font-size: 13.5px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -1104,7 +1108,7 @@ const MRF_CSS = `
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 15px;
+  gap: 12px;
 }
 .mrf-link {
   position: relative;
@@ -1134,7 +1138,7 @@ const MRF_CSS = `
 .mrf-link:hover, .mrf-link:focus-visible { color: var(--mrf-text); transform: translateX(8px); }
 .mrf-link:hover::before, .mrf-link:focus-visible::before { opacity: 1; transform: none; }
 .mrf-link:focus-visible { outline: 2px solid var(--mrf-text); outline-offset: 3px; }
-.mrf-social { display: flex; flex-wrap: wrap; gap: 12px; margin: -4px 0 0 -4px; }
+.mrf-social { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .mrf-icon {
   display: grid;
   place-items: center;
@@ -1172,7 +1176,7 @@ const MRF_CSS = `
 }
 .mrf-in .mrf-rule { transform: none; }
 .mrf-bottom p { margin: 0; }
-.mrf-legal { list-style: none; margin: 0; padding: 0; display: flex; gap: 28px; }
+.mrf-legal { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px 24px; }
 .mrf-legal .mrf-link { font-size: 12.5px; }
 .mrf-spacer { flex: 1 0 clamp(48px, 9vw, 120px); }
 
@@ -1730,7 +1734,13 @@ export default function MeadowRiseFooter({
           <div className="mrf-grid">
             <div className="mrf-brand">
               <a className="mrf-logo mrf-r" href={brandHref} style={{ "--d": 120 } as React.CSSProperties}>
-                {logo ?? <PetalMark />}
+                {logo ?? (
+                  <img
+                    src="/logo.png"
+                    alt={`${name} Logo`}
+                    className="h-10 w-10 object-contain rounded-lg bg-white/90 p-1 shadow-sm"
+                  />
+                )}
                 <span>{name}</span>
               </a>
               {tagline ? (

@@ -100,28 +100,13 @@ export function Navbar() {
             : "max-w-7xl h-16 px-4 sm:px-6 rounded-2xl bg-white/45 backdrop-blur-xl border border-white/60 shadow-[0_4px_20px_-8px_rgba(15,23,42,0.05)]"
         }`}
       >
-        {/* Website Logo & Wordmark */}
-        <Link href="/" className="group flex items-center gap-2.5 shrink-0">
+        {/* Website Logo */}
+        <Link href="/" className="group flex items-center shrink-0" aria-label="Garry Digital 360 Home">
           <img
             src="/logo.png"
             alt="Garry Digital 360 Logo"
-            className="h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-105"
+            className="h-12 w-12 sm:h-14 sm:w-14 object-contain transition-transform duration-300 group-hover:scale-105"
           />
-          <span
-            className="font-asimovian text-lg sm:text-[1.15rem] font-bold tracking-tight leading-none"
-            style={{
-              backgroundColor: "#020024",
-              backgroundImage:
-                "linear-gradient(90deg, rgba(2, 0, 36, 1) 0%, rgba(9, 9, 121, 1) 46%, rgba(3, 105, 161, 1) 96%)",
-              WebkitBackgroundClip: "text",
-              backgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              color: "transparent",
-              display: "inline-block",
-            }}
-          >
-            Garry Digital 360
-          </span>
         </Link>
 
         {/* Desktop Navigation */}
