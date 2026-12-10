@@ -4,14 +4,17 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { PlasmaBorder } from "@/components/ui/plasma-border";
+import StarBorder from "@/components/ui/StarBorder";
 import {
   ArrowUpRight,
   ChevronDown,
   Code2,
   Compass,
   Film,
+  Home,
+  Info,
   Layers,
+  Mail,
   Menu,
   Search,
   Share2,
@@ -94,17 +97,32 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full px-3 sm:px-6 pt-3 pb-1">
-      <PlasmaBorder
-        borderRadius={scrolled ? 999 : 18}
-        className={`mx-auto transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          scrolled ? "max-w-6xl" : "max-w-7xl"
+      <StarBorder
+        as="div"
+        color="#2563eb"
+        trailColor="#38bdf8"
+        duration={4.2}
+        direction="clockwise"
+        stars={2}
+        trailLength={0.32}
+        thickness={1.5}
+        radius={scrolled ? 999 : 18}
+        glow={0.65}
+        hover="brighten"
+        sparkle={true}
+        clickPulse={true}
+        theme="light"
+        backgroundColor={scrolled ? "rgba(255, 255, 255, 0.8)" : "rgba(255, 255, 255, 0.65)"}
+        borderColor="rgba(15, 23, 42, 0.08)"
+        className={`!block !p-0 mx-auto w-full backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          scrolled
+            ? "max-w-6xl shadow-[0_10px_35px_-12px_rgba(15,23,42,0.12)]"
+            : "max-w-7xl shadow-[0_4px_20px_-8px_rgba(15,23,42,0.06)]"
         }`}
       >
         <div
           className={`flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            scrolled
-              ? "h-14 px-4 sm:px-5 rounded-full bg-white/80 backdrop-blur-2xl shadow-[0_10px_35px_-12px_rgba(15,23,42,0.12)]"
-              : "h-16 px-4 sm:px-6 rounded-[16.5px] bg-white/65 backdrop-blur-xl shadow-[0_4px_20px_-8px_rgba(15,23,42,0.06)]"
+            scrolled ? "h-14 px-4 sm:px-5" : "h-16 px-4 sm:px-6"
           }`}
         >
           {/* Logo */}
@@ -228,6 +246,43 @@ export function Navbar() {
             </Link>
           </div>
 
+          {/* Mobile Center Quick Icons: Home, About, Contact */}
+          <div className="flex items-center gap-1.5 lg:hidden" aria-label="Quick Links">
+            <Link
+              href="/"
+              aria-label="Home"
+              className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
+                pathname === "/"
+                  ? "bg-slate-900/10 text-slate-950"
+                  : "text-slate-600 hover:bg-slate-900/[0.06] hover:text-slate-950"
+              }`}
+            >
+              <Home className="h-[18px] w-[18px]" strokeWidth={1.9} />
+            </Link>
+            <Link
+              href="/about"
+              aria-label="About"
+              className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
+                pathname === "/about"
+                  ? "bg-slate-900/10 text-slate-950"
+                  : "text-slate-600 hover:bg-slate-900/[0.06] hover:text-slate-950"
+              }`}
+            >
+              <Info className="h-[18px] w-[18px]" strokeWidth={1.9} />
+            </Link>
+            <Link
+              href="/contact"
+              aria-label="Contact"
+              className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
+                pathname === "/contact"
+                  ? "bg-slate-900/10 text-slate-950"
+                  : "text-slate-600 hover:bg-slate-900/[0.06] hover:text-slate-950"
+              }`}
+            >
+              <Mail className="h-[18px] w-[18px]" strokeWidth={1.9} />
+            </Link>
+          </div>
+
           {/* Mobile Menu Button */}
           <button
             type="button"
@@ -239,7 +294,7 @@ export function Navbar() {
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-      </PlasmaBorder>
+      </StarBorder>
 
       {/* Mobile Side-Opening ChatGPT-Style Blurry Glass Sidebar */}
       <AnimatePresence>
