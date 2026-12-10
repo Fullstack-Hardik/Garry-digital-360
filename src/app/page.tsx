@@ -197,8 +197,8 @@ export default function Home() {
         {/* TECH STACK MARQUEE (ABOVE OUR SERVICES) */}
         <TechMarquee />
 
-        {/* 3. SECTION 2: SERVICES SHOWCASE (SPLIT PHOTO SLIDER WITH CHROMATIC SHADERS) */}
-        <section id="services" className="relative pt-12 md:pt-16 pb-0 mb-0 bg-gradient-to-b from-white to-purple-50/20">
+        {/* 3. SECTION 2: SERVICES SHOWCASE (CENTERED SPLIT PHOTO SLIDER WITH SHADERGRADIENT) */}
+        <section id="services" className="relative pt-10 md:pt-14 pb-2 mb-0 bg-gradient-to-b from-white to-purple-50/20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center pb-6 md:pb-8">
             <span className="inline-block rounded-full bg-purple-50 px-3.5 py-1 text-xs font-semibold tracking-wide text-purple-700 ring-1 ring-purple-700/10 mb-2">
               Capabilities & Offerings
@@ -210,12 +210,12 @@ export default function Home() {
               End-to-end digital engineering and growth solutions crafted with precision, aesthetic excellence, and unmatched performance.
             </p>
           </div>
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pb-6">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <SplitPhotoSlider
               accent="#8b5cf6"
               ctaLabel="Explore Service"
-              height="min(620px, 78svh)"
-              scrollPerSlide={0.75}
+              height="min(590px, 74svh)"
+              scrollPerSlide={0.48}
               loop={false}
             />
           </div>

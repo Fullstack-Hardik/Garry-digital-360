@@ -874,12 +874,10 @@ const FlexCarousel = ({
         !pointer.down &&
         !hasFocus &&
         mode === 'spring' &&
-        Math.abs(goal - pos) < 1 &&
-        now - interactedAt > 3000 &&
-        now - autoplayAt > s.interval * 1000
+        now - interactedAt > 1200
       ) {
-        autoplayAt = now;
-        step(m, 1);
+        pos += 52 * dt;
+        goal = pos;
       }
       if (s.autoplay && !reducedMotion) animating = true;
 

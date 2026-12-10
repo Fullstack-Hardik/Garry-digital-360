@@ -95,7 +95,7 @@ const FONT =
 const CSS =
   FONT +
   ".sps-track{position:relative;width:100%;container-type:inline-size}" +
-  ".sps-root{position:sticky;top:24px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;border-radius:2rem;box-shadow:0 24px 60px -18px rgba(15,23,42,0.14),0 0 0 1px rgba(15,23,42,0.06);" +
+  ".sps-root{position:sticky;top:clamp(82px,13svh,128px);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;border-radius:2rem;box-shadow:0 24px 60px -18px rgba(15,23,42,0.14),0 0 0 1px rgba(15,23,42,0.06);" +
   "color:var(--color-foreground);background:color-mix(in oklab,var(--color-background) 76%,var(--sps-accent));font-family:ui-sans-serif,system-ui,sans-serif;outline:none}" +
   ".sps-root:focus-visible{box-shadow:inset 0 0 0 2px var(--sps-accent)}" +
   ".sps-media{position:relative;overflow:hidden;border-radius:1.5rem;margin:10px;background:color-mix(in oklab,var(--color-foreground) 10%,var(--color-background))}" +
@@ -140,7 +140,7 @@ const CSS =
   ".sps-arrow svg{display:block;width:clamp(9px,.85cqw,14px);height:clamp(24px,2.9cqw,44px)}" +
   ".sps-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}" +
   "@container (max-width:640px){" +
-  ".sps-root{grid-template-columns:1fr;grid-template-rows:52% 1fr;top:16px;border-radius:1.5rem}" +
+  ".sps-root{grid-template-columns:1fr;grid-template-rows:48% 52%;top:78px;border-radius:1.5rem}" +
   ".sps-media{margin:8px;border-radius:1.15rem}" +
   ".sps-dots{top:56%;flex-direction:row;gap:12px}" +
   ".sps-dot{width:30px;height:30px}" +
@@ -339,32 +339,18 @@ export default function SplitPhotoSlider({
     [n],
   )
 
-  // Pin root element inside trackRef on desktop; use native CSS sticky without snap on mobile for smooth touch scrolling
+  // Native CSS sticky centers the card cleanly; ScrollTrigger tracks progress from when the card reaches center
   React.useEffect(() => {
     const track = trackRef.current
     const root = rootRef.current
     if (!track || !root || n < 2) return
 
-    const isMobileOrTouch =
-      window.innerWidth < 768 || window.matchMedia("(pointer: coarse)").matches
-
     const trigger = ScrollTrigger.create({
       trigger: track,
-      start: "top top",
-      end: "bottom bottom",
-      pin: isMobileOrTouch ? false : root,
-      pinSpacing: false,
-      anticipatePin: isMobileOrTouch ? 0 : 1,
-      scrub: isMobileOrTouch ? 0.4 : 1,
-      snap:
-        reducedMotion || isMobileOrTouch
-          ? undefined
-          : {
-              snapTo: steps > 0 ? 1 / steps : 1,
-              duration: { min: 0.35, max: 0.75 },
-              delay: 0.08,
-              ease: "power2.out",
-            },
+      start: "top 16%",
+      end: "bottom 88%",
+      pin: false,
+      scrub: 0.4,
       onUpdate: (self) => {
         const p = Math.max(0, Math.min(1, self.progress))
         const step = Math.min(n - 1, Math.floor(p * steps + 0.49))
