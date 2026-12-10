@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { notFound } from "next/navigation";
 import Navbar from "@/components/navbar";
 import GradientASCII from "@/components/ui/GradientASCII";
 import { HeroCarousel, type HeroCarouselItem } from "@/components/ui/hero-carousel";
@@ -188,6 +189,10 @@ const ALL_PROJECTS: HeroCarouselItem[] = [
 ];
 
 export default function WorksPage() {
+  notFound();
+}
+
+function WorksPageDisabled() {
   return (
     <div className="relative min-h-screen bg-slate-950 text-white overflow-x-hidden">
       {/* FULL-SCREEN INTERACTIVE GRADIENT ASCII BACKGROUND */}
