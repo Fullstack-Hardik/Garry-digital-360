@@ -100,13 +100,17 @@ export function Navbar() {
             : "max-w-7xl h-16 px-4 sm:px-6 rounded-2xl bg-white/45 backdrop-blur-xl border border-white/60 shadow-[0_4px_20px_-8px_rgba(15,23,42,0.05)]"
         }`}
       >
-        {/* Website Logo */}
-        <Link href="/" className="group flex items-center shrink-0" aria-label="Garry Digital 360 Home">
-          <img
-            src="/logo.png"
-            alt="Garry Digital 360 Logo"
-            className="h-12 w-12 sm:h-14 sm:w-14 object-contain transition-transform duration-300 group-hover:scale-105"
-          />
+        {/* Crisp Vector Brand Mark (zero raster corruption on mobile) */}
+        <Link href="/" className="group flex items-center gap-2.5 shrink-0" aria-label="Garry Digital 360 Home">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#020024] via-[#090979] to-[#00d4ff] text-white shadow-sm transition-transform duration-300 group-hover:scale-105">
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+              <path
+                d="M12 3a9 9 0 1 0 9 9h-4.5a4.5 4.5 0 1 1-4.5-4.5c1.54 0 2.9.77 3.72 1.95L18.9 6.3A8.96 8.96 0 0 0 12 3Z"
+                fill="currentColor"
+              />
+              <circle cx="17.5" cy="6.5" r="2" fill="#38bdf8" />
+            </svg>
+          </span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -229,67 +233,94 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Side-Opening Blurry Glass Sidebar */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-auto mx-auto mt-2 max-w-6xl rounded-2xl border border-slate-900/[0.08] bg-white/90 p-4 shadow-xl backdrop-blur-2xl lg:hidden"
-          >
-            <nav className="flex flex-col space-y-1">
-              {NAV_LINKS.map((link) => {
-                const active = pathname === link.href;
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
-                      active
-                        ? "bg-slate-900/[0.06] text-slate-950"
-                        : "text-slate-700 hover:bg-slate-900/[0.04]"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
-
-              <div className="pt-2 mt-2 border-t border-slate-900/[0.06]">
-                <div className="px-3 py-1.5 text-[11px] font-medium uppercase tracking-widest text-slate-400">
-                  Services
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 mt-1">
-                  {SERVICES_ITEMS.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <Link
-                        key={item.name}
-                        href={item.href}
-                        onClick={() => setMobileOpen(false)}
-                        className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-slate-700 hover:bg-slate-900/[0.04]"
-                      >
-                        <Icon className="h-3.5 w-3.5 text-slate-400" strokeWidth={1.6} />
-                        <span>{item.name}</span>
-                      </Link>
-                    );
-                  })}
-                </div>
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setMobileOpen(false)}
+              className="pointer-events-auto fixed inset-0 z-50 bg-slate-950/25 backdrop-blur-md lg:hidden"
+              aria-hidden="true"
+            />
+            <motion.aside
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-auto fixed top-0 right-0 bottom-0 z-50 w-[82vw] max-w-[330px] overflow-y-auto border-l border-white/60 bg-white/75 p-5 shadow-2xl backdrop-blur-2xl lg:hidden"
+              style={{ WebkitBackdropFilter: "blur(24px)" }}
+              aria-label="Mobile Navigation"
+            >
+              <div className="flex items-center justify-between pb-4 mb-3 border-b border-slate-900/[0.08]">
+                <span className="font-asimovian text-base font-bold text-slate-900 tracking-tight">
+                  Menu
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="Close Menu"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/[0.05] text-slate-800 hover:bg-slate-900/10 transition-colors cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
 
-              <Link
-                href="/contact"
-                onClick={() => setMobileOpen(false)}
-                className="mt-3 flex items-center justify-center gap-1.5 rounded-full bg-slate-950 py-2.5 text-sm font-medium text-white"
-              >
-                <span>Start a Project</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </nav>
-          </motion.div>
+              <nav className="flex flex-col space-y-1">
+                {NAV_LINKS.map((link) => {
+                  const active = pathname === link.href;
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                        active
+                          ? "bg-slate-900/[0.08] text-slate-950"
+                          : "text-slate-700 hover:bg-slate-900/[0.04]"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
+
+                <div className="pt-3 mt-3 border-t border-slate-900/[0.08]">
+                  <div className="px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-widest text-slate-400">
+                    Services
+                  </div>
+                  <div className="grid grid-cols-1 gap-1 mt-1">
+                    {SERVICES_ITEMS.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.name}
+                          href={item.href}
+                          onClick={() => setMobileOpen(false)}
+                          className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-[13px] font-medium text-slate-700 hover:bg-slate-900/[0.04]"
+                        >
+                          <Icon className="h-3.5 w-3.5 text-slate-400" strokeWidth={1.6} />
+                          <span>{item.name}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <Link
+                  href="/contact"
+                  onClick={() => setMobileOpen(false)}
+                  className="mt-4 flex items-center justify-center gap-1.5 rounded-full bg-slate-950 py-2.5 text-sm font-medium text-white shadow-md"
+                >
+                  <span>Start a Project</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </nav>
+            </motion.aside>
+          </>
         )}
       </AnimatePresence>
     </header>

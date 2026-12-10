@@ -140,7 +140,8 @@ const CSS =
   ".sps-arrow svg{display:block;width:clamp(9px,.85cqw,14px);height:clamp(24px,2.9cqw,44px)}" +
   ".sps-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}" +
   "@container (max-width:640px){" +
-  ".sps-root{grid-template-columns:1fr;grid-template-rows:56% 1fr}" +
+  ".sps-root{grid-template-columns:1fr;grid-template-rows:52% 1fr;top:16px;border-radius:1.5rem}" +
+  ".sps-media{margin:8px;border-radius:1.15rem}" +
   ".sps-dots{top:56%;flex-direction:row;gap:12px}" +
   ".sps-dot{width:30px;height:30px}" +
   ".sps-panel{align-items:flex-start;padding:44px 24px 24px}" +
@@ -338,30 +339,33 @@ export default function SplitPhotoSlider({
     [n],
   )
 
-  // Pin root element inside trackRef and step slides cleanly across scroll progress
+  // Pin root element inside trackRef on desktop; use native CSS sticky without snap on mobile for smooth touch scrolling
   React.useEffect(() => {
     const track = trackRef.current
     const root = rootRef.current
     if (!track || !root || n < 2) return
 
+    const isMobileOrTouch =
+      window.innerWidth < 768 || window.matchMedia("(pointer: coarse)").matches
+
     const trigger = ScrollTrigger.create({
       trigger: track,
       start: "top top",
       end: "bottom bottom",
-      pin: root,
+      pin: isMobileOrTouch ? false : root,
       pinSpacing: false,
-      anticipatePin: 1,
-      scrub: 1,
-      snap: reducedMotion
-        ? undefined
-        : {
-            snapTo: steps > 0 ? 1 / steps : 1,
-            duration: { min: 0.35, max: 0.75 },
-            delay: 0.08,
-            ease: "power2.out",
-          },
+      anticipatePin: isMobileOrTouch ? 0 : 1,
+      scrub: isMobileOrTouch ? 0.4 : 1,
+      snap:
+        reducedMotion || isMobileOrTouch
+          ? undefined
+          : {
+              snapTo: steps > 0 ? 1 / steps : 1,
+              duration: { min: 0.35, max: 0.75 },
+              delay: 0.08,
+              ease: "power2.out",
+            },
       onUpdate: (self) => {
-        // Clamp and calculate step cleanly
         const p = Math.max(0, Math.min(1, self.progress))
         const step = Math.min(n - 1, Math.floor(p * steps + 0.49))
         if (step !== current.current) {

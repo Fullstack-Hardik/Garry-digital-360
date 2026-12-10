@@ -84,22 +84,22 @@ const HERO_IMAGES = [
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-white text-slate-900 overflow-x-hidden">
+    <div className="relative min-h-screen bg-white text-slate-900 overflow-x-clip">
       {/* FIXED TOP AURORA BACKGROUND */}
       <div
         aria-hidden="true"
-        className="fixed top-0 left-0 right-0 w-full h-[620px] pointer-events-none z-0 overflow-hidden"
+        className="fixed top-0 left-0 right-0 w-full h-[520px] sm:h-[620px] pointer-events-none z-0 overflow-hidden"
       >
         <Aurora
           colorStops={["#5227FF", "#7cff67", "#6366f1"]}
           amplitude={2.2}
           blend={0.9}
-          height={0.65}
+          height={0.68}
           speed={0.45}
           glow={1.2}
           scale={0.95}
-          brightness={1.05}
-          opacity={0.7}
+          brightness={1.1}
+          opacity={0.85}
           lightMode={true}
           direction="top"
           mouseInteraction={true}

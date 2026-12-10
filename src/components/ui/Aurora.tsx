@@ -106,7 +106,7 @@ void main() {
   float y = 1.0 - frag.y / uResolution.y;
   y = mix(y, 1.0 - y, uFlip);
   float u = frag.x / uResolution.x;
-  float X = (frag.x - uResolution.x * 0.5) / uResolution.y;
+  float X = (frag.x - uResolution.x * 0.5) / min(uResolution.x, uResolution.y);
   float t = uTime;
   float reach = uPointer.z * exp(-pow((X - uPointer.x) / 0.38, 2.0));
 
@@ -147,8 +147,8 @@ void main() {
 
   if (uLightMode > 0.5) {
     vec3 tint = cover > 0.0001 ? glow / cover : vec3(0.0);
-    cover *= smootherstep(0.0, 0.25, cover);
-    float alpha = cover * 0.7;
+    cover *= smootherstep(0.0, 0.2, cover);
+    float alpha = clamp(cover * 0.85, 0.0, 1.0);
     outColor = vec4(tint * alpha + dither, clamp(alpha + dither, 0.0, 1.0));
     return;
   }
