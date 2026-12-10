@@ -9,8 +9,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { SpinViewer, type SpinModelKind, type SpinPinNote } from "@/components/ui/spin-viewer";
-import { ChevronLeft, ChevronRight, Compass, Rotate3d } from "lucide-react";
+import { ChevronLeft, ChevronRight, Compass, ExternalLink, MapPin } from "lucide-react";
 
 interface TourIframeSlide {
   id: string;
@@ -19,6 +18,8 @@ interface TourIframeSlide {
   category: string;
   embedUrl: string;
 }
+
+const GARRY_MAPS_360_URL = "https://www.google.com/maps/contrib/114697178034099929558";
 
 const TOUR_SLIDES: TourIframeSlide[] = [
   {
@@ -50,108 +51,49 @@ const TOUR_SLIDES: TourIframeSlide[] = [
 const HOW_360_TEXT =
   "We capture your real physical space with 8K HDR 360° cameras, stitch every angle seamlessly without blind spots, embed interactive hotspots, and publish directly to Google Maps and your website so customers walk inside before they ever visit.";
 
-interface ModelCard {
-  id: SpinModelKind;
-  name: string;
-  subtitle: string;
-  accent: string;
-  notes: SpinPinNote[];
-}
+const BENEFITS = [
+  {
+    num: "01",
+    title: "24/7 Open Showroom",
+    text: "Your showroom, clinic, hotel, or campus stays open round the clock—visitors explore every corner directly from their phone.",
+  },
+  {
+    num: "02",
+    title: "Higher Google Maps & SEO Rank",
+    text: "Verified 360° Street View imagery increases engagement and dwell time on Google Maps, helping your business rank above local competitors.",
+  },
+  {
+    num: "03",
+    title: "Instant Trust & More Walk-Ins",
+    text: "Real panoramic transparency removes guesswork. Customers who experience your space in 360° arrive confident and ready to buy.",
+  },
+  {
+    num: "04",
+    title: "Works Everywhere",
+    text: "Embeds seamlessly inside your website via clean iframe and links directly to your Google Business Profile with zero app downloads.",
+  },
+];
 
-const MODELS_3D: ModelCard[] = [
+const WORKFLOW_STEPS = [
   {
-    id: "camera360",
-    name: "8K 360° Camera Rig",
-    subtitle: "Dual-Fisheye Spatial Capture",
-    accent: "#38bdf8",
-    notes: [
-      {
-        id: "lens-f",
-        label: "Dual 8K HDR Optics",
-        detail: "Captures full 360° × 180° spherical panoramas in a single bracketed exposure.",
-        position: [0, 0.36, 0.38],
-      },
-      {
-        id: "mount",
-        label: "Precision Nodal Mount",
-        detail: "Eliminates parallax seams when stitching indoor rooms and showrooms.",
-        position: [0, -1.02, 0.2],
-      },
-    ],
+    step: "Step 01",
+    title: "Site Survey & Lighting Check",
+    detail: "We plan camera positions, entry flow, and ambient lighting so every room connects naturally.",
   },
   {
-    id: "pavilion",
-    name: "Showroom Pavilion",
-    subtitle: "Interactive Architectural Walkthrough",
-    accent: "#818cf8",
-    notes: [
-      {
-        id: "glass",
-        label: "Floor-to-Ceiling Clarity",
-        detail: "HDR balancing keeps both bright windows and interior details crisp.",
-        position: [0.85, -0.2, 0.7],
-      },
-      {
-        id: "roof",
-        label: "Google Street View Sync",
-        detail: "Linked directly to your Google Business Profile for higher Maps trust.",
-        position: [0, 0.45, 0.5],
-      },
-    ],
+    step: "Step 02",
+    title: "8K HDR 360° Camera Capture",
+    detail: "Using calibrated spherical optics, we shoot multi-bracketed HDR panoramas with zero blind spots.",
   },
   {
-    id: "lens",
-    name: "Cinema Prime Lens",
-    subtitle: "Photogrammetry & Product Spin",
-    accent: "#2dd4bf",
-    notes: [
-      {
-        id: "glass-el",
-        label: "Aspherical Optical Element",
-        detail: "Zero edge distortion for razor-sharp architectural virtual tours.",
-        position: [0, 0.15, 0.78],
-      },
-      {
-        id: "ring",
-        label: "Manual Focus Calibration",
-        detail: "Tuned for low-light hospitality, clinic, and luxury retail shoots.",
-        position: [0.75, 0, 0.2],
-      },
-    ],
+    step: "Step 03",
+    title: "Stitching & Interactive Hotspots",
+    detail: "Every frame is color-graded, stitched cleanly, and connected with floor navigation arrows.",
   },
   {
-    id: "globe",
-    name: "Spatial 360° Globe",
-    subtitle: "Global Maps & Web Discovery",
-    accent: "#a78bfa",
-    notes: [
-      {
-        id: "orbit",
-        label: "360° Spherical Mapping",
-        detail: "Seamless navigation nodes let visitors jump from room to room effortlessly.",
-        position: [1.1, 0.4, 0.4],
-      },
-      {
-        id: "core",
-        label: "Sub-Second WebGL Player",
-        detail: "Runs smoothly on mobile and desktop browsers with zero app installs.",
-        position: [0, -0.4, 0.95],
-      },
-    ],
-  },
-  {
-    id: "crystal",
-    name: "Optical Prism Core",
-    subtitle: "Real-Time 3D Web Showcase",
-    accent: "#f472b6",
-    notes: [
-      {
-        id: "facet",
-        label: "Interactive Product 3D",
-        detail: "Embed rotatable 3D models directly on your e-commerce or brand pages.",
-        position: [0.75, 0.2, 0.55],
-      },
-    ],
+    step: "Step 04",
+    title: "Google Maps & Web Embed",
+    detail: "Published to Google Street View and delivered as a fast, responsive iframe for your website.",
   },
 ];
 
@@ -182,7 +124,6 @@ function WhiteScrollWord({
 
 export function Tours360Client() {
   const [slideIndex, setSlideIndex] = useState(0);
-  const [activeModel, setActiveModel] = useState<ModelCard>(MODELS_3D[0]);
   const reduced = useReducedMotion();
 
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -199,13 +140,13 @@ export function Tours360Client() {
   const nextSlide = () => setSlideIndex((i) => (i + 1) % TOUR_SLIDES.length);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-20 space-y-20">
-      {/* 1. HEADER + CLEAR 360° IFRAME CAROUSEL */}
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-20">
+      {/* 1. HEADER + GOOGLE MAPS 360° TRUSTED LINK + IFRAME CAROUSEL */}
       <section aria-label="360 Virtual Tour Iframes">
         <div className="text-center max-w-3xl mx-auto mb-10 pt-4">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-3.5 py-1 text-xs font-medium tracking-wide text-sky-200 mb-4">
             <Compass className="h-3.5 w-3.5 text-sky-300" />
-            Interactive 360° Virtual Tours
+            Google Street View &amp; 360° Virtual Tours
           </span>
           <h1 className="font-sans text-4xl sm:text-5xl md:text-6xl font-normal tracking-[-0.03em] leading-[1.06] text-white">
             Explore Spaces in 360°
@@ -213,6 +154,20 @@ export function Tours360Client() {
           <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
             Drag, look around, and step inside real 360° panoramas captured and published for Google Maps and the web.
           </p>
+
+          {/* Direct Garry Digital 360 Google Maps 3D/360° Portfolio Link */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={GARRY_MAPS_360_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-white text-slate-950 px-5 py-2.5 text-xs sm:text-sm font-semibold shadow-[0_10px_30px_-8px_rgba(56,189,248,0.5)] transition-all duration-300 hover:scale-105 hover:bg-sky-50"
+            >
+              <MapPin className="h-4 w-4 text-red-500 shrink-0" />
+              <span>View Garry Digital 360 on Google Maps</span>
+              <ExternalLink className="h-3.5 w-3.5 text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
         </div>
 
         {/* Iframe Carousel Frame */}
@@ -229,6 +184,16 @@ export function Tours360Client() {
             </div>
 
             <div className="flex items-center gap-2">
+              <a
+                href={GARRY_MAPS_360_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1.5 text-xs font-medium text-sky-200 transition-colors"
+              >
+                <MapPin className="h-3.5 w-3.5 text-red-400" />
+                <span>Maps Profile</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
               <button
                 type="button"
                 onClick={prevSlide}
@@ -284,7 +249,7 @@ export function Tours360Client() {
       </section>
 
       {/* 2. WHITE THIN FONT SCROLL-TO-BOLD: HOW 360° WORKS */}
-      <section ref={scrollRef} aria-label="How 360 Works" className="mx-auto max-w-4xl py-6">
+      <section ref={scrollRef} aria-label="How 360 Works" className="mx-auto max-w-4xl py-4">
         <div className="rounded-[2rem] bg-white/[0.06] backdrop-blur-2xl border border-white/15 px-7 py-10 sm:px-14 sm:py-16">
           <p className="text-[11px] font-mono uppercase tracking-[0.24em] text-sky-300/90 mb-6">
             Scroll to Read — How 360° Works
@@ -306,71 +271,102 @@ export function Tours360Client() {
         </div>
       </section>
 
-      {/* 3. INTERACTIVE 3D MODELS SECTION (SPIN VIEWER + CLICKABLE 3D OBJECT CARDS) */}
-      <section aria-label="Interactive 3D Models Showcase">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-3.5 py-1 text-xs font-medium text-sky-200 mb-3">
-            <Rotate3d className="h-3.5 w-3.5 text-sky-300" />
-            360° Interactive 3D Objects
-          </span>
-          <h2 className="font-sans text-3xl sm:text-5xl font-normal tracking-[-0.028em] text-white">
-            Inspect Our 3D Models
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-300">
-            Click any 3D object card below to load it into the live 360° Spin Viewer. Drag to rotate with momentum and tap numbered pins.
-          </p>
-        </div>
+      {/* 3. EDITORIAL PAPER SHEET: 360° KE FAYDE & KAISE KAAM KARTA HAI */}
+      <section aria-label="360 Virtual Tour Field Guide" className="mx-auto max-w-4xl">
+        <article
+          className="relative rounded-2xl bg-[#fbf8f1] text-slate-900 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.65),0_2px_8px_rgba(0,0,0,0.2)] border border-stone-300/80 overflow-hidden"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(148, 163, 184, 0.14) 31px, rgba(148, 163, 184, 0.14) 32px)",
+          }}
+        >
+          {/* Paper Left Margin Vertical Red Line */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none hidden sm:block absolute inset-y-0 left-12 w-px bg-rose-300/60"
+          />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left/Top: Live 360° SpinViewer Stage */}
-          <div className="lg:col-span-7 relative h-[440px] sm:h-[520px] rounded-3xl bg-slate-950/60 backdrop-blur-2xl border border-white/15 overflow-hidden shadow-2xl">
-            <div className="pointer-events-none absolute top-4 left-5 z-20">
-              <div className="text-[10.5px] font-mono uppercase tracking-[0.2em] text-sky-300">
-                Live 360° Spin Viewer
+          <div className="relative px-6 py-10 sm:pl-20 sm:pr-12 sm:py-14">
+            {/* Paper Header */}
+            <header className="border-b border-stone-300/80 pb-6 mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.24em] text-stone-500">
+                  Garry Digital 360 · Field Note
+                </p>
+                <h2 className="mt-2 font-editorial text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900">
+                  360° Virtual Tours: Fayde &amp; Working Guide
+                </h2>
               </div>
-              <div className="text-lg font-semibold text-white">{activeModel.name}</div>
-            </div>
-            <SpinViewer
-              model={activeModel.id}
-              accent={activeModel.accent}
-              notes={activeModel.notes}
-              autoSpin={true}
-            />
-          </div>
+              <a
+                href={GARRY_MAPS_360_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-blue-700 hover:text-blue-900 underline underline-offset-4"
+              >
+                <span>Google Maps Verified</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </header>
 
-          {/* Right: Clickable 3D Object Cards */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-3">
-            {MODELS_3D.map((item) => {
-              const selected = activeModel.id === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveModel(item)}
-                  className={`w-full text-left rounded-2xl p-4 sm:p-5 backdrop-blur-xl border transition-all duration-200 cursor-pointer ${
-                    selected
-                      ? "bg-white/18 border-sky-300/60 shadow-[0_12px_35px_-10px_rgba(56,189,248,0.35)]"
-                      : "bg-white/[0.06] hover:bg-white/[0.11] border-white/15"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <div>
-                      <div className="text-base font-semibold text-white">{item.name}</div>
-                      <div className="text-xs text-slate-300 mt-0.5">{item.subtitle}</div>
+            {/* Part A: Benefits */}
+            <div className="mb-10">
+              <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-blue-800 mb-5">
+                I. Business Ke Liye 360° Ke Fayde (Benefits)
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {BENEFITS.map((b) => (
+                  <div key={b.num} className="space-y-1.5">
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-mono text-xs font-semibold text-blue-700">
+                        {b.num}.
+                      </span>
+                      <h4 className="font-semibold text-base text-slate-900">
+                        {b.title}
+                      </h4>
                     </div>
-                    <span
-                      className="h-3 w-3 rounded-full shrink-0"
-                      style={{
-                        backgroundColor: item.accent,
-                        boxShadow: selected ? `0 0 14px ${item.accent}` : "none",
-                      }}
-                    />
+                    <p className="text-sm text-slate-700 leading-relaxed pl-6">
+                      {b.text}
+                    </p>
                   </div>
-                </button>
-              );
-            })}
+                ))}
+              </div>
+            </div>
+
+            {/* Part B: How It Works */}
+            <div className="pt-8 border-t border-stone-300/80">
+              <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-blue-800 mb-5">
+                II. 360° Tour Kaise Kaam Karta Hai (How It Works)
+              </h3>
+              <div className="space-y-4">
+                {WORKFLOW_STEPS.map((s) => (
+                  <div
+                    key={s.step}
+                    className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4"
+                  >
+                    <span className="font-mono text-xs font-semibold uppercase tracking-wider text-stone-500 shrink-0 w-20">
+                      {s.step}
+                    </span>
+                    <div>
+                      <span className="font-semibold text-slate-900">{s.title} — </span>
+                      <span className="text-sm text-slate-700 leading-relaxed">{s.detail}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Paper Sign-off */}
+            <footer className="mt-10 pt-5 border-t border-stone-300/80 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-500 font-mono">
+              <span>GARRY DIGITAL 360 · MEERUT &amp; PAN-INDIA</span>
+              <a
+                href="/contact#contact-form"
+                className="font-semibold text-slate-900 hover:text-blue-700 underline underline-offset-4"
+              >
+                Book a 360° Camera Shoot →
+              </a>
+            </footer>
           </div>
-        </div>
+        </article>
       </section>
     </div>
   );
