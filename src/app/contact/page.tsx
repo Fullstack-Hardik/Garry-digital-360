@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import * as React from "react";
 import Navbar from "@/components/navbar";
 import Aurora from "@/components/ui/Aurora";
+import { WarpCarousel, type WarpCard } from "@/components/ui/warp-carousel";
 import { NexusCloudyContact } from "@/components/ui/nexus-3d-animated-login-futuristic-authentication-ui";
 import CloudAtlas from "@/components/ui/cloud-atlas";
 import Folder from "@/components/ui/Folder";
@@ -94,6 +95,60 @@ export const metadata: Metadata = {
   description:
     "Connect with Garry Digital 360 for custom Website Development, SEO & Local Google Maps ranking, and 360° Virtual Tour photography. Reach us on WhatsApp or email.",
 };
+
+const SERVICE_WARP_CARDS: WarpCard[] = [
+  {
+    title: "Custom Code\n& Platforms",
+    illustration: "web",
+    shadeLabel: "Web Development",
+    shadeSublabel: "Next.js • React • Softwares",
+    accent: "#38bdf8",
+    glow: "#0ea5e9",
+    mesh: [
+      "#08203e", "#0c2d57", "#113a6f", "#0b284d", "#071a33", "#0a2549",
+      "#0d3263", "#124687", "#185cb0", "#13478c", "#0c2b56", "#0e3870",
+      "#134b96", "#1d6fd6", "#2b88f5", "#1f6fd1", "#124182", "#154f9e",
+      "#175ec2", "#2684ff", "#4aa6ff", "#318cf7", "#1650a3", "#1859b5",
+      "#0d3573", "#1967cf", "#379dff", "#5cb9ff", "#216dd4", "#103a78",
+      "#061b3d", "#0c2e61", "#1a56a8", "#2d7ee6", "#10346e", "#071836",
+      "#030c1f", "#071530", "#0c2247", "#122f5e", "#07142b", "#040b1a",
+    ],
+  },
+  {
+    title: "Rank Higher\nOrganically",
+    illustration: "seo",
+    shadeLabel: "SEO",
+    shadeSublabel: "Search • Local • Authority",
+    accent: "#c084fc",
+    glow: "#8b5cf6",
+    mesh: [
+      "#1f0b3d", "#2c1154", "#3b176e", "#2b1052", "#1c0936", "#260f47",
+      "#331661", "#4b208f", "#662cc2", "#4e2296", "#2f1359", "#3a196e",
+      "#471f85", "#692ec7", "#8c46f5", "#6d32cc", "#3e1b75", "#4c228f",
+      "#502496", "#7d3de3", "#a76bff", "#8245e8", "#481f87", "#53259c",
+      "#2d1259", "#522599", "#8347e6", "#b27eff", "#5e2ab0", "#30135e",
+      "#180933", "#2d1259", "#4f2294", "#7136cc", "#2d1257", "#16082e",
+      "#0c041c", "#170833", "#260f52", "#34166b", "#180933", "#0c041c",
+    ],
+  },
+  {
+    title: "Google Maps\n& VR Spaces",
+    illustration: "360",
+    shadeLabel: "360° Virtual Tour",
+    shadeSublabel: "Street View • 8K HDR",
+    accent: "#2dd4bf",
+    glow: "#14b8a6",
+    mesh: [
+      "#04292b", "#063a3d", "#094f52", "#06373b", "#042326", "#053236",
+      "#08474a", "#0d666b", "#12878c", "#0e676b", "#084145", "#0a5357",
+      "#0d686e", "#148f96", "#1eb8bf", "#169499", "#0c5c61", "#0f7075",
+      "#117a80", "#19a7ad", "#38d8de", "#1eb3b8", "#0f6e73", "#128085",
+      "#094a4f", "#14898f", "#24bfc4", "#54e6eb", "#168d91", "#0b5054",
+      "#052a2e", "#09474a", "#12757a", "#1c9ea3", "#094447", "#042326",
+      "#021317", "#052226", "#083438", "#0c454a", "#052024", "#021114",
+    ],
+  },
+];
 
 const SOCIAL_LINKS = [
   {
@@ -252,7 +307,33 @@ export default function ContactPage() {
             </p>
           </section>
 
-          {/* 1. CLOUDY BACKDROP + CLEAN TRANSPARENT GLASS FORM & 3D ICON ORBIT WITH LOGO */}
+          {/* 1. TOP 3 SERVICE CARDS: WARP CAROUSEL WITH CARTOON-SHADER ART & SHADED TITLES */}
+          <section
+            aria-label="Core Services Showcase"
+            className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-4"
+          >
+            <div
+              className="relative w-full h-[430px] sm:h-[470px] rounded-3xl overflow-hidden"
+              style={{
+                maskImage:
+                  "linear-gradient(90deg, transparent 0%, black 7%, black 93%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(90deg, transparent 0%, black 7%, black 93%, transparent 100%)",
+              }}
+            >
+              <WarpCarousel
+                cards={SERVICE_WARP_CARDS}
+                step={1}
+                interval={3.5}
+                background="#ffffff"
+                warp={0.95}
+                ariaLabel="Garry Digital 360 Core Services: Web Development, SEO, 360 Virtual Tours"
+                style={{ width: "100%", height: "100%" }}
+              />
+            </div>
+          </section>
+
+          {/* 2. CLOUDY BACKDROP + CLEAN TRANSPARENT GLASS FORM & 3D ICON ORBIT WITH LOGO */}
           <section
             id="contact-form"
             className="relative w-full py-10 sm:py-14 overflow-hidden"
