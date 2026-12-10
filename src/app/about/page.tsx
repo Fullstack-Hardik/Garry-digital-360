@@ -4,6 +4,30 @@ import Aurora from "@/components/ui/Aurora";
 import MeadowRiseFooter from "@/components/ui/meadow-rise-footer";
 import CairnAgentsLanding from "@/components/ui/cairn-agents-landing";
 import { AboutLanyardIntro } from "@/components/about/about-lanyard-intro";
+import { TornPortraitScroll, type TornItem } from "@/components/ui/torn-portrait-scroll";
+
+const TEAM_MEMBERS: TornItem[] = [
+  {
+    title: "Gaurav Yadav — Founder",
+    body: "Founder & 360° Virtual Tour Specialist at Garry Digital 360. Leading Google Street View trusted photography, local SEO visibility, and transparent client demos across Meerut, Delhi NCR, and Pan-India.",
+    photo: "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=900&q=85",
+    paper: "#c9d6ff",
+    card: {
+      title: "Gaurav Yadav · Leadership",
+      rows: ["Google Street View 360° Expert", "Local SEO & Growth Strategist", "Direct Client Demo & Support"],
+    },
+  },
+  {
+    title: "Hardik Yadav — Co-Founder & Tech Lead",
+    body: "Full-Stack Software & Next.js Architect at Garry Digital 360. Engineering sub-second websites, custom SaaS portals, CRM dashboards, and interactive 3D/WebGL experiences with zero shortcuts.",
+    photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=85",
+    paper: "#f3d9a6",
+    card: {
+      title: "Hardik Yadav · Engineering",
+      rows: ["Next.js, React & TypeScript", "Custom SaaS & Automation", "WebGL & 3D Interactive UI"],
+    },
+  },
+];
 
 export const metadata = {
   title: "About | Garry Digital 360",
@@ -182,6 +206,19 @@ export default function AboutPage() {
             ],
           }}
         />
+
+          {/* TEAM SECTION: GAURAV YADAV & HARDIK YADAV */}
+          <section aria-label="Our Leadership Team" className="bg-white pt-16 pb-8">
+            <div className="mx-auto max-w-7xl px-6 md:px-10 mb-6">
+              <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-slate-500 mb-2">
+                Meet The Team
+              </p>
+              <h2 className="font-sans text-3xl sm:text-5xl font-normal tracking-[-0.028em] text-slate-900">
+                Built by Gaurav Yadav &amp; Hardik Yadav
+              </h2>
+            </div>
+            <TornPortraitScroll items={TEAM_MEMBERS} />
+          </section>
         </main>
         <div id="contact" className="w-full">
           <MeadowRiseFooter

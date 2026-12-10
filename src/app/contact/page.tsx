@@ -5,6 +5,7 @@ import Aurora from "@/components/ui/Aurora";
 import { NexusCloudyContact } from "@/components/ui/nexus-3d-animated-login-futuristic-authentication-ui";
 import CloudAtlas from "@/components/ui/cloud-atlas";
 import Folder from "@/components/ui/Folder";
+import { ContactDirectInfo } from "@/components/contact/contact-direct-info";
 import MeadowRiseFooter from "@/components/ui/meadow-rise-footer";
 import {
   Mail,
@@ -234,8 +235,10 @@ export default function ContactPage() {
             </div>
           </section>
 
-          {/* 2. LARGE ICON-ONLY BRAND SOCIAL LINKS (AFTER FORM, NO BACKGROUND) */}
-          <section aria-label="Social Media and Direct Contact" className="w-full py-10 sm:py-12">
+          {/* 2. COPYABLE PHONE, EMAIL & LOCATION CARDS + LARGE BRAND SOCIAL ICONS */}
+          <ContactDirectInfo />
+
+          <section aria-label="Social Media and Direct Contact" className="w-full py-6 sm:py-8">
             <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
               <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12">
                 {SOCIAL_LINKS.map((item) => {

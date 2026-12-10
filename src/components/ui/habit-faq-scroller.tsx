@@ -33,32 +33,38 @@ export const FaqCard = ({
   answer,
   meta,
   href,
+  tilt = "left",
 }: {
   question: string;
   answer: string;
   meta?: string;
   href?: string;
+  tilt?: "left" | "right";
 }) => {
+  const tiltClass = tilt === "left" ? "-rotate-1 hover:rotate-0" : "rotate-1 hover:rotate-0";
   return (
-    <div className="flex flex-col justify-between gap-4 p-6 bg-white/75 backdrop-blur-xl border border-white/90 rounded-2xl shadow-[0_12px_36px_-14px_rgba(15,23,42,0.08)] w-80 sm:w-96 flex-shrink-0 faq-card">
+    <div
+      className={`flex flex-col justify-between gap-2.5 px-5 py-4 bg-white/25 hover:bg-white/40 backdrop-blur-2xl border border-white/60 rounded-2xl shadow-[0_8px_28px_-10px_rgba(15,23,42,0.08),inset_0_1px_0_0_rgba(255,255,255,0.7)] w-72 sm:w-80 flex-shrink-0 faq-card transition-all duration-300 ${tiltClass}`}
+      style={{ WebkitBackdropFilter: "blur(20px)" }}
+    >
       <div>
-        <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="flex items-center justify-between gap-2 mb-2">
           <div className="flex items-center gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
             {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+              <Star key={i} className="h-3 w-3 fill-amber-400 text-amber-400" />
             ))}
           </div>
           {meta ? (
-            <span className="text-[11px] font-mono text-slate-500">{meta}</span>
+            <span className="text-[10.5px] font-mono text-slate-600">{meta}</span>
           ) : null}
         </div>
-        <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed faq-answer line-clamp-5">
+        <p className="text-[13px] text-slate-800 leading-snug faq-answer line-clamp-3">
           &ldquo;{answer}&rdquo;
         </p>
       </div>
 
-      <div className="pt-3 border-t border-slate-900/[0.06] flex items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold text-slate-900 faq-title truncate">
+      <div className="pt-2 border-t border-slate-900/[0.08] flex items-center justify-between gap-2">
+        <h3 className="text-xs font-semibold text-slate-900 faq-title truncate">
           {question}
         </h3>
         {href ? (
@@ -66,9 +72,9 @@ export const FaqCard = ({
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[11px] font-medium text-blue-700 hover:underline shrink-0"
+            className="text-[10.5px] font-medium text-blue-700 hover:underline shrink-0"
           >
-            Google Maps
+            Maps
           </a>
         ) : null}
       </div>
@@ -140,13 +146,14 @@ const FaqSection = ({ data }: { data: FaqSectionData }) => {
       <div className="flex flex-col gap-6 z-10 w-full">
         {data.rows.map((row) => (
           <HorizontalScroller key={row.id} speed={row.speed} direction={row.direction}>
-            {row.faqItems.map((item) => (
+            {row.faqItems.map((item, idx) => (
               <FaqCard
                 key={item.id}
                 question={item.question}
                 answer={item.answer}
                 meta={item.meta}
                 href={item.href}
+                tilt={idx % 2 === 0 ? "left" : "right"}
               />
             ))}
           </HorizontalScroller>
