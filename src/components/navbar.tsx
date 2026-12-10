@@ -7,10 +7,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import StarBorder from "@/components/ui/StarBorder";
 import {
   ArrowUpRight,
+  BookOpen,
+  Briefcase,
   ChevronDown,
   Code2,
   Compass,
   Film,
+  HelpCircle,
   Home,
   Info,
   Layers,
@@ -27,54 +30,68 @@ const SERVICES_ITEMS = [
     name: "Website Development",
     desc: "Custom Next.js frontends & high-speed web apps",
     icon: Code2,
+    iconColor: "text-blue-600",
+    iconBg: "bg-blue-500/10",
     href: "/#services",
   },
   {
     name: "Software Engineering",
     desc: "SaaS platforms, internal portals & automation",
     icon: Layers,
+    iconColor: "text-violet-600",
+    iconBg: "bg-violet-500/10",
     href: "/#services",
   },
   {
     name: "360° Virtual Tours",
     desc: "Interactive 8K spatial tours for Maps & web",
     icon: Compass,
+    iconColor: "text-teal-600",
+    iconBg: "bg-teal-500/10",
     href: "/360deg",
   },
   {
     name: "Performance Marketing",
     desc: "ROI-driven Google & Meta acquisition funnels",
     icon: TrendingUp,
+    iconColor: "text-rose-600",
+    iconBg: "bg-rose-500/10",
     href: "/#services",
   },
   {
     name: "Technical SEO",
     desc: "Search architecture, Core Web Vitals & rankings",
     icon: Search,
+    iconColor: "text-sky-600",
+    iconBg: "bg-sky-500/10",
     href: "/#services",
   },
   {
     name: "Social Media Growth",
     desc: "Editorial brand storytelling & organic reach",
     icon: Share2,
+    iconColor: "text-fuchsia-600",
+    iconBg: "bg-fuchsia-500/10",
     href: "/#services",
   },
   {
     name: "Video Production & Ads",
     desc: "Cinematic commercial reels & post-production",
     icon: Film,
+    iconColor: "text-amber-600",
+    iconBg: "bg-amber-500/10",
     href: "/#services",
   },
 ];
 
 const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Works", href: "/works" },
-  { label: "360° Tours", href: "/360deg" },
-  { label: "Blogs", href: "/blogs" },
-  { label: "About", href: "/about" },
-  { label: "FAQs", href: "/faqs" },
-  { label: "Contact", href: "/contact" },
+  { label: "Home", href: "/", icon: Home, iconColor: "text-blue-600", iconBg: "bg-blue-500/12" },
+  { label: "Works", href: "/works", icon: Briefcase, iconColor: "text-purple-600", iconBg: "bg-purple-500/12" },
+  { label: "360° Tours", href: "/360deg", icon: Compass, iconColor: "text-teal-600", iconBg: "bg-teal-500/12" },
+  { label: "Blogs", href: "/blogs", icon: BookOpen, iconColor: "text-amber-600", iconBg: "bg-amber-500/12" },
+  { label: "About", href: "/about", icon: Info, iconColor: "text-indigo-600", iconBg: "bg-indigo-500/12" },
+  { label: "FAQs", href: "/faqs", icon: HelpCircle, iconColor: "text-emerald-600", iconBg: "bg-emerald-500/12" },
+  { label: "Contact", href: "/contact", icon: Mail, iconColor: "text-rose-600", iconBg: "bg-rose-500/12" },
 ];
 
 export function Navbar() {
@@ -94,6 +111,18 @@ export function Navbar() {
     setMobileOpen(false);
     setServicesOpen(false);
   }, [pathname]);
+
+  React.useEffect(() => {
+    if (!mobileOpen) return;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+    };
+  }, [mobileOpen]);
 
   return (
     <header className="sticky top-0 z-50 w-full px-3 sm:px-6 pt-3 pb-1">
@@ -306,8 +335,9 @@ export function Navbar() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 z-50 bg-slate-950/20 backdrop-blur-md lg:hidden"
-              style={{ WebkitBackdropFilter: "blur(14px)" }}
+              onTouchMove={(e) => e.preventDefault()}
+              className="fixed inset-0 z-50 bg-slate-950/25 backdrop-blur-lg lg:hidden"
+              style={{ WebkitBackdropFilter: "blur(18px)" }}
               aria-hidden="true"
             />
             <motion.aside
@@ -315,11 +345,14 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed top-0 right-0 bottom-0 z-50 w-[84vw] max-w-[340px] overflow-y-auto bg-white/60 pl-9 pr-5 py-5 shadow-2xl backdrop-blur-3xl backdrop-saturate-150 lg:hidden"
+              data-lenis-prevent
+              className="fixed top-0 right-0 bottom-0 z-50 w-[86vw] max-w-[350px] overflow-y-auto overscroll-contain bg-white/55 pl-12 pr-5 py-5 shadow-2xl backdrop-blur-3xl backdrop-saturate-150 lg:hidden"
               style={{
-                WebkitBackdropFilter: "blur(40px) saturate(160%)",
-                maskImage: "linear-gradient(to right, transparent 0%, black 28px, black 100%)",
-                WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 28px, black 100%)",
+                WebkitBackdropFilter: "blur(44px) saturate(165%)",
+                maskImage:
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.28) 14px, rgba(0,0,0,0.78) 32px, black 50px, black 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.28) 14px, rgba(0,0,0,0.78) 32px, black 50px, black 100%)",
               }}
               aria-label="Mobile Navigation"
             >
@@ -337,27 +370,33 @@ export function Navbar() {
                 </button>
               </div>
 
-              <nav className="flex flex-col space-y-1">
+              <nav className="flex flex-col space-y-1.5">
                 {NAV_LINKS.map((link) => {
                   const active = pathname === link.href;
+                  const Icon = link.icon;
                   return (
                     <Link
                       key={link.href}
                       href={link.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                      className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
                         active
                           ? "bg-slate-900/[0.08] text-slate-950"
                           : "text-slate-700 hover:bg-slate-900/[0.04]"
                       }`}
                     >
-                      {link.label}
+                      <span
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${link.iconBg}`}
+                      >
+                        <Icon className={`h-4 w-4 ${link.iconColor}`} strokeWidth={2} />
+                      </span>
+                      <span>{link.label}</span>
                     </Link>
                   );
                 })}
 
                 <div className="pt-3 mt-3 border-t border-slate-900/[0.08]">
-                  <div className="px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-widest text-slate-400">
+                  <div className="px-3 py-1.5 text-[11px] font-medium uppercase tracking-widest text-slate-400">
                     Services
                   </div>
                   <div className="grid grid-cols-1 gap-1 mt-1">
@@ -368,9 +407,13 @@ export function Navbar() {
                           key={item.name}
                           href={item.href}
                           onClick={() => setMobileOpen(false)}
-                          className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-[13px] font-medium text-slate-700 hover:bg-slate-900/[0.04]"
+                          className="flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium text-slate-700 hover:bg-slate-900/[0.04]"
                         >
-                          <Icon className="h-3.5 w-3.5 text-slate-400" strokeWidth={1.6} />
+                          <span
+                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${item.iconBg}`}
+                          >
+                            <Icon className={`h-3.5 w-3.5 ${item.iconColor}`} strokeWidth={2} />
+                          </span>
                           <span>{item.name}</span>
                         </Link>
                       );
