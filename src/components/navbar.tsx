@@ -95,29 +95,29 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full px-3 sm:px-6 pt-3 pb-1 pointer-events-none">
       <ElectricBorder
-        color="#38bdf8"
-        glowColor="#6366f1"
+        color="#3b82f6"
+        glowColor="#38bdf8"
         speed={0.85}
         chaos={0.35}
-        spread={0.45}
-        thickness={1.2}
+        spread={0.42}
+        thickness={1.4}
         strands={2}
         glow={0.45}
         intensity={0.75}
         arcs={0.5}
-        flicker={0.35}
+        flicker={0.3}
         borderRadius={scrolled ? 999 : 16}
-        offset={0}
-        theme="light"
+        offset={1}
+        theme="dark"
         className={`pointer-events-auto mx-auto transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           scrolled ? "max-w-6xl" : "max-w-7xl"
         }`}
       >
         <div
-          className={`flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`relative z-10 flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             scrolled
-              ? "h-14 px-4 sm:px-5 rounded-full bg-white/75 backdrop-blur-2xl border border-slate-900/[0.08] shadow-[0_10px_35px_-12px_rgba(15,23,42,0.12),inset_0_1px_0_0_rgba(255,255,255,0.9)]"
-              : "h-16 px-4 sm:px-6 rounded-2xl bg-white/50 backdrop-blur-xl border border-white/60 shadow-[0_4px_20px_-8px_rgba(15,23,42,0.05)]"
+              ? "h-14 px-4 sm:px-5 rounded-full bg-white/80 backdrop-blur-2xl border border-slate-900/[0.08] shadow-[0_10px_35px_-12px_rgba(15,23,42,0.12),inset_0_1px_0_0_rgba(255,255,255,0.9)]"
+              : "h-16 px-4 sm:px-6 rounded-2xl bg-white/65 backdrop-blur-xl border border-white/70 shadow-[0_4px_20px_-8px_rgba(15,23,42,0.05)]"
           }`}
         >
         {/* Real Website Logo */}
