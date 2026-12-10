@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import StarBorder from "@/components/ui/StarBorder";
+import ElectricBorder from "@/components/ui/ElectricBorder";
 import {
   ArrowUpRight,
   BookOpen,
@@ -112,33 +112,29 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full px-3 sm:px-6 pt-3 pb-1">
-      <StarBorder
-        as="div"
-        color="#ffffff"
-        trailColor="#e2e8f0"
-        duration={5}
-        direction="clockwise"
-        stars={1}
-        trailLength={0.16}
-        thickness={0.75}
-        radius={scrolled ? 999 : 18}
-        glow={0.35}
-        hover="lap"
-        sparkle={true}
-        clickPulse={true}
-        theme="dark"
-        backgroundColor={scrolled ? "rgba(255, 255, 255, 0.78)" : "rgba(255, 255, 255, 0.62)"}
-        textColor="#0f172a"
-        borderColor="rgba(15, 23, 42, 0.08)"
-        className={`!block !p-0 mx-auto w-full backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          scrolled
-            ? "max-w-6xl shadow-[0_10px_35px_-12px_rgba(15,23,42,0.12)]"
-            : "max-w-7xl shadow-[0_4px_20px_-8px_rgba(15,23,42,0.06)]"
+      <ElectricBorder
+        color="#2563eb"
+        glowColor="#7c3aed"
+        speed={1}
+        chaos={0.45}
+        spread={0.42}
+        strands={2}
+        thickness={1.4}
+        glow={0.6}
+        intensity={0.95}
+        arcs={0.8}
+        borderRadius={scrolled ? 999 : 18}
+        offset={0}
+        theme="light"
+        className={`mx-auto transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          scrolled ? "max-w-6xl" : "max-w-7xl"
         }`}
       >
         <div
-          className={`flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            scrolled ? "h-14 px-4 sm:px-5" : "h-16 px-4 sm:px-6"
+          className={`relative z-[1] flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            scrolled
+              ? "h-14 px-4 sm:px-5 rounded-full bg-white/80 backdrop-blur-2xl shadow-[0_10px_35px_-12px_rgba(15,23,42,0.12)]"
+              : "h-16 px-4 sm:px-6 rounded-[18px] bg-white/65 backdrop-blur-xl shadow-[0_4px_20px_-8px_rgba(15,23,42,0.06)]"
           }`}
         >
           {/* Logo */}
@@ -310,7 +306,7 @@ export function Navbar() {
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-      </StarBorder>
+      </ElectricBorder>
 
       {/* Mobile Side-Opening Bright Ultra-Blurry Frosted Sidebar */}
       <AnimatePresence>
@@ -333,13 +329,13 @@ export function Navbar() {
               exit={{ x: "100%" }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
               data-lenis-prevent
-              className="fixed top-0 right-0 bottom-0 z-50 w-[86vw] max-w-[350px] overflow-y-auto overscroll-contain bg-white/45 pl-12 pr-5 py-5 shadow-2xl backdrop-blur-[60px] backdrop-saturate-150 lg:hidden"
+              className="fixed top-0 right-0 bottom-0 z-50 w-[86vw] max-w-[350px] overflow-y-auto overscroll-contain bg-white/82 pl-12 pr-5 py-5 shadow-2xl backdrop-blur-2xl backdrop-saturate-150 lg:hidden"
               style={{
-                WebkitBackdropFilter: "blur(60px) saturate(165%)",
+                WebkitBackdropFilter: "blur(32px) saturate(140%)",
                 maskImage:
-                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.22) 14px, rgba(0,0,0,0.72) 34px, black 54px, black 100%)",
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 12px, rgba(0,0,0,0.85) 28px, black 44px, black 100%)",
                 WebkitMaskImage:
-                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.22) 14px, rgba(0,0,0,0.72) 34px, black 54px, black 100%)",
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 12px, rgba(0,0,0,0.85) 28px, black 44px, black 100%)",
               }}
               aria-label="Mobile Navigation"
             >
@@ -372,8 +368,8 @@ export function Navbar() {
                           : "text-slate-800 hover:bg-slate-900/[0.04]"
                       }`}
                     >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-900/[0.06]">
-                        <Icon className="h-4 w-4 text-slate-900" strokeWidth={1.85} />
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white border border-slate-900/10 shadow-xs">
+                        <Icon className="h-4 w-4 text-slate-950" strokeWidth={2} />
                       </span>
                       <span>{link.label}</span>
                     </Link>
@@ -394,8 +390,8 @@ export function Navbar() {
                           onClick={() => setMobileOpen(false)}
                           className="flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium text-slate-800 hover:bg-slate-900/[0.04]"
                         >
-                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-900/[0.05]">
-                            <Icon className="h-3.5 w-3.5 text-slate-900" strokeWidth={1.85} />
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white border border-slate-900/10 shadow-xs">
+                            <Icon className="h-3.5 w-3.5 text-slate-950" strokeWidth={2} />
                           </span>
                           <span>{item.name}</span>
                         </Link>

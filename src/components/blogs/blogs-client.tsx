@@ -33,7 +33,7 @@ export function BlogsClient() {
       {/* CLEAN REALISTIC TYPEWRITER-ONLY HERO (NO BOX BACKGROUND) */}
       <section aria-label="Blog Typewriter" className="pt-2 pb-4 md:pt-4 md:pb-6">
         <div className="mx-auto max-w-4xl">
-          <div className="relative h-[400px] sm:h-[490px] md:h-[520px] w-full">
+          <div className="relative -mx-3 sm:mx-auto h-[500px] sm:h-[540px] md:h-[580px] w-[calc(100%+1.5rem)] sm:w-full">
             <Typewriter
               color="#7EB6D9"
               label="GARRY DIGITAL 360"
