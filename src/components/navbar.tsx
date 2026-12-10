@@ -130,19 +130,20 @@ export function Navbar() {
         as="div"
         color="#2563eb"
         trailColor="#38bdf8"
-        duration={4.2}
+        duration={4}
         direction="clockwise"
         stars={2}
-        trailLength={0.32}
-        thickness={1.5}
+        trailLength={0.35}
+        thickness={2}
         radius={scrolled ? 999 : 18}
-        glow={0.65}
-        hover="brighten"
+        glow={0.85}
+        hover="lap"
         sparkle={true}
         clickPulse={true}
-        theme="light"
-        backgroundColor={scrolled ? "rgba(255, 255, 255, 0.8)" : "rgba(255, 255, 255, 0.65)"}
-        borderColor="rgba(15, 23, 42, 0.08)"
+        theme="dark"
+        backgroundColor={scrolled ? "rgba(255, 255, 255, 0.8)" : "rgba(255, 255, 255, 0.68)"}
+        textColor="#0f172a"
+        borderColor="rgba(15, 23, 42, 0.09)"
         className={`!block !p-0 mx-auto w-full backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           scrolled
             ? "max-w-6xl shadow-[0_10px_35px_-12px_rgba(15,23,42,0.12)]"
