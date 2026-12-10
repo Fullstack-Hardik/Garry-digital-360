@@ -36,7 +36,7 @@ export default function Page360Deg() {
           <MeadowRiseFooter
             name="Garry Digital 360"
             heading="Transform your space with *8K 360° virtual tours* today."
-            subheading="Website development, custom software, targeted ad marketing, virtual 360° tours, SEO, and cinematic video editing."
+            subheading="Custom websites, scalable software, 8K 360° virtual tours, technical SEO, and high-converting video & ad campaigns."
             cta={{ label: "Book 360° Shoot", href: "/contact#contact-form" }}
             tagline="Garry Digital 360 — Accelerating brands through high-impact software and spatial media."
             placeholder="Enter your email"

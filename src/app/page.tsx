@@ -277,8 +277,8 @@ export default function Home() {
           <MeadowRiseFooter
             name="Garry Digital 360"
             heading="Transform your startup with *360° digital scale* today."
-            subheading="Website development, custom software, targeted ad marketing, virtual 360° tours, SEO, and cinematic video editing."
-            cta={{ label: "Contact Us", href: "#contact" }}
+            subheading="Custom websites, scalable software, 8K 360° virtual tours, technical SEO, and high-converting video & ad campaigns."
+            cta={{ label: "Contact Us", href: "/contact#contact-form" }}
             tagline="Garry Digital 360 — Accelerating brands through high-impact software and marketing engineering."
             placeholder="Enter your email"
             socialTitle="Connect"

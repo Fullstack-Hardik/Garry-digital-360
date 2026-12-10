@@ -186,9 +186,9 @@ const DEFAULT_COLUMNS: MeadowColumn[] = [
     title: "Contact",
     links: [
       { label: "Start a Project", href: "/contact" },
-      { label: "support@garrydigital360.com", href: "mailto:support@garrydigital360.com" },
-      { label: "+91 98765 43210", href: "tel:+919876543210" },
-      { label: "New Delhi, India", href: "/contact" },
+      { label: "garrydigital360@gmail.com", href: "mailto:garrydigital360@gmail.com" },
+      { label: "+91 97400 44911", href: "tel:+919740044911" },
+      { label: "Meerut, Uttar Pradesh", href: "/contact" },
     ],
   },
 ]
@@ -202,9 +202,9 @@ const DEFAULT_SOCIALS: MeadowSocial[] = [
 ]
 
 const DEFAULT_LEGAL: MeadowLink[] = [
-  { label: "Privacy Policy", href: "#" },
-  { label: "Terms of Service", href: "#" },
-  { label: "Cookie Policy", href: "#" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms & Service Policy", href: "/terms" },
+  { label: "Refund & Maintenance Policy", href: "/privacy-policy#refund-policy" },
 ]
 
 interface MeadowSocialNameMap {
@@ -766,12 +766,14 @@ const MRF_CSS = `
 .mrf-hero {
   position: relative;
   z-index: 2;
-  height: var(--mrf-hero);
+  min-height: var(--mrf-hero);
+  height: auto;
   flex: none;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(64px, 13%, 132px) 20px 0;
+  justify-content: center;
+  padding: clamp(56px, 9%, 104px) 20px clamp(72px, 9vw, 120px);
   text-align: center;
   transform: translate3d(0, calc((1 - var(--mrf-k, 1)) * 56px), 0);
 }
@@ -1114,12 +1116,14 @@ const MRF_CSS = `
   position: relative;
   display: inline-flex;
   align-items: center;
-  font-size: 13px;
-  line-height: 1.35;
-  color: var(--mrf-muted);
+  font-size: 14px;
+  font-weight: 450;
+  line-height: 1.45;
+  color: var(--mrf-text);
+  opacity: 0.86;
   text-decoration: none;
   border-radius: 4px;
-  transition: color 350ms ease, transform 500ms cubic-bezier(.16, 1, .3, 1);
+  transition: color 350ms ease, opacity 300ms ease, transform 500ms cubic-bezier(.16, 1, .3, 1);
 }
 .mrf-link::before {
   content: "";
@@ -1135,7 +1139,7 @@ const MRF_CSS = `
   transform: scale(0.2) rotate(-45deg);
   transition: opacity 300ms ease, transform 500ms cubic-bezier(.16, 1, .3, 1);
 }
-.mrf-link:hover, .mrf-link:focus-visible { color: var(--mrf-text); transform: translateX(8px); }
+.mrf-link:hover, .mrf-link:focus-visible { color: var(--mrf-text); opacity: 1; transform: translateX(8px); }
 .mrf-link:hover::before, .mrf-link:focus-visible::before { opacity: 1; transform: none; }
 .mrf-link:focus-visible { outline: 2px solid var(--mrf-text); outline-offset: 3px; }
 .mrf-social { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
@@ -1738,7 +1742,7 @@ export default function MeadowRiseFooter({
                   <img
                     src="/logo.png"
                     alt={`${name} Logo`}
-                    className="h-10 w-10 object-contain rounded-lg bg-white/90 p-1 shadow-sm"
+                    className="h-16 w-16 sm:h-20 sm:w-20 object-contain rounded-2xl bg-white/95 p-1.5 shadow-md"
                   />
                 )}
                 <span>{name}</span>
