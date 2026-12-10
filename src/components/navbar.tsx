@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import ElectricBorder from "@/components/ui/ElectricBorder";
+import { PlasmaBorder } from "@/components/ui/plasma-border";
 import {
   ArrowUpRight,
   ChevronDown,
@@ -36,7 +36,7 @@ const SERVICES_ITEMS = [
     name: "360° Virtual Tours",
     desc: "Interactive 8K spatial tours for Maps & web",
     icon: Compass,
-    href: "/#services",
+    href: "/360deg",
   },
   {
     name: "Performance Marketing",
@@ -93,162 +93,153 @@ export function Navbar() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-50 w-full px-3 sm:px-6 pt-3 pb-1 pointer-events-none">
-      <ElectricBorder
-        color="#2563eb"
-        glowColor="#7c3aed"
-        speed={1.0}
-        chaos={0.42}
-        spread={0.48}
-        thickness={1.7}
-        strands={3}
-        glow={0.8}
-        intensity={1.2}
-        arcs={0.8}
-        flicker={0.35}
-        borderRadius={scrolled ? 999 : 16}
-        offset={0}
-        theme="light"
-        className={`pointer-events-auto mx-auto transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+    <header className="sticky top-0 z-50 w-full px-3 sm:px-6 pt-3 pb-1">
+      <PlasmaBorder
+        borderRadius={scrolled ? 999 : 18}
+        className={`mx-auto transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           scrolled ? "max-w-6xl" : "max-w-7xl"
         }`}
       >
         <div
-          className={`relative z-10 flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             scrolled
-              ? "h-14 px-4 sm:px-5 rounded-full bg-white/55 backdrop-blur-2xl shadow-[0_10px_35px_-12px_rgba(15,23,42,0.12)]"
-              : "h-16 px-4 sm:px-6 rounded-2xl bg-white/25 backdrop-blur-xl shadow-[0_4px_20px_-8px_rgba(15,23,42,0.04)]"
+              ? "h-14 px-4 sm:px-5 rounded-full bg-white/80 backdrop-blur-2xl shadow-[0_10px_35px_-12px_rgba(15,23,42,0.12)]"
+              : "h-16 px-4 sm:px-6 rounded-[16.5px] bg-white/65 backdrop-blur-xl shadow-[0_4px_20px_-8px_rgba(15,23,42,0.06)]"
           }`}
         >
-        {/* Real Website Logo */}
-        <Link href="/" className="group flex items-center shrink-0" aria-label="Garry Digital 360 Home">
-          <img
-            src="/logo.png"
-            alt="Garry Digital 360 Logo"
-            className="h-11 w-11 sm:h-12 sm:w-12 object-contain transition-transform duration-300 group-hover:scale-105"
-          />
-        </Link>
-
-        {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
+          {/* Logo */}
           <Link
             href="/"
-            className={`relative px-3 py-1.5 text-[13.5px] font-medium tracking-[-0.01em] transition-colors rounded-full ${
-              pathname === "/"
-                ? "text-slate-950 bg-slate-900/[0.05]"
-                : "text-slate-600 hover:text-slate-950 hover:bg-slate-900/[0.03]"
-            }`}
+            className="group flex items-center shrink-0"
+            aria-label="Garry Digital 360 Home"
           >
-            Home
+            <img
+              src="/logo.png"
+              alt="Garry Digital 360 Logo"
+              className="h-10 w-10 sm:h-11 sm:w-11 object-contain transition-transform duration-300 group-hover:scale-105"
+            />
           </Link>
 
-          {/* Services Dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => setServicesOpen(true)}
-            onMouseLeave={() => setServicesOpen(false)}
-          >
-            <button
-              type="button"
-              onClick={() => setServicesOpen((prev) => !prev)}
-              aria-expanded={servicesOpen}
-              className={`flex items-center gap-1 px-3 py-1.5 text-[13.5px] font-medium tracking-[-0.01em] transition-colors rounded-full cursor-pointer ${
-                servicesOpen
-                  ? "text-slate-950 bg-slate-900/[0.05]"
-                  : "text-slate-600 hover:text-slate-950 hover:bg-slate-900/[0.03]"
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
+            <Link
+              href="/"
+              className={`relative px-3 py-1.5 text-[13.5px] font-medium tracking-[-0.01em] transition-colors rounded-full ${
+                pathname === "/"
+                  ? "text-slate-950 bg-slate-900/[0.06]"
+                  : "text-slate-600 hover:text-slate-950 hover:bg-slate-900/[0.04]"
               }`}
             >
-              <span>Services</span>
-              <ChevronDown
-                className={`h-3.5 w-3.5 opacity-60 transition-transform duration-300 ${
-                  servicesOpen ? "rotate-180 opacity-100" : ""
-                }`}
-              />
-            </button>
+              Home
+            </Link>
 
-            <AnimatePresence>
-              {servicesOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute left-1/2 top-full pt-3 -translate-x-1/2 w-[540px]"
-                >
-                  <div className="rounded-2xl border border-slate-900/[0.08] bg-white/90 p-3 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.16)] backdrop-blur-2xl">
-                    <div className="grid grid-cols-2 gap-1">
-                      {SERVICES_ITEMS.map((item) => {
-                        const Icon = item.icon;
-                        return (
-                          <Link
-                            key={item.name}
-                            href={item.href}
-                            onClick={() => setServicesOpen(false)}
-                            className="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-slate-900/[0.04]"
-                          >
-                            <Icon
-                              className="h-4 w-4 mt-0.5 shrink-0 text-slate-400 group-hover:text-slate-900 transition-colors"
-                              strokeWidth={1.6}
-                            />
-                            <div>
-                              <div className="text-[13px] font-medium text-slate-900">
-                                {item.name}
-                              </div>
-                              <div className="text-[11.5px] text-slate-500 leading-snug mt-0.5">
-                                {item.desc}
-                              </div>
-                            </div>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {NAV_LINKS.slice(1).map((link) => {
-            const active = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`relative px-3 py-1.5 text-[13.5px] font-medium tracking-[-0.01em] transition-colors rounded-full ${
-                  active
-                    ? "text-slate-950 bg-slate-900/[0.05]"
-                    : "text-slate-600 hover:text-slate-950 hover:bg-slate-900/[0.03]"
+            {/* Services Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setServicesOpen(true)}
+              onMouseLeave={() => setServicesOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setServicesOpen((prev) => !prev)}
+                aria-expanded={servicesOpen}
+                className={`flex items-center gap-1 px-3 py-1.5 text-[13.5px] font-medium tracking-[-0.01em] transition-colors rounded-full cursor-pointer ${
+                  servicesOpen
+                    ? "text-slate-950 bg-slate-900/[0.06]"
+                    : "text-slate-600 hover:text-slate-950 hover:bg-slate-900/[0.04]"
                 }`}
               >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
+                <span>Services</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 opacity-60 transition-transform duration-300 ${
+                    servicesOpen ? "rotate-180 opacity-100" : ""
+                  }`}
+                />
+              </button>
 
-        {/* Subtle Studio CTA */}
-        <div className="hidden lg:flex items-center">
-          <Link
-            href="/contact"
-            className="group inline-flex items-center gap-1.5 rounded-full bg-slate-950 px-4 py-2 text-[13px] font-medium tracking-[-0.01em] text-white transition-all duration-300 hover:bg-slate-800 hover:shadow-[0_8px_20px_-6px_rgba(15,23,42,0.35)]"
+              <AnimatePresence>
+                {servicesOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[520px] z-50"
+                  >
+                    <div className="rounded-2xl bg-white/95 backdrop-blur-2xl border border-slate-900/[0.08] p-4 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.16)]">
+                      <div className="grid grid-cols-2 gap-1.5">
+                        {SERVICES_ITEMS.map((item) => {
+                          const Icon = item.icon;
+                          return (
+                            <Link
+                              key={item.name}
+                              href={item.href}
+                              onClick={() => setServicesOpen(false)}
+                              className="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-slate-900/[0.04]"
+                            >
+                              <Icon
+                                className="h-4 w-4 mt-0.5 shrink-0 text-slate-400 group-hover:text-slate-900 transition-colors"
+                                strokeWidth={1.6}
+                              />
+                              <div>
+                                <div className="text-[13px] font-medium text-slate-900">
+                                  {item.name}
+                                </div>
+                                <div className="text-[11.5px] text-slate-500 leading-snug mt-0.5">
+                                  {item.desc}
+                                </div>
+                              </div>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {NAV_LINKS.slice(1).map((link) => {
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`relative px-3 py-1.5 text-[13.5px] font-medium tracking-[-0.01em] transition-colors rounded-full ${
+                    active
+                      ? "text-slate-950 bg-slate-900/[0.06]"
+                      : "text-slate-600 hover:text-slate-950 hover:bg-slate-900/[0.04]"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Desktop Studio CTA */}
+          <div className="hidden lg:flex items-center">
+            <Link
+              href="/contact"
+              className="group inline-flex items-center gap-1.5 rounded-full bg-slate-950 px-4 py-2 text-[13px] font-medium tracking-[-0.01em] text-white transition-all duration-300 hover:bg-slate-800 hover:shadow-[0_8px_20px_-6px_rgba(15,23,42,0.35)]"
+            >
+              <span>Start a Project</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-slate-300 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+            </Link>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="flex h-10 w-10 items-center justify-center rounded-full text-slate-900 hover:bg-slate-900/[0.06] transition-colors lg:hidden cursor-pointer"
+            aria-label="Toggle Menu"
+            aria-expanded={mobileOpen}
           >
-            <span>Start a Project</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-slate-300 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
-          </Link>
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
-
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="flex h-9 w-9 items-center justify-center rounded-full text-slate-700 hover:bg-slate-900/[0.05] transition-colors lg:hidden cursor-pointer"
-          aria-label="Toggle Menu"
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-        </div>
-      </ElectricBorder>
+      </PlasmaBorder>
 
       {/* Mobile Side-Opening ChatGPT-Style Blurry Glass Sidebar */}
       <AnimatePresence>
@@ -260,7 +251,7 @@ export function Navbar() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
               onClick={() => setMobileOpen(false)}
-              className="pointer-events-auto fixed inset-0 z-50 bg-slate-950/20 backdrop-blur-md lg:hidden"
+              className="fixed inset-0 z-50 bg-slate-950/20 backdrop-blur-md lg:hidden"
               style={{ WebkitBackdropFilter: "blur(14px)" }}
               aria-hidden="true"
             />
@@ -269,7 +260,7 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-auto fixed top-0 right-0 bottom-0 z-50 w-[84vw] max-w-[340px] overflow-y-auto bg-white/60 pl-9 pr-5 py-5 shadow-2xl backdrop-blur-3xl backdrop-saturate-150 lg:hidden"
+              className="fixed top-0 right-0 bottom-0 z-50 w-[84vw] max-w-[340px] overflow-y-auto bg-white/60 pl-9 pr-5 py-5 shadow-2xl backdrop-blur-3xl backdrop-saturate-150 lg:hidden"
               style={{
                 WebkitBackdropFilter: "blur(40px) saturate(160%)",
                 maskImage: "linear-gradient(to right, transparent 0%, black 28px, black 100%)",
@@ -285,7 +276,7 @@ export function Navbar() {
                   type="button"
                   onClick={() => setMobileOpen(false)}
                   aria-label="Close Menu"
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/[0.05] text-slate-800 hover:bg-slate-900/10 transition-colors cursor-pointer"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/[0.06] text-slate-800 hover:bg-slate-900/10 transition-colors cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>

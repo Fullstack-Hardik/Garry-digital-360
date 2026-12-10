@@ -52,7 +52,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-50 text-slate-900 selection:bg-blue-600 selection:text-white`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white text-slate-900 selection:bg-blue-600 selection:text-white`}
       >
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>

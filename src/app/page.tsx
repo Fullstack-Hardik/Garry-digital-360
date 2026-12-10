@@ -9,7 +9,7 @@ import InkOrbitFeatures from "@/components/ui/ink-orbit-features";
 import MeadowRiseFooter from "@/components/ui/meadow-rise-footer";
 import FlexCarousel from "@/components/ui/FlexCarousel";
 import TechMarquee from "@/components/ui/tech-marquee";
-import HeroAuroraBg from "@/components/ui/hero-aurora-bg";
+import PageBackground from "@/components/ui/page-background";
 
 const CDN = "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev";
 
@@ -83,9 +83,9 @@ const HERO_IMAGES = [
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-transparent text-slate-900 overflow-x-clip">
-      {/* FIXED TOP AURORA BACKGROUND (MOBILE + DESKTOP) */}
-      <HeroAuroraBg />
+    <div className="relative min-h-screen bg-white text-slate-900 overflow-x-clip">
+      {/* FRESH PASTEL AURORA BACKGROUND (MOBILE + DESKTOP) */}
+      <PageBackground />
 
       {/* FOREGROUND CONTENT */}
       <div className="relative z-10">
