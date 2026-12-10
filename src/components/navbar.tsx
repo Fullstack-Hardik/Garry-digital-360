@@ -30,68 +30,54 @@ const SERVICES_ITEMS = [
     name: "Website Development",
     desc: "Custom Next.js frontends & high-speed web apps",
     icon: Code2,
-    iconColor: "text-blue-600",
-    iconBg: "bg-blue-500/10",
     href: "/#services",
   },
   {
     name: "Software Engineering",
     desc: "SaaS platforms, internal portals & automation",
     icon: Layers,
-    iconColor: "text-violet-600",
-    iconBg: "bg-violet-500/10",
     href: "/#services",
   },
   {
     name: "360° Virtual Tours",
     desc: "Interactive 8K spatial tours for Maps & web",
     icon: Compass,
-    iconColor: "text-teal-600",
-    iconBg: "bg-teal-500/10",
     href: "/360deg",
   },
   {
     name: "Performance Marketing",
     desc: "ROI-driven Google & Meta acquisition funnels",
     icon: TrendingUp,
-    iconColor: "text-rose-600",
-    iconBg: "bg-rose-500/10",
     href: "/#services",
   },
   {
     name: "Technical SEO",
     desc: "Search architecture, Core Web Vitals & rankings",
     icon: Search,
-    iconColor: "text-sky-600",
-    iconBg: "bg-sky-500/10",
     href: "/#services",
   },
   {
     name: "Social Media Growth",
     desc: "Editorial brand storytelling & organic reach",
     icon: Share2,
-    iconColor: "text-fuchsia-600",
-    iconBg: "bg-fuchsia-500/10",
     href: "/#services",
   },
   {
     name: "Video Production & Ads",
     desc: "Cinematic commercial reels & post-production",
     icon: Film,
-    iconColor: "text-amber-600",
-    iconBg: "bg-amber-500/10",
     href: "/#services",
   },
 ];
 
 const NAV_LINKS = [
-  { label: "Home", href: "/", icon: Home, iconColor: "text-blue-600", iconBg: "bg-blue-500/12" },
-  { label: "Works", href: "/works", icon: Briefcase, iconColor: "text-purple-600", iconBg: "bg-purple-500/12" },
-  { label: "360° Tours", href: "/360deg", icon: Compass, iconColor: "text-teal-600", iconBg: "bg-teal-500/12" },
-  { label: "Blogs", href: "/blogs", icon: BookOpen, iconColor: "text-amber-600", iconBg: "bg-amber-500/12" },
-  { label: "About", href: "/about", icon: Info, iconColor: "text-indigo-600", iconBg: "bg-indigo-500/12" },
-  { label: "FAQs", href: "/faqs", icon: HelpCircle, iconColor: "text-emerald-600", iconBg: "bg-emerald-500/12" },
-  { label: "Contact", href: "/contact", icon: Mail, iconColor: "text-rose-600", iconBg: "bg-rose-500/12" },
+  { label: "Home", href: "/", icon: Home },
+  { label: "Works", href: "/works", icon: Briefcase },
+  { label: "360° Tours", href: "/360deg", icon: Compass },
+  { label: "Blogs", href: "/blogs", icon: BookOpen },
+  { label: "About", href: "/about", icon: Info },
+  { label: "FAQs", href: "/faqs", icon: HelpCircle },
+  { label: "Contact", href: "/contact", icon: Mail },
 ];
 
 export function Navbar() {
@@ -128,22 +114,22 @@ export function Navbar() {
     <header className="sticky top-0 z-50 w-full px-3 sm:px-6 pt-3 pb-1">
       <StarBorder
         as="div"
-        color="#2563eb"
-        trailColor="#38bdf8"
-        duration={4}
+        color="#ffffff"
+        trailColor="#e2e8f0"
+        duration={5}
         direction="clockwise"
-        stars={2}
-        trailLength={0.35}
-        thickness={2}
+        stars={1}
+        trailLength={0.16}
+        thickness={0.75}
         radius={scrolled ? 999 : 18}
-        glow={0.85}
+        glow={0.35}
         hover="lap"
         sparkle={true}
         clickPulse={true}
         theme="dark"
-        backgroundColor={scrolled ? "rgba(255, 255, 255, 0.8)" : "rgba(255, 255, 255, 0.68)"}
+        backgroundColor={scrolled ? "rgba(255, 255, 255, 0.78)" : "rgba(255, 255, 255, 0.62)"}
         textColor="#0f172a"
-        borderColor="rgba(15, 23, 42, 0.09)"
+        borderColor="rgba(15, 23, 42, 0.08)"
         className={`!block !p-0 mx-auto w-full backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           scrolled
             ? "max-w-6xl shadow-[0_10px_35px_-12px_rgba(15,23,42,0.12)]"
@@ -326,7 +312,7 @@ export function Navbar() {
         </div>
       </StarBorder>
 
-      {/* Mobile Side-Opening ChatGPT-Style Blurry Glass Sidebar */}
+      {/* Mobile Side-Opening Bright Ultra-Blurry Frosted Sidebar */}
       <AnimatePresence>
         {mobileOpen && (
           <>
@@ -337,8 +323,8 @@ export function Navbar() {
               transition={{ duration: 0.18 }}
               onClick={() => setMobileOpen(false)}
               onTouchMove={(e) => e.preventDefault()}
-              className="fixed inset-0 z-50 bg-slate-950/25 backdrop-blur-lg lg:hidden"
-              style={{ WebkitBackdropFilter: "blur(18px)" }}
+              className="fixed inset-0 z-50 bg-white/25 backdrop-blur-2xl lg:hidden"
+              style={{ WebkitBackdropFilter: "blur(24px)" }}
               aria-hidden="true"
             />
             <motion.aside
@@ -347,13 +333,13 @@ export function Navbar() {
               exit={{ x: "100%" }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
               data-lenis-prevent
-              className="fixed top-0 right-0 bottom-0 z-50 w-[86vw] max-w-[350px] overflow-y-auto overscroll-contain bg-white/55 pl-12 pr-5 py-5 shadow-2xl backdrop-blur-3xl backdrop-saturate-150 lg:hidden"
+              className="fixed top-0 right-0 bottom-0 z-50 w-[86vw] max-w-[350px] overflow-y-auto overscroll-contain bg-white/45 pl-12 pr-5 py-5 shadow-2xl backdrop-blur-[60px] backdrop-saturate-150 lg:hidden"
               style={{
-                WebkitBackdropFilter: "blur(44px) saturate(165%)",
+                WebkitBackdropFilter: "blur(60px) saturate(165%)",
                 maskImage:
-                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.28) 14px, rgba(0,0,0,0.78) 32px, black 50px, black 100%)",
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.22) 14px, rgba(0,0,0,0.72) 34px, black 54px, black 100%)",
                 WebkitMaskImage:
-                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.28) 14px, rgba(0,0,0,0.78) 32px, black 50px, black 100%)",
+                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.22) 14px, rgba(0,0,0,0.72) 34px, black 54px, black 100%)",
               }}
               aria-label="Mobile Navigation"
             >
@@ -365,7 +351,7 @@ export function Navbar() {
                   type="button"
                   onClick={() => setMobileOpen(false)}
                   aria-label="Close Menu"
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/[0.06] text-slate-800 hover:bg-slate-900/10 transition-colors cursor-pointer"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900/[0.06] text-slate-900 hover:bg-slate-900/10 transition-colors cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -383,13 +369,11 @@ export function Navbar() {
                       className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
                         active
                           ? "bg-slate-900/[0.08] text-slate-950"
-                          : "text-slate-700 hover:bg-slate-900/[0.04]"
+                          : "text-slate-800 hover:bg-slate-900/[0.04]"
                       }`}
                     >
-                      <span
-                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${link.iconBg}`}
-                      >
-                        <Icon className={`h-4 w-4 ${link.iconColor}`} strokeWidth={2} />
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-900/[0.06]">
+                        <Icon className="h-4 w-4 text-slate-900" strokeWidth={1.85} />
                       </span>
                       <span>{link.label}</span>
                     </Link>
@@ -397,7 +381,7 @@ export function Navbar() {
                 })}
 
                 <div className="pt-3 mt-3 border-t border-slate-900/[0.08]">
-                  <div className="px-3 py-1.5 text-[11px] font-medium uppercase tracking-widest text-slate-400">
+                  <div className="px-3 py-1.5 text-[11px] font-medium uppercase tracking-widest text-slate-500">
                     Services
                   </div>
                   <div className="grid grid-cols-1 gap-1 mt-1">
@@ -408,12 +392,10 @@ export function Navbar() {
                           key={item.name}
                           href={item.href}
                           onClick={() => setMobileOpen(false)}
-                          className="flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium text-slate-700 hover:bg-slate-900/[0.04]"
+                          className="flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium text-slate-800 hover:bg-slate-900/[0.04]"
                         >
-                          <span
-                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${item.iconBg}`}
-                          >
-                            <Icon className={`h-3.5 w-3.5 ${item.iconColor}`} strokeWidth={2} />
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-900/[0.05]">
+                            <Icon className="h-3.5 w-3.5 text-slate-900" strokeWidth={1.85} />
                           </span>
                           <span>{item.name}</span>
                         </Link>
