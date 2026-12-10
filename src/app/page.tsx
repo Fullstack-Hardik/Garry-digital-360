@@ -87,11 +87,11 @@ export default function Home() {
       {/* FRESH PASTEL AURORA BACKGROUND (MOBILE + DESKTOP) */}
       <PageBackground />
 
+      {/* 1. TOP-LEVEL STICKY NAVBAR ABOVE ALL 3D HERO LAYERS */}
+      <Navbar />
+
       {/* FOREGROUND CONTENT */}
       <div className="relative z-10">
-        {/* 1. Transparent Navbar with requested links & service hover menu */}
-        <Navbar />
-
         {/* 2. SECTION 1: HERO SECTION */}
         <section className="relative overflow-hidden px-4 pt-2 pb-10 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">

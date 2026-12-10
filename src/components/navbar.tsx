@@ -111,7 +111,7 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-50 w-full px-3 sm:px-6 pt-3 pb-1">
+    <header className="sticky top-0 z-[100] w-full px-3 sm:px-6 pt-3 pb-1">
       <ElectricBorder
         color="#2563eb"
         glowColor="#7c3aed"

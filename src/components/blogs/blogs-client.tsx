@@ -31,23 +31,25 @@ export function BlogsClient() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-20">
       {/* CLEAN REALISTIC TYPEWRITER-ONLY HERO (NO BOX BACKGROUND) */}
-      <section aria-label="Blog Typewriter" className="pt-2 pb-4 md:pt-4 md:pb-6">
+      <section aria-label="Blog Typewriter" className="pt-2 pb-4 md:pt-4 md:pb-6 overflow-x-clip">
         <div className="mx-auto max-w-4xl">
-          <div className="relative -mx-3 sm:mx-auto h-[500px] sm:h-[540px] md:h-[580px] w-[calc(100%+1.5rem)] sm:w-full">
-            <Typewriter
-              color="#7EB6D9"
-              label="GARRY DIGITAL 360"
-              speed={14}
-              columns={36}
-              jitter={0.35}
-              humanize={true}
-              hold={3600}
-              startDelay={350}
-              text={
-                "Welcome to Garry Digital 360.\n\nWe are a modern digital & software studio crafting sub-second Next.js apps, SEO engines, and 8K 360° virtual tours.\n\nClick the keys to type, or scroll below."
-              }
-              className="h-full w-full drop-shadow-[0_28px_42px_rgba(15,23,42,0.16)]"
-            />
+          <div className="relative h-[470px] sm:h-[540px] md:h-[580px] w-full flex items-center justify-center">
+            <div className="h-full w-full scale-[1.18] sm:scale-100 origin-center transition-transform">
+              <Typewriter
+                color="#7EB6D9"
+                label="GARRY DIGITAL 360"
+                speed={14}
+                columns={34}
+                jitter={0.35}
+                humanize={true}
+                hold={3600}
+                startDelay={350}
+                text={
+                  "Welcome to Garry Digital 360.\n\nWe are a modern digital & software studio crafting sub-second Next.js apps, SEO engines, and 8K 360° virtual tours.\n\nClick the keys to type, or scroll below."
+                }
+                className="h-full w-full drop-shadow-[0_28px_42px_rgba(15,23,42,0.16)]"
+              />
+            </div>
           </div>
         </div>
       </section>
