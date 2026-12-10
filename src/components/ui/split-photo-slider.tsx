@@ -105,12 +105,12 @@ const CSS =
   ".sps-img>img,.sps-img>canvas{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%}" +
   ".sps-shot-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1.5rem;text-align:center;pointer-events:none;background:radial-gradient(ellipse at center,rgba(15,23,42,0.4) 0%,rgba(15,23,42,0.65) 100%)}" +
   ".sps-shot-title{font-family:var(--sps-font);font-weight:400;letter-spacing:0.06em;color:#ffffff;text-shadow:0 4px 20px rgba(0,0,0,0.6);font-size:clamp(22px,2.6cqw,44px);line-height:1.2;max-width:85%}" +
-  ".sps-dots{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:clamp(10px,1.45cqw,24px);margin:0;padding:0;list-style:none}" +
-  ".sps-dot{display:block;width:clamp(22px,2.4cqw,42px);height:clamp(22px,2.4cqw,42px);padding:0;border:0;border-radius:50%;overflow:hidden;cursor:pointer;background:none;" +
-  "box-shadow:0 0 0 0 var(--sps-ring),0 2px 6px rgba(0,0,0,.18);transition:box-shadow .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}" +
+  ".sps-dots{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:clamp(8px,1.1cqw,16px);margin:0;padding:8px;list-style:none;border-radius:999px;background:rgba(255,255,255,0.28);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.5);box-shadow:0 12px 32px rgba(15,23,42,0.16)}" +
+  ".sps-dot{position:relative;display:block;width:clamp(22px,2.2cqw,34px);height:clamp(22px,2.2cqw,34px);padding:0;border:0;border-radius:50%;overflow:hidden;cursor:pointer;background:none;" +
+  "box-shadow:inset 0 2px 3px rgba(255,255,255,0.85),inset 0 -3px 5px rgba(0,0,0,0.28),0 3px 8px rgba(0,0,0,0.2);transition:box-shadow .4s ease,transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s ease;opacity:.75}" +
   ".sps-dot>img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}" +
-  ".sps-dot:hover{transform:scale(1.08)}" +
-  ".sps-dot[aria-current=true]{box-shadow:0 0 0 2px var(--sps-ring),0 2px 8px rgba(0,0,0,.22)}" +
+  ".sps-dot:hover{transform:scale(1.16);opacity:1}" +
+  ".sps-dot[aria-current=true]{transform:scale(1.24);opacity:1;box-shadow:0 0 0 2.5px #ffffff,0 0 16px rgba(139,92,246,0.55),inset 0 2px 3px rgba(255,255,255,0.9)}" +
   ".sps-dot:focus-visible{outline:2px solid var(--sps-accent);outline-offset:3px}" +
   ".sps-panel{position:relative;display:flex;align-items:center;padding:0 9cqw 0 11cqw}" +
   ".sps-social{position:absolute;top:max(18px,3.4cqw);right:max(18px,2.4cqw);display:flex;gap:clamp(10px,1cqw,16px);margin:0;padding:0;list-style:none}" +
@@ -191,7 +191,7 @@ export const DEFAULT_SERVICES_SLIDES: SplitSlide[] = [
     description: "Next.js App Router architecture, sub-second edge rendering, and bespoke responsive layouts built to convert cold visitors into high-ticket clients.",
     image: "",
     shaderMode: "silk",
-    shaderColors: ["#0b1636", "#1d4ed8", "#60a5fa"],
+    shaderColors: ["#0f2027", "#3a7bd5", "#00d2ff"],
     cta: "Explore Web Engineering",
     href: "/contact",
   },
@@ -200,7 +200,7 @@ export const DEFAULT_SERVICES_SLIDES: SplitSlide[] = [
     description: "End-to-end cloud platforms, multi-tenant database modeling, real-time analytics portals, and robust enterprise microservices.",
     image: "",
     shaderMode: "metaballs",
-    shaderColors: ["#1e103c", "#6d28d9", "#c084fc"],
+    shaderColors: ["#52ff89", "#6366f1", "#d0bce1"],
     cta: "Discover Software Stack",
     href: "/contact",
   },
@@ -209,7 +209,7 @@ export const DEFAULT_SERVICES_SLIDES: SplitSlide[] = [
     description: "Proprietary high-resolution spatial virtual reality tours with embedded hotspots, booking forms, and Google Maps integration.",
     image: "",
     shaderMode: "vortex",
-    shaderColors: ["#042f2e", "#0d9488", "#5eead4"],
+    shaderColors: ["#73bfc4", "#ff810a", "#8da0ce"],
     cta: "View 360 Experience",
     href: "/contact",
   },
@@ -218,7 +218,7 @@ export const DEFAULT_SERVICES_SLIDES: SplitSlide[] = [
     description: "Scientific customer acquisition campaigns across Google Ads, Meta, and TikTok paired with automated retargeting funnels that multiply ROI.",
     image: "",
     shaderMode: "solar",
-    shaderColors: ["#2d1016", "#e11d48", "#fb923c"],
+    shaderColors: ["#ff5005", "#dbba95", "#d0bce1"],
     cta: "Scale Ad Campaigns",
     href: "/contact",
   },
@@ -227,7 +227,7 @@ export const DEFAULT_SERVICES_SLIDES: SplitSlide[] = [
     description: "Comprehensive semantic schema markup, Core Web Vitals optimization, and keyword authority strategies that secure top search rankings.",
     image: "",
     shaderMode: "ripple",
-    shaderColors: ["#0c1e35", "#0284c7", "#7dd3fc"],
+    shaderColors: ["#0061ff", "#60efff", "#e0c3fc"],
     cta: "Audit Your Rankings",
     href: "/contact",
   },
@@ -236,7 +236,7 @@ export const DEFAULT_SERVICES_SLIDES: SplitSlide[] = [
     description: "Studio-grade visual storytelling, high-tempo viral social cuts, dynamic motion graphics, and sound design tailored for brand prestige.",
     image: "",
     shaderMode: "velvet",
-    shaderColors: ["#1c0d2b", "#a21caf", "#f472b6"],
+    shaderColors: ["#606080", "#8d7dca", "#f472b6"],
     cta: "Launch Video Campaigns",
     href: "/contact",
   },
@@ -466,16 +466,28 @@ export default function SplitPhotoSlider({
         <ul className="sps-dots" aria-label="Choose a slide">
           {slides.map((s, i) => (
             <li key={i}>
-              <button type="button" className="sps-dot" aria-label={s.title} aria-current={i === index} onClick={() => jump(i)}>
+              <button
+                type="button"
+                className="sps-dot"
+                title={s.title}
+                aria-label={s.title}
+                aria-current={i === index}
+                onClick={() => jump(i)}
+              >
                 {s.shaderColors ? (
                   <span
-                    className="block w-full h-full rounded-full"
+                    className="relative block w-full h-full rounded-full"
                     style={{
-                      background: `linear-gradient(135deg, ${s.shaderColors[0]} 0%, ${s.shaderColors[1]} 55%, ${s.shaderColors[2]} 100%)`,
+                      background: `radial-gradient(circle at 30% 30%, ${s.shaderColors[2]} 0%, ${s.shaderColors[1]} 52%, ${s.shaderColors[0]} 100%)`,
                     }}
-                  />
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-[16%] left-[20%] h-[28%] w-[36%] rounded-full bg-white/75 blur-[0.5px]"
+                    />
+                  </span>
                 ) : (
-                  <img src={s.thumb ?? s.image} alt="" width={42} height={42} draggable={false} />
+                  <img src={s.thumb ?? s.image} alt="" width={34} height={34} draggable={false} />
                 )}
               </button>
             </li>

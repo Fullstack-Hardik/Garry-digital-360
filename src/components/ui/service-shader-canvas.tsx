@@ -47,123 +47,136 @@ const FRAG = `
   uniform vec3 u_c3;
   uniform int u_mode;
 
+  // 3D Simplex-like gradient noise inspired by shadergradient.co
+  vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+  vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+  vec4 permute(vec4 x) { return mod289(((x * 34.0) + 1.0) * x); }
+  vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+
+  float snoise(vec3 v) {
+    const vec2 C = vec2(1.0 / 6.0, 1.0 / 3.0);
+    const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+    vec3 i  = floor(v + dot(v, C.yyy));
+    vec3 x0 = v - i + dot(i, C.xxx);
+    vec3 g = step(x0.yzx, x0.xyz);
+    vec3 l = 1.0 - g;
+    vec3 i1 = min(g.xyz, l.zxy);
+    vec3 i2 = max(g.xyz, l.zxy);
+    vec3 x1 = x0 - i1 + C.xxx;
+    vec3 x2 = x0 - i2 + C.yyy;
+    vec3 x3 = x0 - D.yyy;
+    i = mod289(i);
+    vec4 p = permute(permute(permute(
+              i.z + vec4(0.0, i1.z, i2.z, 1.0))
+            + i.y + vec4(0.0, i1.y, i2.y, 1.0))
+            + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+    float n_ = 0.142857142857;
+    vec3 ns = n_ * D.wyz - D.xzx;
+    vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+    vec4 x_ = floor(j * ns.z);
+    vec4 y_ = floor(j - 7.0 * x_);
+    vec4 x = x_ * ns.x + ns.yyyy;
+    vec4 y = y_ * ns.x + ns.yyyy;
+    vec4 h = 1.0 - abs(x) - abs(y);
+    vec4 b0 = vec4(x.xy, y.xy);
+    vec4 b1 = vec4(x.zw, y.zw);
+    vec4 s0 = floor(b0) * 2.0 + 1.0;
+    vec4 s1 = floor(b1) * 2.0 + 1.0;
+    vec4 sh = -step(h, vec4(0.0));
+    vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
+    vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+    vec3 p0 = vec3(a0.xy, h.x);
+    vec3 p1 = vec3(a0.zw, h.y);
+    vec3 p2 = vec3(a1.xy, h.z);
+    vec3 p3 = vec3(a1.zw, h.w);
+    vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2,p2), dot(p3,p3)));
+    p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+    vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);
+    m = m * m;
+    return 42.0 * dot(m * m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
+  }
+
   float hash(vec2 p) {
     p = fract(p * vec2(123.34, 456.21));
     p += dot(p, p + 45.32);
     return fract(p.x * p.y);
   }
 
-  float noise(vec2 p) {
-    vec2 i = floor(p);
-    vec2 f = fract(p);
-    vec2 u = f * f * (3.0 - 2.0 * f);
-    return mix(
-      mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
-      mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
-      u.y
-    );
-  }
-
-  float fbm(vec2 p) {
-    float v = 0.0;
-    float a = 0.5;
-    mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
-    for (int i = 0; i < 4; i++) {
-      v += a * noise(p);
-      p = rot * p * 1.9 + vec2(1.4, 7.3);
-      a *= 0.5;
+  // Sculptural 3D heightfield per ShaderGradient preset
+  float heightField(vec2 p, float t, int mode) {
+    if (mode == 0) {
+      // waterPlane: silky sweeping 3D waves
+      float n1 = snoise(vec3(p * 1.15, t * 0.32));
+      float n2 = snoise(vec3(p * 2.1 + vec2(n1 * 0.65), t * 0.24));
+      return n1 * 0.65 + n2 * 0.35;
+    } else if (mode == 1) {
+      // sphere: sculptural organic metaball folds
+      float r = length(p);
+      float n = snoise(vec3(p * 1.45, t * 0.35));
+      float bulb = exp(-r * r * 0.9) * 0.85;
+      return n * 0.6 + bulb;
+    } else if (mode == 2) {
+      // sphere + swirl: signature shadergradient.co 3D twist
+      float a = atan(p.y, p.x);
+      float r = length(p);
+      vec2 rotP = vec2(p.x * cos(r * 0.8 + t * 0.2) - p.y * sin(r * 0.8 + t * 0.2),
+                       p.x * sin(r * 0.8 + t * 0.2) + p.y * cos(r * 0.8 + t * 0.2));
+      return snoise(vec3(rotP * 1.35 + vec2(sin(a) * 0.25), t * 0.3));
+    } else if (mode == 3) {
+      // waterPlane warm solar ridges
+      float n = snoise(vec3(p.x * 1.2 + t * 0.18, p.y * 1.5 - t * 0.12, t * 0.28));
+      return sin(p.y * 2.2 + n * 2.6) * 0.45 + n * 0.55;
+    } else if (mode == 4) {
+      // plane: crisp diagonal topographic cloth
+      float n1 = snoise(vec3(p * 1.3, t * 0.26));
+      float n2 = snoise(vec3(p * 2.5 - n1 * 0.5, t * 0.2));
+      return n1 * 0.7 + n2 * 0.3;
+    } else {
+      // velvet waterPlane: deep flowing satin folds
+      float n = snoise(vec3(p * 1.1, t * 0.25));
+      return cos(p.x * 1.8 - p.y * 1.2 + n * 3.0) * 0.5 + n * 0.5;
     }
-    return v;
-  }
-
-  // Smooth iOS-style glowing orb
-  float softOrb(vec2 p, vec2 c, float radius) {
-    float d = length(p - c) / radius;
-    return exp(-d * d * 2.2);
   }
 
   void main() {
     vec2 aspect = vec2(u_res.x / max(u_res.y, 1.0), 1.0);
     vec2 p = (v_uv - 0.5) * aspect * 2.0;
-    float t = u_time * 0.28;
+    float t = u_time * 0.55;
 
-    // Soft base gradient inspired by iOS 17/18 dynamic wallpapers
-    vec3 deepBase = mix(u_c1 * 0.85, u_c2 * 0.65, smoothstep(-1.1, 1.1, p.y * 0.7 + p.x * 0.3));
-    vec3 col = deepBase;
+    // Sample heightfield & compute 3D surface normal via finite differences
+    float e = 0.015;
+    float h  = heightField(p, t, u_mode);
+    float hx = heightField(p + vec2(e, 0.0), t, u_mode);
+    float hy = heightField(p + vec2(0.0, e), t, u_mode);
+    vec3 N = normalize(vec3((h - hx) * 14.0, (h - hy) * 14.0, 1.0));
 
-    if (u_mode == 0) {
-      // iOS Sonoma Silk Waves — sweeping translucent ribbons
-      vec2 q = vec2(fbm(p * 0.9 + t * 0.3), fbm(p * 0.9 + vec2(4.1, 2.7) - t * 0.25));
-      float wave1 = sin(p.x * 1.4 + p.y * 1.1 + q.x * 2.6 + t * 0.9);
-      float wave2 = cos(p.y * 1.6 - p.x * 0.9 + q.y * 2.4 - t * 0.7);
-      float ribbon1 = smoothstep(-0.35, 0.85, wave1);
-      float ribbon2 = smoothstep(-0.2, 0.95, wave2);
-      float sheen = pow(max(0.0, 0.5 + 0.5 * sin(q.x * 4.0 + wave1 * 1.5)), 3.0);
-      col = mix(deepBase, u_c2, ribbon1 * 0.82);
-      col = mix(col, u_c3, ribbon2 * 0.55);
-      col += mix(u_c3, vec3(1.0), 0.5) * sheen * 0.28;
-    } else if (u_mode == 1) {
-      // iOS Breathing Mesh Orbs — silky floating color spheres
-      float o1 = softOrb(p, vec2(sin(t * 0.9) * 0.55, cos(t * 0.7) * 0.45), 0.95);
-      float o2 = softOrb(p, vec2(cos(t * 0.8 + 2.1) * 0.6, sin(t * 0.6 + 1.2) * 0.55), 0.85);
-      float o3 = softOrb(p, vec2(sin(t * 0.5 + 4.0) * 0.4, cos(t * 0.95 + 3.2) * 0.4), 0.75);
-      col = mix(deepBase, u_c2, clamp(o1 * 0.9 + o2 * 0.6, 0.0, 1.0));
-      col = mix(col, u_c3, clamp(o3 * 0.85 + o1 * o2 * 0.4, 0.0, 1.0));
-      col += vec3(1.0) * pow(o3, 2.5) * 0.16;
-    } else if (u_mode == 2) {
-      // iOS Iridescent Glass Petals — layered translucent arcs
-      vec2 w = p + 0.25 * vec2(fbm(p * 1.1 + t * 0.2), fbm(p * 1.1 - t * 0.2));
-      float d1 = length(w - vec2(-0.35, 0.25));
-      float d2 = length(w - vec2(0.4, -0.3));
-      float arc1 = smoothstep(0.95, 0.2, abs(d1 - 0.55 - 0.12 * sin(t)));
-      float arc2 = smoothstep(0.9, 0.15, abs(d2 - 0.65 - 0.12 * cos(t * 0.8)));
-      float glow = softOrb(p, vec2(0.0, 0.0), 1.1);
-      col = mix(deepBase, u_c2, clamp(arc1 * 0.75 + glow * 0.35, 0.0, 1.0));
-      col = mix(col, u_c3, clamp(arc2 * 0.78 + arc1 * arc2 * 0.3, 0.0, 1.0));
-      col += mix(u_c3, vec3(1.0), 0.6) * pow(arc1 * arc2, 1.5) * 0.35;
-    } else if (u_mode == 3) {
-      // iOS 18 Halo Bloom — luminous radial breathing ring
-      float r = length(p);
-      float a = atan(p.y, p.x);
-      float breath = 0.58 + 0.08 * sin(t * 1.4 + a * 2.0);
-      float ring = exp(-pow((r - breath) * 3.4, 2.0));
-      float mist = fbm(vec2(cos(a) * 1.2 + t * 0.25, sin(a) * 1.2 + r));
-      float inner = softOrb(p, vec2(0.0, 0.0), 0.75);
-      col = mix(deepBase, u_c2, clamp(inner * 0.75 + mist * 0.35, 0.0, 1.0));
-      col = mix(col, u_c3, clamp(ring * 0.92, 0.0, 1.0));
-      col += vec3(1.0) * ring * 0.18;
-    } else if (u_mode == 4) {
-      // iOS Sunset Glow — warm horizon gradient & soft lens bloom
-      float horizon = smoothstep(-0.9, 0.85, p.y + 0.18 * sin(p.x * 1.6 + t));
-      float sun = softOrb(p, vec2(sin(t * 0.6) * 0.35, 0.15 + cos(t * 0.5) * 0.12), 0.85);
-      float haze = fbm(p * 1.1 + vec2(t * 0.2, 0.0));
-      col = mix(u_c1, u_c2, horizon * 0.85 + haze * 0.2);
-      col = mix(col, u_c3, clamp(sun * 0.95, 0.0, 1.0));
-      col += vec3(1.0, 0.96, 0.9) * pow(sun, 2.2) * 0.22;
-    } else if (u_mode == 5) {
-      // iOS Liquid Pearls — smooth fluid caustics & pearlescent sheen
-      vec2 q = p + 0.35 * vec2(sin(p.y * 1.8 + t), cos(p.x * 1.8 - t));
-      float f = fbm(q * 1.25 + t * 0.25);
-      float pearl = smoothstep(0.35, 0.78, f);
-      float highlight = pow(smoothstep(0.55, 0.92, f), 2.4);
-      col = mix(deepBase, u_c2, pearl * 0.85);
-      col = mix(col, u_c3, highlight * 0.9);
-      col += vec3(1.0) * pow(highlight, 2.0) * 0.2;
-    } else {
-      // iOS Velvet Aurora — soft vertical curtains of light
-      float n = fbm(vec2(p.x * 1.3 + t * 0.25, p.y * 0.6 - t * 0.15));
-      float curtain = smoothstep(0.2, 0.85, 0.5 + 0.5 * sin(p.x * 2.1 + n * 3.0 + t * 0.6));
-      float glow = softOrb(p, vec2(0.0, -0.1), 1.15);
-      col = mix(deepBase, u_c2, clamp(curtain * 0.78 + glow * 0.3, 0.0, 1.0));
-      col = mix(col, u_c3, pow(curtain, 2.0) * 0.78);
-      col += mix(u_c3, vec3(1.0), 0.4) * pow(curtain, 3.5) * 0.2;
-    }
+    // 3D Lighting (ShaderGradient.co lightType="3d" style)
+    vec3 V = vec3(0.0, 0.0, 1.0);
+    vec3 L1 = normalize(vec3(0.65, 0.75, 0.85));
+    vec3 L2 = normalize(vec3(-0.7, -0.4, 0.6));
+    vec3 H1 = normalize(L1 + V);
 
-    // Ultra-fine dithering to prevent gradient banding (authentic iOS OLED smoothness)
-    float dither = (hash(v_uv * u_res + fract(u_time)) - 0.5) * 0.015;
-    float vig = 1.0 - smoothstep(0.65, 1.55, length(v_uv - 0.5) * 1.35);
-    col = col * (0.88 + 0.16 * vig) + dither;
-    gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+    float diff1 = max(dot(N, L1), 0.0);
+    float diff2 = max(dot(N, L2), 0.0);
+    float spec = pow(max(dot(N, H1), 0.0), 26.0);
+    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.4);
+
+    // 3-stop smooth color blending driven by 3D height & normal orientation
+    float mix1 = smoothstep(-0.65, 0.75, h + N.x * 0.28);
+    float mix2 = smoothstep(-0.2, 0.95, diff1 * 0.65 + h * 0.55 + N.y * 0.2);
+    vec3 baseCol = mix(u_c1, u_c2, mix1);
+    baseCol = mix(baseCol, u_c3, mix2 * 0.85);
+
+    // Apply 3D shading + glossy specular + Fresnel rim
+    vec3 col = baseCol * (0.68 + 0.42 * diff1 + 0.18 * diff2);
+    col += mix(u_c3, vec3(1.0), 0.55) * spec * 0.42;
+    col += mix(u_c2, u_c3, 0.5) * fresnel * 0.28;
+
+    // Signature ShaderGradient subtle film grain
+    float grain = (hash(v_uv * u_res + fract(u_time)) - 0.5) * 0.032;
+    col = clamp(col + grain, 0.0, 1.0);
+
+    gl_FragColor = vec4(col, 1.0);
   }
 `;
 
