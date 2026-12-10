@@ -9,8 +9,7 @@ import InkOrbitFeatures from "@/components/ui/ink-orbit-features";
 import MeadowRiseFooter from "@/components/ui/meadow-rise-footer";
 import FlexCarousel from "@/components/ui/FlexCarousel";
 import TechMarquee from "@/components/ui/tech-marquee";
-import TechText from "@/components/ui/TechText";
-import Aurora from "@/components/ui/Aurora";
+import HeroAuroraBg from "@/components/ui/hero-aurora-bg";
 
 const CDN = "https://pub-940ccf6255b54fa799a9b01050e6c227.r2.dev";
 
@@ -85,33 +84,8 @@ const HERO_IMAGES = [
 export default function Home() {
   return (
     <div className="relative min-h-screen bg-transparent text-slate-900 overflow-x-clip">
-      {/* FIXED TOP AURORA BACKGROUND */}
-      <div
-        aria-hidden="true"
-        className="fixed top-0 left-0 right-0 w-full h-[560px] sm:h-[640px] pointer-events-none z-0 overflow-hidden"
-        style={{
-          background:
-            "radial-gradient(ellipse 90% 65% at 15% 8%, rgba(82, 39, 255, 0.32), transparent 62%), radial-gradient(ellipse 80% 60% at 52% 6%, rgba(124, 255, 103, 0.28), transparent 62%), radial-gradient(ellipse 90% 65% at 88% 10%, rgba(56, 189, 248, 0.30), transparent 62%), #ffffff",
-        }}
-      >
-        <Aurora
-          colorStops={["#5227FF", "#7cff67", "#6366f1"]}
-          amplitude={2.2}
-          blend={0.9}
-          height={0.7}
-          speed={0.45}
-          glow={1.2}
-          scale={0.95}
-          brightness={1.1}
-          opacity={0.82}
-          lightMode={true}
-          direction="top"
-          intro={false}
-          mouseInteraction={true}
-          className="w-full h-full"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/10 to-white pointer-events-none" />
-      </div>
+      {/* FIXED TOP AURORA BACKGROUND (MOBILE + DESKTOP) */}
+      <HeroAuroraBg />
 
       {/* FOREGROUND CONTENT */}
       <div className="relative z-10">

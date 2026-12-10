@@ -5,7 +5,7 @@
 
 .electric-border__canvas {
   position: absolute;
-  z-index: 0;
+  z-index: 20;
   display: block;
   pointer-events: none;
 }
