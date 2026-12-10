@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import {
   motion,
   useReducedMotion,
@@ -9,42 +9,41 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { ChevronLeft, ChevronRight, Compass, ExternalLink, MapPin } from "lucide-react";
-
-interface TourIframeSlide {
-  id: string;
-  title: string;
-  location: string;
-  category: string;
-  embedUrl: string;
-}
+import { FlipGallery, type FlipItem } from "@/components/ui/flip-gallery";
+import { Compass, ExternalLink, MapPin } from "lucide-react";
 
 const GARRY_MAPS_360_URL = "https://www.google.com/maps/contrib/114697178034099929558";
 
-const TOUR_SLIDES: TourIframeSlide[] = [
+const TOUR_GALLERY_ITEMS: FlipItem[] = [
   {
-    id: "taj-panorama",
-    title: "Monumental Heritage 360° Walkthrough",
-    location: "Agra, India · Google Street View 360°",
-    category: "Heritage & Tourism",
-    embedUrl:
-      "https://www.google.com/maps/embed?pb=!4v1700000000000!6m8!1m7!1sCAoSLEFGMVFpcE50T2V0Q0d1Z1ZJc21vN0J1YUNoWmZ1b1h2eVlRckJ2RUVt!2m2!1d27.1751448!2d78.0421422!3f180!4f0!5f0.7820865974627469",
+    src: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85",
+    alt: "Luxury hotel & resort architectural exterior with pool",
+    title: "Hospitality & Resorts 360°",
+    note: "8K HDR walkthroughs for hotels, resorts & banquet venues on Google Maps.",
   },
   {
-    id: "showroom-360",
-    title: "Luxury Retail & Showroom 360° Tour",
-    location: "New Delhi NCR · Interactive Interior",
-    category: "Retail & Showrooms",
-    embedUrl:
-      "https://www.google.com/maps/embed?pb=!4v1700000000001!6m8!1m7!1sCAoSLEFGMVFpcE9fS3J0V1l5bU1jZ21sY0d4ZzF6WmR1N055Z3hYb0x1b0lO!2m2!1d28.6139391!2d77.2090212!3f90!4f0!5f0.7820865974627469",
+    src: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1400&q=85",
+    alt: "Modern glass showroom & real estate property interior",
+    title: "Showrooms & Real Estate 360°",
+    note: "Interactive spatial tours that let buyers explore every floor before visiting.",
   },
   {
-    id: "hospitality-360",
-    title: "Resort & Hospitality 360° Experience",
-    location: "Jaipur, India · 8K HDR Panorama",
-    category: "Hotels & Resorts",
-    embedUrl:
-      "https://www.google.com/maps/embed?pb=!4v1700000000002!6m8!1m7!1sCAoSLEFGMVFpcE52Z3l5VzV1R3lYcU5zN2t5M0h1d091Q3h1QnF5V2l1eHlV!2m2!1d26.9124336!2d75.7872709!3f45!4f5!5f0.7820865974627469",
+    src: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85",
+    alt: "Fine dining restaurant ambient interior",
+    title: "Restaurants & Cafés 360°",
+    note: "Showcase table ambiance and private dining spaces directly on Google Street View.",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=85",
+    alt: "Modern fitness studio and gym interior",
+    title: "Gyms, Clinics & Studios 360°",
+    note: "Build instant walk-in confidence with crystal-clear panoramic interiors.",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85",
+    alt: "Contemporary corporate office and school campus workspace",
+    title: "Offices & Campuses 360°",
+    note: "Multi-room 360° navigation nodes embedded smoothly into your website.",
   },
 ];
 
@@ -93,7 +92,7 @@ const WORKFLOW_STEPS = [
   {
     step: "Step 04",
     title: "Google Maps & Web Embed",
-    detail: "Published to Google Street View and delivered as a fast, responsive iframe for your website.",
+    detail: "Published to Google Street View and delivered as a fast, responsive embed for your website.",
   },
 ];
 
@@ -123,7 +122,6 @@ function WhiteScrollWord({
 }
 
 export function Tours360Client() {
-  const [slideIndex, setSlideIndex] = useState(0);
   const reduced = useReducedMotion();
 
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -135,14 +133,10 @@ export function Tours360Client() {
   const activeProgress = reduced ? scrollYProgress : smoothProgress;
   const words = HOW_360_TEXT.split(" ");
 
-  const currentSlide = TOUR_SLIDES[slideIndex];
-  const prevSlide = () => setSlideIndex((i) => (i - 1 + TOUR_SLIDES.length) % TOUR_SLIDES.length);
-  const nextSlide = () => setSlideIndex((i) => (i + 1) % TOUR_SLIDES.length);
-
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-20">
-      {/* 1. HEADER + GOOGLE MAPS 360° TRUSTED LINK + IFRAME CAROUSEL */}
-      <section aria-label="360 Virtual Tour Iframes">
+      {/* 1. HEADER + GOOGLE MAPS 360° LINK + FLIP GALLERY SHOWCASE */}
+      <section aria-label="360 Virtual Tours Showcase">
         <div className="text-center max-w-3xl mx-auto mb-10 pt-4">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-3.5 py-1 text-xs font-medium tracking-wide text-sky-200 mb-4">
             <Compass className="h-3.5 w-3.5 text-sky-300" />
@@ -152,10 +146,9 @@ export function Tours360Client() {
             Explore Spaces in 360°
           </h1>
           <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-            Drag, look around, and step inside real 360° panoramas captured and published for Google Maps and the web.
+            Interactive 360° virtual tours captured in 8K HDR and published directly to Google Maps and your website.
           </p>
 
-          {/* Direct Garry Digital 360 Google Maps 3D/360° Portfolio Link */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <a
               href={GARRY_MAPS_360_URL}
@@ -170,81 +163,9 @@ export function Tours360Client() {
           </div>
         </div>
 
-        {/* Iframe Carousel Frame */}
-        <div className="rounded-3xl bg-slate-950/65 backdrop-blur-2xl border border-white/15 p-3 sm:p-4 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.75)]">
-          <div className="flex flex-wrap items-center justify-between gap-3 px-2 pb-3">
-            <div>
-              <span className="text-[10.5px] font-mono uppercase tracking-[0.2em] text-sky-300">
-                {currentSlide.category}
-              </span>
-              <h2 className="text-lg sm:text-xl font-semibold text-white">
-                {currentSlide.title}
-              </h2>
-              <p className="text-xs text-slate-400">{currentSlide.location}</p>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <a
-                href={GARRY_MAPS_360_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1.5 text-xs font-medium text-sky-200 transition-colors"
-              >
-                <MapPin className="h-3.5 w-3.5 text-red-400" />
-                <span>Maps Profile</span>
-                <ExternalLink className="h-3 w-3" />
-              </a>
-              <button
-                type="button"
-                onClick={prevSlide}
-                aria-label="Previous 360 tour"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors cursor-pointer"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <span className="text-xs font-mono text-slate-300 px-1.5">
-                0{slideIndex + 1} / 0{TOUR_SLIDES.length}
-              </span>
-              <button
-                type="button"
-                onClick={nextSlide}
-                aria-label="Next 360 tour"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors cursor-pointer"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-
-          <div className="relative w-full h-[420px] sm:h-[520px] md:h-[560px] rounded-2xl overflow-hidden bg-slate-900 border border-white/10">
-            <iframe
-              key={currentSlide.id}
-              src={currentSlide.embedUrl}
-              title={currentSlide.title}
-              className="h-full w-full border-0"
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
-
-          {/* Slide selector pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-4 pb-1">
-            {TOUR_SLIDES.map((slide, idx) => (
-              <button
-                key={slide.id}
-                type="button"
-                onClick={() => setSlideIndex(idx)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                  idx === slideIndex
-                    ? "bg-white text-slate-950 shadow-sm"
-                    : "bg-white/10 text-slate-300 hover:bg-white/20 border border-white/10"
-                }`}
-              >
-                {slide.category}
-              </button>
-            ))}
-          </div>
+        {/* Flip Gallery for 360° Tours */}
+        <div className="rounded-3xl bg-slate-950/60 backdrop-blur-2xl border border-white/15 p-4 sm:p-6 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.75)]">
+          <FlipGallery items={TOUR_GALLERY_ITEMS} interval={4.5} duration={0.9} />
         </div>
       </section>
 
@@ -280,14 +201,12 @@ export function Tours360Client() {
               "repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(148, 163, 184, 0.14) 31px, rgba(148, 163, 184, 0.14) 32px)",
           }}
         >
-          {/* Paper Left Margin Vertical Red Line */}
           <div
             aria-hidden="true"
             className="pointer-events-none hidden sm:block absolute inset-y-0 left-12 w-px bg-rose-300/60"
           />
 
           <div className="relative px-6 py-10 sm:pl-20 sm:pr-12 sm:py-14">
-            {/* Paper Header */}
             <header className="border-b border-stone-300/80 pb-6 mb-8 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="font-mono text-[10.5px] uppercase tracking-[0.24em] text-stone-500">
@@ -308,7 +227,6 @@ export function Tours360Client() {
               </a>
             </header>
 
-            {/* Part A: Benefits */}
             <div className="mb-10">
               <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-blue-800 mb-5">
                 I. Business Ke Liye 360° Ke Fayde (Benefits)
@@ -332,7 +250,6 @@ export function Tours360Client() {
               </div>
             </div>
 
-            {/* Part B: How It Works */}
             <div className="pt-8 border-t border-stone-300/80">
               <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-blue-800 mb-5">
                 II. 360° Tour Kaise Kaam Karta Hai (How It Works)
@@ -355,7 +272,6 @@ export function Tours360Client() {
               </div>
             </div>
 
-            {/* Paper Sign-off */}
             <footer className="mt-10 pt-5 border-t border-stone-300/80 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-500 font-mono">
               <span>GARRY DIGITAL 360 · MEERUT &amp; PAN-INDIA</span>
               <a
