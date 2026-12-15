@@ -3,6 +3,7 @@ import * as React from "react";
 import { PolicyDocument } from "@/components/policies/policy-document";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms & Service Policy | Garry Digital 360",
   description:
     "Detailed service terms for Garry Digital 360: waterfall workflow, change requests, maintenance scope, third-party charges, and non-refundable policy.",

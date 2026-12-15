@@ -7,6 +7,7 @@ import { StretchyFooter } from "@/components/ui/stretchy-footer";
 import MeadowRiseFooter from "@/components/ui/meadow-rise-footer";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/faqs" },
   title: "FAQs | Garry Digital 360 — Process, Pricing, SEO & 360° Virtual Tours",
   description:
     "Frequently asked questions about Garry Digital 360: live demo workflow, Next.js website development, custom software, 360° Google Maps virtual tours, and SEO.",

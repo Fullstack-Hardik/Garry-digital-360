@@ -1,7 +1,15 @@
 import type { NextConfig } from "next";
+import { SITE_URL } from "./src/lib/site";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return ["garrydigital360.in"].map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host.replaceAll(".", "\\.") }],
+      destination: `${SITE_URL}/:path*`,
+      permanent: true,
+    }));
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

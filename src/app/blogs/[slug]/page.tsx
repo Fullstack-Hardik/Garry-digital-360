@@ -25,6 +25,7 @@ export async function generateMetadata({
   return {
     title: `${post.title} | Garry Digital 360`,
     description: post.excerpt,
+    alternates: { canonical: `/blogs/${post.id}` },
   };
 }
 

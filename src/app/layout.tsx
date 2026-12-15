@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 import SmoothScrollProvider from "@/components/providers/smooth-scroll";
 
 const geistSans = Geist({
@@ -14,6 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Garry Digital 360 | Full-Stack Digital Agency, Web Dev & 360° Media",
   description:
     "Garry Digital 360 specializes in Website Development, Software Engineering, Targeted Ads & Marketing, 360° Virtual Tours, SEO, Social Media Growth, and Cinematic Video Production.",

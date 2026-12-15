@@ -1,0 +1,9 @@
+# Search Console: Duplicate without user-selected canonical
+
+Preferred production origin: `https://www.garrydigital360.in`.
+
+- Each indexable page declares its own absolute www canonical. For example, `/works` declares `<link rel="canonical" href="https://www.garrydigital360.in/works">`. Blog articles use their article URLs, not the blog index.
+- `/sitemap.xml` lists only preferred public routes and published article URLs. `/robots.txt` permits crawling and advertises the sitemap. Do not block aliases or add duplicate URLs to this sitemap.
+- The app defines HTTP 308 from the apex to the equivalent www path, retaining query parameters. The old production Vercel alias already permanently redirects with HTTP 301 and should remain unchanged. If Vercel's Domains settings forward a host before the app is reached, configure that existing forwarding rule to return permanent 308 to www as well. Leave unrelated preview hosts alone.
+- Check production after deployment: `curl -I 'https://garrydigital360.in/works?source=check'` must lead to `https://www.garrydigital360.in/works?source=check`; check the old Vercel alias the same way. The www URL must be 200 with its own canonical (no tracking query in the tag).
+- In the **www Search Console property**, open **Indexing → Pages → Duplicate without user-selected canonical** and note the example URLs. Inspect both an example and its intended www version. Submit `sitemap.xml` under **Sitemaps**. Use **Test live URL** and **Request indexing** on important final www URLs, not on redirected duplicates. Start **Validate Fix** on the issue if it is available and the examples represent an unintended problem. After recrawl, use the indexed inspection result to confirm Google's selected canonical; a live test alone cannot show it. It is normal for redirected or other genuine duplicates to stay excluded.

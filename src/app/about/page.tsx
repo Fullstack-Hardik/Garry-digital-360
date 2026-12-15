@@ -30,6 +30,7 @@ const TEAM_MEMBERS: TornItem[] = [
 ];
 
 export const metadata = {
+  alternates: { canonical: "/about" },
   title: "About | Garry Digital 360",
   description:
     "Garry Digital 360 — 360° Virtual Tour Camera Photoshoots, SEO-based Website Development, Personal Softwares, Digital Marketing, Ads & Video Editing.",

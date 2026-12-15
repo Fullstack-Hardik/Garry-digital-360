@@ -3,6 +3,7 @@ import * as React from "react";
 import { PolicyDocument } from "@/components/policies/policy-document";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy-policy" },
   title: "Privacy Policy & Client Guidelines | Garry Digital 360",
   description:
     "Read Garry Digital 360's privacy policy, data security standards, non-refundable policy, third-party hosting terms, and 360° virtual tour workflow.",

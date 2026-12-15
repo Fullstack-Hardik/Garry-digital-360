@@ -6,6 +6,7 @@ import MeadowRiseFooter from "@/components/ui/meadow-rise-footer";
 import { BlogsClient } from "@/components/blogs/blogs-client";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blogs" },
   title: "Blogs | Garry Digital 360 — Web Engineering, SEO & 360° Insights",
   description:
     "Read insights and engineering guides from Garry Digital 360 on Next.js development, Technical SEO, 360° Virtual Tours, AI automation, and digital marketing.",

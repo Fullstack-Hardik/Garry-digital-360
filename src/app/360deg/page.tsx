@@ -6,6 +6,7 @@ import MeadowRiseFooter from "@/components/ui/meadow-rise-footer";
 import { Tours360Client } from "@/components/360/tours-360-client";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/360deg" },
   title: "360° Virtual Tours & 3D Models | Garry Digital 360",
   description:
     "Explore interactive 360° virtual tours, Google Street View walkthroughs, and 3D rotatable product models by Garry Digital 360.",

@@ -91,6 +91,7 @@ function YoutubeIcon({ className = "h-5 w-5" }: { className?: string }) {
 }
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact Us | Garry Digital 360 — Web Development, SEO & 360° Virtual Tours",
   description:
     "Connect with Garry Digital 360 for custom Website Development, SEO & Local Google Maps ranking, and 360° Virtual Tour photography. Reach us on WhatsApp or email.",
