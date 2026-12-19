@@ -8,23 +8,31 @@ import { TornPortraitScroll, type TornItem } from "@/components/ui/torn-portrait
 
 const TEAM_MEMBERS: TornItem[] = [
   {
-    title: "Gaurav Yadav — Founder",
-    body: "Founder & 360° Virtual Tour Specialist at Garry Digital 360. Leading Google Street View trusted photography, local SEO visibility, and transparent client demos across Meerut, Delhi NCR, and Pan-India.",
-    photo: "https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=900&q=85",
+    title: "Gaurav Yadav — Founder & CEO",
+    body: "Founder & CEO of Garry Digital 360. Manages sales, teamwork, and project ideas while leading 360° virtual tours, editing, problem solving, and quality testing across every client delivery.",
+    photo: "/team/gaurav-yadav.jpg",
     paper: "#c9d6ff",
     card: {
-      title: "Gaurav Yadav · Leadership",
-      rows: ["Google Street View 360° Expert", "Local SEO & Growth Strategist", "Direct Client Demo & Support"],
+      title: "Gaurav Yadav · Founder & CEO",
+      rows: [
+        "Sales, Teamwork & Project Ideas",
+        "360° Virtual Tours & Editing",
+        "Problem Solving & Quality Testing",
+      ],
     },
   },
   {
-    title: "Hardik Yadav — Co-Founder & Tech Lead",
-    body: "Full-Stack Software & Next.js Architect at Garry Digital 360. Engineering sub-second websites, custom SaaS portals, CRM dashboards, and interactive 3D/WebGL experiences with zero shortcuts.",
-    photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=85",
+    title: "Hardik Yadav — Designer, Developer & Tech Lead",
+    body: "Coder, creative thinker, designer, developer, and Tech Lead at Garry Digital 360. Crafting fast, modern websites, custom software, and interactive digital experiences.",
+    photo: "/team/hardik-yadav.jpg",
     paper: "#f3d9a6",
     card: {
-      title: "Hardik Yadav · Engineering",
-      rows: ["Next.js, React & TypeScript", "Custom SaaS & Automation", "WebGL & 3D Interactive UI"],
+      title: "Hardik Yadav · Tech Lead",
+      rows: [
+        "Coder & Creative Thinker",
+        "UI/UX Designer & Developer",
+        "Tech Lead & Web Architecture",
+      ],
     },
   },
 ];
